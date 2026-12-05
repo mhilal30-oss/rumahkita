@@ -156,10 +156,20 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
  <div class="glogo"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#0f5c4a" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#f6c34a"/></svg>Rumah Kita</div>
  <div data-g="muat"><p id="gMuat" class="mute">Memuat…</p></div>
  <div data-g="conf" hidden><h2>Aplikasi belum disetel</h2><p>Isi file config.js dengan Project URL dan anon key dari Supabase (Project Settings › API).</p></div>
- <div data-g="masuk" hidden><h2>Masuk ke Rumah Kita</h2>
-  <button id="btnGoogle" class="btn" type="button">Masuk dengan Google</button><p class="or" id="orEmail">atau lewat email</p>
+ <div data-g="masuk" hidden><h2 id="pwTitle">Masuk ke Rumah Kita</h2>
+  <form id="fPw" class="f1"><label>Email<input id="pwEmail" type="email" required autocomplete="username"></label>
+   <label>Kata sandi<input id="pwPass" type="password" required minlength="8" autocomplete="current-password"></label>
+   <label id="pwPass2Wrap" hidden>Ulangi kata sandi<input id="pwPass2" type="password" minlength="8" autocomplete="new-password"></label>
+   <button class="btn" id="pwGo">Masuk</button></form>
+  <p id="pwInfo" class="mute" aria-live="polite" style="margin:0"></p>
+  <div class="row2" style="justify-content:space-between"><button type="button" class="linkbtn" id="pwMode">Belum punya akun? Daftar</button><button type="button" class="linkbtn" id="pwForgot">Lupa kata sandi?</button></div>
+  <details><summary style="color:var(--mute);font-size:15px">Masuk tanpa kata sandi (tautan email)</summary>
+  <button id="btnGoogle" class="btn" type="button" style="margin-top:10px">Masuk dengan Google</button><p class="or" id="orEmail">atau</p>
   <form id="fMasuk" class="f1"><label>Email<input id="mEmail" type="email" required autocomplete="email"></label><button class="btn ghost">Kirim tautan masuk</button></form>
-  <p id="mInfo" class="mute" aria-live="polite"></p></div>
+  <p id="mInfo" class="mute" aria-live="polite"></p></details></div>
+ <div data-g="sandi" hidden><h2>Buat kata sandi baru</h2>
+  <form id="fNewPw" class="f1"><label>Kata sandi baru<input id="npPass" type="password" required minlength="8" autocomplete="new-password"></label><label>Ulangi kata sandi<input id="npPass2" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn">Simpan kata sandi</button></form>
+  <p id="npInfo" class="mute" aria-live="polite" style="margin:0"></p></div>
  <div data-g="keluarga" hidden><h2>Satu langkah lagi</h2><p style="margin:0">Buat keluarga baru, atau gabung ke keluarga pasangan dengan kode darinya.</p>
   <form id="fBuat" class="f1"><label>Nama keluarga<input id="kNama" required placeholder="Keluarga Hilal"></label><button class="btn">Buat keluarga baru</button></form>
   <p class="or">atau</p>
@@ -357,6 +367,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
  <div class="secrow"><h3 style="margin:0">Kunci PIN</h3><p class="mute" style="margin:0" id="pinInfo"></p><div class="row2"><input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="PIN baru, 4–8 angka" aria-label="PIN baru" style="flex:1"><button type="button" class="btn ghost" id="pinSet">Pasang PIN</button><button type="button" class="btn ghost" id="pinOff" hidden>Hapus PIN</button></div></div>
  <div class="banner" style="margin:0"><b>Kode keluarga: <span id="stCode"></span></b><br><a class="wa" id="stShare" target="_blank" rel="noopener" style="margin-top:6px">Kirim kode ke pasangan lewat WA</a><br><span class="mute" id="stInfo"></span></div>
  <label>Nomor WhatsApp untuk pembayaran<input id="stHp" type="tel" inputmode="tel" placeholder="08…"></label>
+ <div class="secrow"><h3 style="margin:0">Kata sandi akun</h3><p class="mute" style="margin:0">Dengan kata sandi, Anda bisa masuk di HP lain tanpa menunggu tautan email.</p><div class="row2"><input id="stPw" type="password" minlength="8" autocomplete="new-password" placeholder="Kata sandi baru, minimal 8 karakter" aria-label="Kata sandi baru" style="flex:1"><button type="button" class="btn ghost" id="stPwSave">Simpan kata sandi</button></div></div>
  <div class="row2"><button type="button" class="btn ghost" id="btnKuota">Beli 100 pertanyaan asisten (Rp15.000)</button><button type="button" class="btn ghost" id="btnLogout">Keluar dari akun</button></div>
  <div class="row2"><button class="btn" id="stSave" value="save">Simpan</button><button class="btn ghost" value="cancel" formnovalidate>Batal</button></div>
 </form></dialog>
@@ -818,10 +829,37 @@ async function start(){
  if(!window.supabase||!CFG.supabaseUrl||/XXXX|ISI_/.test(CFG.supabaseUrl+CFG.supabaseAnonKey)){showGate('conf');return}
  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
  $('#btnGoogle').hidden=CFG.google===false;$('#orEmail').hidden=CFG.google===false;
- sb.auth.onAuthStateChange((ev,session)=>{if(session&&!ME)setTimeout(()=>boot(session),0)});
+ sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;showGate('sandi');return}if(session&&!ME&&!recovering)setTimeout(()=>boot(session),0)});
  const {data:{session}}=await sb.auth.getSession();
+ if(recovering&&session){showGate('sandi');return}
  if(session)boot(session);else showGate('masuk')}
 $('#btnGoogle').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:APPURL}});
+let recovering=/type=recovery/.test(location.hash),pwSignup=false;
+const pwMsg=m=>{m=String(m||'');if(/invalid login/i.test(m))return 'Email atau kata sandi salah. Belum pernah membuat kata sandi? Pakai "Masuk tanpa kata sandi" di bawah, lalu buat kata sandi di Pengaturan.';
+ if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Buka email dari Supabase dan ketuk tautannya dulu.';
+ if(/already registered|already exists/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk, atau pakai "Lupa kata sandi".';
+ if(/at least|short|weak/i.test(m))return 'Kata sandi terlalu pendek atau lemah. Pakai minimal 8 karakter campuran huruf dan angka.';
+ if(/after \d+ second|rate|429/i.test(m))return 'Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.';
+ return 'Belum berhasil. Periksa sinyal lalu coba lagi.'};
+function setPwMode(s){pwSignup=s;$('#pwTitle').textContent=s?'Daftar akun Rumah Kita':'Masuk ke Rumah Kita';$('#pwGo').textContent=s?'Daftar':'Masuk';$('#pwMode').textContent=s?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
+ $('#pwPass2Wrap').hidden=!s;$('#pwPass2').required=s;$('#pwPass').autocomplete=s?'new-password':'current-password';$('#pwInfo').textContent=''}
+$('#pwMode').onclick=()=>setPwMode(!pwSignup);
+$('#fPw').onsubmit=async e=>{e.preventDefault();const em=$('#pwEmail').value.trim(),pw=$('#pwPass').value,b=$('#pwGo');
+ if(pwSignup&&pw!==$('#pwPass2').value){$('#pwInfo').textContent='Kedua kata sandi tidak sama.';return}
+ b.disabled=true;$('#pwInfo').textContent=pwSignup?'Mendaftarkan…':'Masuk…';
+ try{if(pwSignup){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:APPURL}});
+   if(error){$('#pwInfo').textContent=pwMsg(error.message);return}
+   if(!data.session){setPwMode(false);$('#pwEmail').value=em;$('#pwInfo').textContent='Akun dibuat. Buka email '+em+' (cek juga Spam) dan ketuk tautan konfirmasi sekali, lalu kembali ke sini dan masuk dengan kata sandi ini.'}}
+  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){$('#pwInfo').textContent=pwMsg(error.message);return}$('#pwInfo').textContent=''}}
+ catch(err){$('#pwInfo').textContent=pwMsg('')}finally{b.disabled=false}};
+$('#pwForgot').onclick=async()=>{const em=$('#pwEmail').value.trim();if(!em){$('#pwInfo').textContent='Isi email dulu, lalu tekan "Lupa kata sandi?".';$('#pwEmail').focus();return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:APPURL});
+ $('#pwInfo').textContent=error?pwMsg(error.message):'Tautan untuk membuat kata sandi baru sudah dikirim ke '+em+'. Cek juga folder Spam.'};
+$('#fNewPw').onsubmit=async e=>{e.preventDefault();const a=$('#npPass').value,b2=$('#npPass2').value;if(a!==b2){$('#npInfo').textContent='Kedua kata sandi tidak sama.';return}
+ const {error}=await sb.auth.updateUser({password:a});if(error){$('#npInfo').textContent=pwMsg(error.message);return}
+ recovering=false;toast('Kata sandi baru tersimpan');history.replaceState(null,'',location.pathname);const {data:{session}}=await sb.auth.getSession();if(session)boot(session);else showGate('masuk')};
+$('#stPwSave').onclick=async()=>{const pw=$('#stPw').value;if(pw.length<8)return toast('Kata sandi minimal 8 karakter');
+ const {error}=await sb.auth.updateUser({password:pw});if(error)return toast(pwMsg(error.message));$('#stPw').value='';toast('Kata sandi tersimpan. Lain kali bisa masuk dengan email dan kata sandi.')};
 let otpWait=null;
 function otpCountdown(btn,sec){clearInterval(otpWait);let s=sec;btn.disabled=true;const t0=btn.dataset.t0||(btn.dataset.t0=btn.textContent);
  const tick=()=>{if(s<=0){clearInterval(otpWait);btn.disabled=false;btn.textContent='Kirim ulang tautan';return}btn.textContent='Kirim ulang dalam '+s+' detik';s--};tick();otpWait=setInterval(tick,1000)}
