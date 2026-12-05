@@ -62,8 +62,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .seg{display:flex;gap:4px;background:var(--pan2);border-radius:12px;padding:4px}
 .seg button{flex:1;min-height:38px;border:0;background:none;border-radius:9px;font-weight:600;cursor:pointer}
 [hidden]{display:none!important}
-.walrow{display:grid;grid-template-columns:1.3fr 1fr 44px;gap:8px;align-items:center}
+.walrow{display:grid;grid-template-columns:1fr 1.15fr 40px;gap:8px;align-items:center}
 .walrow input{min-width:0}
+.wtot{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:15px}
 .wlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .wlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--pan2);border-radius:10px}
 .wlist b.neg{color:var(--neg,#c0392b)}
@@ -396,7 +397,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
  <details class="sx"><summary>Pos pengeluaran dan pemasukan</summary><div class="sxb"><p class="mute" style="margin:0">Satu pos per baris. Tambah, hapus, ganti nama, atau ubah urutannya. Catatan lama tetap memakai nama pos lamanya. Batas amplop untuk pos baru bisa diisi setelah disimpan.</p>
   <label>Pos pengeluaran<textarea id="stCatOut" rows="8"></textarea></label><label>Pos pemasukan<textarea id="stCatIn" rows="4"></textarea></label>
   <button type="button" class="linkbtn" id="stCatReset" style="justify-self:start">Kembalikan ke pos bawaan</button></div></details>
- <details class="sx"><summary>Dompet dan saldo awal</summary><div class="sxb"><p class="mute" style="margin:0">Tulis tiap rekening, e-wallet, atau uang tunai beserta saldonya pada satu tanggal. Beranda lalu menampilkan saldo tiap dompet. Catatan yang tidak memilih dompet masuk ke dompet paling atas.</p><div id="stWal" class="grid" style="gap:8px"></div><button type="button" class="linkbtn" id="stWalAdd" style="justify-self:start">+ Tambah dompet</button><label style="max-width:220px">Saldo per tanggal<input id="stOpenDate" type="date"></label></div></details>
+ <details class="sx"><summary>Dompet dan saldo awal</summary><div class="sxb"><p class="mute" style="margin:0">Tulis tiap rekening, e-wallet, atau uang tunai beserta saldonya pada satu tanggal. Totalnya dijumlah otomatis. Beranda menampilkan total dan saldo tiap dompet. Catatan yang tidak memilih dompet masuk ke dompet paling atas.</p><div id="stWal" class="grid" style="gap:8px"></div><div class="wtot"><span>Total semua dompet</span><b id="stWalTot">Rp0</b></div><button type="button" class="linkbtn" id="stWalAdd" style="justify-self:start">+ Tambah dompet</button><label style="max-width:220px">Saldo per tanggal<input id="stOpenDate" type="date"></label></div></details>
 <details class="sx"><summary>Akun, kode keluarga, dan pembayaran</summary><div class="sxb">
  <div class="banner" style="margin:0"><b>Kode keluarga: <span id="stCode"></span></b><br><a class="wa" id="stShare" target="_blank" rel="noopener" style="margin-top:6px">Kirim kode ke pasangan lewat WA</a><br><span class="mute" id="stInfo"></span></div>
  <div class="secrow"><h3 style="margin:0">Kata sandi akun</h3><p class="mute" style="margin:0">Dengan kata sandi, Anda bisa masuk di HP lain tanpa menunggu tautan email.</p><div class="row2"><input id="stPw" type="password" minlength="8" autocomplete="new-password" placeholder="Kata sandi baru, minimal 8 karakter" aria-label="Kata sandi baru" style="flex:1"><button type="button" class="btn ghost" id="stPwSave">Simpan kata sandi</button></div></div>
@@ -486,15 +487,17 @@ function fillSelects(){
  $('#txWalL').hidden=!w.length;$('#txWal2L').hidden=t!=='tr';$('#txCatL').hidden=t==='tr';$('#txWalT').textContent=t==='tr'?'Dari dompet':t==='in'?'Masuk ke dompet':'Dari dompet';
  $('#bCat').innerHTML=OUT.map(c=>`<option>${esc(c)}</option>`).join('');
  const m=members().map(c=>`<option>${esc(c)}</option>`).join('');$('#txWho').innerHTML=m;$('#eWho').innerHTML='<option>Semua</option>'+m;$('#docOwner').innerHTML=m+'<option>Keluarga</option>';$('#chWho').innerHTML=m+'<option>Bergantian</option>';}
-$('#openSet').onclick=()=>{{let w=wallets();if(!w.length&&S.set.openBal!==undefined&&S.set.openBal!=='')w=[{id:rid(),name:'Semua rekening',bal:S.set.openBal}];$('#stWal').innerHTML=(w.length?w:[{}]).map(walRow).join('')}$('#stOpenDate').value=S.set.openDate||'';pinUi();bkUi();$('#stName').value=S.set.name||'';$('#stPay').value=S.set.payday||'';$('#stMem').value=S.set.members||'Ayah, Ibu';
+$('#openSet').onclick=()=>{{let w=wallets();if(!w.length&&S.set.openBal!==undefined&&S.set.openBal!=='')w=[{id:rid(),name:'Rekening utama',bal:S.set.openBal}];$('#stWal').innerHTML=(w.length?w:[{}]).map(walRow).join('');walTot()}$('#stOpenDate').value=S.set.openDate||'';pinUi();bkUi();$('#stName').value=S.set.name||'';$('#stPay').value=S.set.payday||'';$('#stMem').value=S.set.members||'Ayah, Ibu';
  const b=budgets();$('#stBud').innerHTML=OUT.map((c,i)=>`<label>${esc(c)}<input inputmode="numeric" data-b="${esc(c)}" value="${b[c]?nf.format(b[c]):''}"></label>`).join('');$('#stCatOut').value=OUT.join('\n');$('#stCatIn').value=IN.join('\n');$('#setDlg').showModal()};
 $('#setForm').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='save')return;const b={};$$('[data-b]').forEach(i=>{const v=num(i.value);if(v)b[i.dataset.b]=v});const wl=$$('#stWal .walrow').map(r=>({id:r.dataset.id,name:r.querySelector('.wN').value.trim().replace(/\s+/g,' ').slice(0,30),bal:num(r.querySelector('.wB').value)})).filter(x=>x.name).slice(0,20);
  const co=parseCats($('#stCatOut').value),ci=parseCats($('#stCatIn').value);
  put('set','settings',{...S.set,name:$('#stName').value.trim(),payday:Math.min(31,num($('#stPay').value))||'',members:$('#stMem').value,budgets:b,started:true,catsOut:co.length?co:OUT_DEF,catsIn:ci.length?ci:IN_DEF,wallets:wl,openBal:wl.length?wl.reduce((a,x)=>a+x.bal,0):'',openDate:wl.length?($('#stOpenDate').value||TODAY):''});toast('Pengaturan disimpan')};
 document.addEventListener('input',e=>{if(e.target.matches('[inputmode=numeric]:not([type=password])')){const v=num(e.target.value);e.target.value=v?nf.format(v):''}});
 
+const walTot=()=>{$('#stWalTot').textContent=rp($$('#stWal .wB').reduce((a,i)=>a+num(i.value),0))};
+$('#stWal').addEventListener('input',walTot);
 $('#stWalAdd').onclick=()=>{$('#stWal').insertAdjacentHTML('beforeend',walRow());$('#stWal .walrow:last-child .wN').focus()};
-$('#stWal').onclick=e=>{const b=e.target.closest('[data-wdel]');if(!b)return;const r=b.closest('.walrow');if($$('#stWal .walrow').length>1)r.remove();else{r.querySelector('.wN').value='';r.querySelector('.wB').value=''}};
+$('#stWal').onclick=e=>{const b=e.target.closest('[data-wdel]');if(!b)return;const r=b.closest('.walrow');if($$('#stWal .walrow').length>1)r.remove();else{r.querySelector('.wN').value='';r.querySelector('.wB').value=''}walTot()};
 $('#stCatReset').onclick=()=>{$('#stCatOut').value=OUT_DEF.join('\n');$('#stCatIn').value=IN_DEF.join('\n')};
 /* ---------- uang ---------- */
 let curM=new Date(now.getFullYear(),now.getMonth(),1);
