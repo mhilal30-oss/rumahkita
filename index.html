@@ -78,8 +78,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 ul.list{list-style:none;margin:0;padding:0}
 ul.list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 ul.list li:first-child{border-top:0}
+.txr{min-width:0;display:grid;gap:2px}.txr .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.txr .tn{min-width:0;overflow-wrap:anywhere}.txr .amt{flex:none}.txr .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#txList li{gap:10px}#txList .x{min-width:40px}
 .grow{flex:1}.amt{white-space:nowrap;font-weight:700;text-align:right}
-.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--pan2);white-space:nowrap}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--pan2);white-space:nowrap}
 .tag.red{background:color-mix(in srgb,var(--chili) 16%,transparent);color:var(--chili)}
 .tag.amber{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
 .tag.green{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
@@ -90,6 +92,7 @@ ul.list li:first-child{border-top:0}
 .date b{display:block;font-size:20px}.date span{font-size:12px;color:var(--mute)}
 .date.hol{background:color-mix(in srgb,var(--warn) 16%,transparent)}.date.hol b{color:var(--warn)}
 .act{border:0;background:var(--pan2);margin-bottom:16px}.act.bad{background:color-mix(in srgb,var(--chili) 9%,var(--card))}
+.act .tag{flex:none;width:78px;text-align:center}
 .act ul.list li{border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
 .act .tot{font-size:clamp(22px,4vw,28px);font-weight:800;white-space:nowrap}
 .go{color:var(--pan);font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
@@ -137,8 +140,8 @@ details.sx[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 :root[data-theme=dark] .ico{color:#7fd6b2}
 .ico.in{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 #nav a{display:inline-flex;align-items:center;gap:7px}#nav a svg{opacity:.9}
-.eico{width:64px;height:64px;border-radius:20px;background:var(--pan2);color:var(--pan);display:grid;place-items:center;margin:0 auto 10px}
-:root[data-theme=dark] .eico{color:#7fd6b2}
+.eico{color:var(--mute);display:grid;place-items:center;margin:0 auto 8px}
+
 .welcome{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.welcome .wtxt{flex:1 1 300px}.welcome svg.ill{flex:0 1 260px;width:100%;max-width:260px;height:auto}
 .logo{display:inline-flex;align-items:center;gap:10px}
 .sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -156,7 +159,8 @@ details.vx summary{font-weight:700;min-height:44px}
  .sk{animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
  .act li{animation:fi .25s ease-out both}.act li:nth-child(2){animation-delay:.05s}.act li:nth-child(3){animation-delay:.1s}.act li:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.monthbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}.monthbar b{min-width:150px;text-align:center}
+.monthbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.monthbar{flex-wrap:wrap;min-width:0}@media (max-width:420px){#copySum{flex-basis:100%}.monthbar .grow{display:none}}.monthbar b{min-width:150px;text-align:center}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 14px;cursor:pointer;font-size:14px}
 .out{white-space:pre-wrap;line-height:1.6;margin-top:12px}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
@@ -215,7 +219,6 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 
 <section data-v="beranda">
  <div id="welcome" class="card welcome" style="margin-bottom:16px">
-  <svg class="ill" viewBox="0 0 260 170" role="img" aria-label="Ilustrasi rumah dan keluarga"><circle cx="214" cy="38" r="20" fill="#f6c34a"/><rect x="0" y="150" width="260" height="20" rx="6" fill="#0f5c4a" opacity=".18"/><path d="M40 88 L110 34 L180 88 Z" fill="#0f5c4a"/><rect x="52" y="86" width="116" height="66" fill="#fff" stroke="#0f5c4a" stroke-width="3"/><rect x="66" y="100" width="26" height="22" rx="3" fill="#bfe3d3"/><rect x="128" y="104" width="24" height="48" rx="3" fill="#d93a2e"/><circle cx="147" cy="129" r="2" fill="#fff"/><circle cx="196" cy="104" r="9" fill="#14201b"/><rect x="186" y="115" width="20" height="35" rx="8" fill="#0f5c4a"/><circle cx="224" cy="106" r="8.5" fill="#14201b"/><rect x="215" y="116" width="18" height="34" rx="8" fill="#d93a2e"/><circle cx="210" cy="126" r="6" fill="#14201b"/><rect x="204" y="133" width="12" height="17" rx="5" fill="#f6c34a"/></svg>
   <div class="wtxt"><h3>Selamat datang di Rumah Kita</h3>
   <p style="margin:0 0 12px">Satu tempat untuk uang, tagihan, belanja, imunisasi anak, dan agenda keluarga. Undang pasangan lewat kode keluarga di Pengaturan agar datanya sama di kedua HP.</p>
   <div class="row2"><button class="btn" id="seed" type="button">Coba dengan data contoh</button><button class="btn ghost" id="startEmpty" type="button">Mulai dari nol</button></div></div>
@@ -576,7 +579,7 @@ $('#mPrev').onclick=()=>{curM.setMonth(curM.getMonth()-1);render()};$('#mNext').
 const monthTx=m=>S.tx.filter(t=>(t.date||'').startsWith(m));
 const sums=m=>{let i=0,o=0;const by={};monthTx(m).forEach(t=>{if(t.type==='tr')return;if(t.type==='in')i+=t.amt;else{o+=t.amt;by[t.cat]=(by[t.cat]||0)+t.amt}});return{i,o,by}};
 function envHTML(m){const{by}=sums(m),b=budgets();const cats=[...OUT.filter(c=>b[c]||by[c]),...Object.keys(by).filter(c=>!OUT.includes(c))];
- if(!cats.length)return '<div class="empty"><div class="eico">'+ic('wallet',30)+'</div>Belum ada pengeluaran atau amplop. Atur batas amplop di Pengaturan.</div>';
+ if(!cats.length)return '<div class="empty"><div class="eico">'+ic('wallet',28)+'</div>Belum ada pengeluaran atau amplop. Atur batas amplop di Pengaturan.</div>';
  return cats.sort((x,y)=>(by[y]||0)-(by[x]||0)).map(c=>{const u=by[c]||0,lim=b[c];const p=lim?u/lim*100:0;
   return `<div><div class="l"><span>${esc(c)}</span><span>${rp(u)}${lim?' / '+rp(lim):''}</span></div>${lim?`<div class="bar"><i class="${p>100?'over':p>85?'near':''}" style="width:${Math.min(100,p)}%"></i></div>`:''}</div>`}).join('')}
 function saldoNow(){if(!S.set.openDate||S.set.openBal===undefined||S.set.openBal==='')return null;let b=+S.set.openBal||0;S.tx.forEach(t=>{if(t.date>=S.set.openDate&&t.date<=TODAY)if(t.type!=='tr')b+=t.type==='in'?t.amt:-t.amt});return b}
@@ -678,7 +681,7 @@ function debtLi(d){const left=d.due?daysTo(d.due):null;const tag=d.settled?['gre
  return `<li class="${d.settled?'done':''}"><input type="checkbox" class="chk" data-debt="${esc(d.id)}" ${d.settled?'checked':''} aria-label="Tandai lunas"><div class="ico ${d.dir==='lend'?'in':''}">${ic('swap')}</div><span class="grow">${d.dir==='owe'?'Hutang ke ':'Piutang dari '}${esc(d.who)}<br><span class="mute">${rp(d.amt)}</span>${wa}</span><span class="tag ${tag[0]}">${esc(tag[1])}</span><button class="x" data-edit="debts:${esc(d.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`}
 // kesehatan
 $('#hForm').onsubmit=e=>{e.preventDefault();const id=$('#hId').value||rid();busy(e.target,put('health',id,{name:$('#hName').value.trim(),blood:$('#hBlood').value,faskes:$('#hFaskes').value.trim(),allergy:$('#hAllergy').value.trim(),meds:$('#hMeds').value.trim(),note:$('#hNote').value.trim()}));e.target.reset();$('#hId').value='';$('#hSave').dataset.t0='Simpan profil'};
-function healthCard(m){return `<div class="hp"><div class="row2"><div class="ico">${ic('health')}</div><b class="grow">${esc(m.name)}</b><button class="btn ghost mini" type="button" data-hedit="${esc(m.id)}">Ubah</button><button class="x" data-del="health:${esc(m.id)}" aria-label="Hapus">×</button></div><div class="chips2">${m.blood?`<span class="tag">Gol. darah ${esc(m.blood)}</span>`:''}${m.faskes?`<span class="tag">${esc(m.faskes)}</span>`:''}${m.allergy?`<span class="tag red">Alergi: ${esc(m.allergy)}</span>`:''}</div>${m.meds?`<p style="margin:6px 0 0"><b>Obat rutin:</b> ${esc(m.meds)}</p>`:''}${m.note?`<p class="mute" style="margin:4px 0 0">${esc(m.note)}</p>`:''}</div>`}
+function healthCard(m){return `<div class="hp"><div class="row2"><div class="ico">${ic('health')}</div><b class="grow">${esc(m.name)}</b><button class="btn ghost mini" type="button" data-hedit="${esc(m.id)}">Ubah</button><button class="x" data-del="health:${esc(m.id)}" aria-label="Hapus">×</button></div><div class="chips2">${m.blood||m.faskes?`<span class="mute">${esc([m.blood?'Gol. darah '+m.blood:'',m.faskes].filter(Boolean).join(' · '))}</span>`:''}${m.allergy?`<span class="tag red">Alergi: ${esc(m.allergy)}</span>`:''}</div>${m.meds?`<p style="margin:6px 0 0"><b>Obat rutin:</b> ${esc(m.meds)}</p>`:''}${m.note?`<p class="mute" style="margin:4px 0 0">${esc(m.note)}</p>`:''}</div>`}
 // kontak
 $('#cForm').onsubmit=e=>{e.preventDefault();busy(e.target,add('contacts',{name:$('#cName').value.trim(),role:$('#cRole').value,phone:$('#cPhone').value.trim()}));$('#cName').value='';$('#cPhone').value=''};
 const contactLi=c=>`<li><div class="ico">${ic('phone')}</div><span class="grow">${esc(c.name)}<br><span class="mute">${esc(c.role)} · ${esc(c.phone)}</span></span><a class="wa" href="tel:${esc(String(c.phone).replace(/[^\d+]/g,''))}">Telepon</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(waNum(c.phone))}">WA</a><button class="x" data-edit="contacts:${esc(c.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`;
@@ -729,12 +732,12 @@ function renderExtra(){
  $('#dTitle').textContent=act.length?`Hutang ${rp(owe)} · Piutang ${rp(lend)}`:'Hutang dan piutang';
  const ds=[...S.debts].sort((a,b)=>a.settled-b.settled||(a.due||'9').localeCompare(b.due||'9'));
  $('#dList').innerHTML=ds.length?ds.map(debtLi).join(''):emp('swap','Tidak ada hutang atau piutang yang dicatat.');
- $('#hList').innerHTML=S.health.length?S.health.map(healthCard).join(''):'<div class="empty"><div class="eico">'+ic('health',30)+'</div>Isi golongan darah, faskes BPJS, alergi, dan obat rutin tiap anggota.</div>';
+ $('#hList').innerHTML=S.health.length?S.health.map(healthCard).join(''):'<div class="empty"><div class="eico">'+ic('health',28)+'</div>Isi golongan darah, faskes BPJS, alergi, dan obat rutin tiap anggota.</div>';
  $('#cList').innerHTML=S.contacts.length?S.contacts.map(contactLi).join(''):emp('phone','Simpan nomor dokter anak, rumah sakit terdekat, dan Ketua RT.');
  const dc=[...S.docs].sort((a,b)=>a.exp.localeCompare(b.exp));$('#docList').innerHTML=dc.length?dc.map(docLi).join(''):emp('id','Belum ada dokumen. Contoh: pajak STNK, SIM, paspor, PBB.');
  const rs=[...S.routine].sort((a,b)=>rDue(a)-rDue(b));$('#rList').innerHTML=rs.length?rs.map(routineLi).join(''):emp('box','Catat kapan gas, galon, atau beras biasanya habis, dan jadwal servis.');
  const by={};S.chores.forEach(c=>(by[c.who||'Semua']=by[c.who||'Semua']||[]).push(c));
- $('#chList').innerHTML=S.chores.length?Object.entries(by).map(([w,cs])=>`<div class="who">${esc(w)} · ${cs.filter(choreDone).length}/${cs.length} selesai</div><ul class="list">${cs.map(c=>`<li class="${choreDone(c)?'done':''}"><input type="checkbox" class="chk" data-chore="${esc(c.id)}" ${choreDone(c)?'checked':''} aria-label="Selesai"><span class="grow">${esc(c.task)}<br><span class="mute">${c.freq==='d'?'Setiap hari':'Setiap minggu'}</span></span><button class="x" data-edit="chores:${esc(c.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`).join('')}</ul>`).join(''):'<div class="empty"><div class="eico">'+ic('broom',30)+'</div>Bagi tugas: siapa antar anak, belanja, bayar tagihan.</div>';
+ $('#chList').innerHTML=S.chores.length?Object.entries(by).map(([w,cs])=>`<div class="who">${esc(w)} · ${cs.filter(choreDone).length}/${cs.length} selesai</div><ul class="list">${cs.map(c=>`<li class="${choreDone(c)?'done':''}"><input type="checkbox" class="chk" data-chore="${esc(c.id)}" ${choreDone(c)?'checked':''} aria-label="Selesai"><span class="grow">${esc(c.task)}<br><span class="mute">${c.freq==='d'?'Setiap hari':'Setiap minggu'}</span></span><button class="x" data-edit="chores:${esc(c.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`).join('')}</ul>`).join(''):'<div class="empty"><div class="eico">'+ic('broom',28)+'</div>Bagi tugas: siapa antar anak, belanja, bayar tagihan.</div>';
 }
 /* ---------- render ---------- */
 function render(){
@@ -756,7 +759,7 @@ function render(){
  const q=($('#txQ').value||'').trim().toLowerCase(),qn=num(q);
  const tl=(q?S.tx.filter(t=>[t.note,t.cat,t.who].join(' ').toLowerCase().includes(q)||(qn&&String(t.amt).includes(String(qn)))):monthTx(cm)).sort((a,b)=>b.date.localeCompare(a.date));
  $('#txQInfo').textContent=q?tl.length+' catatan cocok di semua bulan':'';
- const nw=wallets().length;$('#txList').innerHTML=tl.length?tl.map(t=>{const d=parse(t.date),tr=t.type==='tr';return `<li>${tr?`<div class="ico">${ic('wallet')}</div>`:catIc(t.cat,t.type==='in')}<span class="grow">${tr?'Pindah dana: '+esc(walName(walOf(t)))+' → '+esc(walName(t.wal2)):esc(t.cat)}<br><span class="mute">${d.getDate()} ${MON[d.getMonth()]}${q?' '+d.getFullYear():''} · ${esc([!tr&&nw>1?walName(walOf(t)):'',t.note,t.who].filter(Boolean).join(' · '))}</span></span><span class="amt ${t.type==='in'?'pos':''}">${tr?'':t.type==='in'?'+':'−'}${rp(t.amt).replace('−','')}</span><button class="x" data-edit="tx:${esc(t.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`}).join(''):emp(q?'dots':'wallet',q?'Tidak ada catatan yang cocok.':'Belum ada catatan bulan ini.');
+ const nw=wallets().length;$('#txList').innerHTML=tl.length?tl.map(t=>{const d=parse(t.date),tr=t.type==='tr';return `<li>${tr?`<div class="ico">${ic('wallet')}</div>`:catIc(t.cat,t.type==='in')}<span class="grow txr"><span class="r1"><span class="tn">${tr?'Pindah dana: '+esc(walName(walOf(t)))+' → '+esc(walName(t.wal2)):esc(t.cat)}</span><span class="amt ${t.type==='in'?'pos':''}">${tr?'':t.type==='in'?'+':'−'}${rp(t.amt).replace('−','')}</span></span><span class="mute meta">${d.getDate()} ${MON[d.getMonth()]}${q?' '+d.getFullYear():''} · ${esc([!tr&&nw>1?walName(walOf(t)):'',t.note,t.who].filter(Boolean).join(' · '))}</span></span><button class="x" data-edit="tx:${esc(t.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`}).join(''):emp(q?'dots':'wallet',q?'Tidak ada catatan yang cocok.':'Belum ada catatan bulan ini.');
  $('#insight').innerHTML=insightHTML(cm);
  // dana darurat: rata-rata 3 bulan terakhir
  let tot=0,c=0;for(let k=1;k<=3;k++){const d=new Date(now.getFullYear(),now.getMonth()-k,1);const o2=sums(ym(d)).o;if(o2){tot+=o2;c++}}const avg=c?tot/c:sm.o;
@@ -773,7 +776,7 @@ function render(){
  // anak
  $('#kids').innerHTML=S.kids.length?S.kids.map(k=>{const vs=vaxFor(k);const dn=vs.filter(v=>v.done).length;let last=-1;
   return `<div class="card kid"><div class="row2" style="margin-bottom:12px"><div class="av">${esc((k.name||'?').trim().charAt(0).toUpperCase())}</div><div class="grow"><h3 style="margin:0">${esc(k.name)}</h3><span class="age">${esc(ageTxt(k.birth))}</span></div><button class="x" data-edit="kids:${esc(k.id)}" aria-label="Ubah data anak">${ic('pen',19)}</button></div>${growthHTML(k)}<details class="vx"${dn<vs.length?' open':''}><summary>Jadwal imunisasi · ${dn} dari ${vs.length} tercatat</summary><div class="bar" style="margin-bottom:10px"><i style="width:${dn/vs.length*100}%"></i></div><ul class="list">${vs.map(v=>{const h=v.a!==last?`<li style="padding-bottom:2px"><b class="mute">${v.a?'Usia '+v.a+' bulan':'Saat lahir'} · ${v.due.getDate()} ${MON[v.due.getMonth()]} ${v.due.getFullYear()}</b></li>`:'';last=v.a;
-   return h+`<li class="${v.done?'done':''}"><input type="checkbox" class="chk" data-vax="${esc(k.id)}:${v.i}" ${v.done?'checked':''} aria-label="Sudah ${esc(v.n)}"><span class="grow">${esc(v.n)}${v.note?`<br><span class="mute">${esc(v.note)}</span>`:''}</span><span class="tag ${v.st[0]}">${v.st[1]}</span></li>`}).join('')}</ul></details><button class="btn ghost" style="margin-top:10px" data-del="kids:${esc(k.id)}">Hapus data anak</button></div>`}).join(''):'<div class="card empty"><div class="eico">'+ic('kid',30)+'</div>Tambahkan anak untuk melihat jadwal imunisasinya lengkap dengan tanggal.</div>';
+   return h+`<li class="${v.done?'done':''}"><input type="checkbox" class="chk" data-vax="${esc(k.id)}:${v.i}" ${v.done?'checked':''} aria-label="Sudah ${esc(v.n)}"><span class="grow">${esc(v.n)}${v.note?`<br><span class="mute">${esc(v.note)}</span>`:''}</span><span class="tag ${v.st[0]}">${v.st[1]}</span></li>`}).join('')}</ul></details><button class="btn ghost" style="margin-top:10px" data-del="kids:${esc(k.id)}">Hapus data anak</button></div>`}).join(''):'<div class="card empty"><div class="eico">'+ic('kid',28)+'</div>Tambahkan anak untuk melihat jadwal imunisasinya lengkap dengan tanggal.</div>';
  // agenda
  const al=upcoming(120);$('#aList').innerHTML=al.length?al.map(agLi).join(''):emp('cal','Belum ada acara.');
  renderExtra();renderAct();renderNext();
