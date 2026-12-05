@@ -74,7 +74,7 @@ $$;
 
 create or replace function public.keluarga_lunas(k uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((select lunas from keluarga where id = k), false)
+  select coalesce((select lunas from keluarga where id = k and id = keluarga_saya()), false)
 $$;
 
 -- Membuat keluarga baru; pembuatnya jadi pemilik
