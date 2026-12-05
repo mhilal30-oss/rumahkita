@@ -166,8 +166,8 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   <form id="fGabung" class="f1"><label>Kode dari pasangan<input id="kKode" required maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="A1B2C3"></label><button class="btn ghost">Gabung</button></form>
   <p id="kInfo" class="mute" aria-live="polite" style="color:var(--chili)"></p></div>
  <div data-g="bayar" hidden><h2>Aktifkan <span id="payFam"></span></h2><div class="big" id="payPrice">Rp99.000</div>
-  <p class="mute" style="margin:0">Sekali bayar untuk satu keluarga. Bayar dengan QRIS dari m-banking atau e-wallet apa saja.</p>
-  <button class="btn" id="btnBayar" type="button">Bayar dengan QRIS</button><p id="payInfo" class="mute" aria-live="polite" style="margin:0"></p>
+  <p class="mute" style="margin:0">Sekali bayar untuk satu keluarga. Pembayaran lewat Mayar: QRIS, e-wallet, atau transfer bank.</p>
+  <label>Nomor WhatsApp untuk bukti pembayaran<input id="payHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…"></label><button class="btn" id="btnBayar" type="button">Bayar sekarang</button><p id="payInfo" class="mute" aria-live="polite" style="margin:0"></p>
   <div class="banner" style="margin:0">Kode keluarga untuk pasangan: <b id="payCode"></b><br><span class="mute">Pasangan cukup masuk dengan akunnya lalu pilih Gabung. Tidak perlu bayar lagi.</span></div>
   <button type="button" class="btn ghost" id="btnCek">Saya sudah bayar, cek lagi</button></div>
  <button type="button" class="linkbtn" id="btnKeluar" hidden>Keluar dari akun</button>
@@ -356,6 +356,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
  <div class="secrow"><h3 style="margin:0">Cadangan data</h3><p class="mute" style="margin:0" id="bkInfo">Simpan file cadangan secara rutin, misalnya tiap akhir bulan. File ini bisa dipulihkan di HP lain.</p><div class="row2"><button type="button" class="btn ghost" id="bkSave">Unduh cadangan</button><label class="btn ghost" style="display:inline-flex;align-items:center;color:var(--ink);font-size:16px;cursor:pointer">Pulihkan dari file<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div></div>
  <div class="secrow"><h3 style="margin:0">Kunci PIN</h3><p class="mute" style="margin:0" id="pinInfo"></p><div class="row2"><input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="PIN baru, 4–8 angka" aria-label="PIN baru" style="flex:1"><button type="button" class="btn ghost" id="pinSet">Pasang PIN</button><button type="button" class="btn ghost" id="pinOff" hidden>Hapus PIN</button></div></div>
  <div class="banner" style="margin:0"><b>Kode keluarga: <span id="stCode"></span></b><br><a class="wa" id="stShare" target="_blank" rel="noopener" style="margin-top:6px">Kirim kode ke pasangan lewat WA</a><br><span class="mute" id="stInfo"></span></div>
+ <label>Nomor WhatsApp untuk pembayaran<input id="stHp" type="tel" inputmode="tel" placeholder="08…"></label>
  <div class="row2"><button type="button" class="btn ghost" id="btnKuota">Beli 100 pertanyaan asisten (Rp15.000)</button><button type="button" class="btn ghost" id="btnLogout">Keluar dari akun</button></div>
  <div class="row2"><button class="btn" id="stSave" value="save">Simpan</button><button class="btn ghost" value="cancel" formnovalidate>Batal</button></div>
 </form></dialog>
@@ -828,16 +829,22 @@ $('#fBuat').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';con
  if(error){$('#kInfo').textContent=error.message;return}await loadFamily(data.id)};
 $('#fGabung').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';const {data,error}=await sb.rpc('gabung_keluarga',{p_kode:$('#kKode').value});
  if(error){$('#kInfo').textContent=error.message;return}await loadFamily(data.id)};
-async function bayar(jenis,infoEl){infoEl.textContent='Menyiapkan pembayaran…';
- const {data,error}=await sb.functions.invoke('buat-pembayaran',{body:{jenis}});
+async function bayar(jenis,infoEl,hp){if(String(hp||'').replace(/\D/g,'').length<9){infoEl.textContent='Isi nomor WhatsApp yang aktif dulu.';return}
+ try{localStorage.setItem('rumahkita.hp',hp)}catch(e){}infoEl.textContent='Menyiapkan pembayaran…';
+ const {data,error}=await sb.functions.invoke('buat-pembayaran',{body:{jenis,hp}});
  if(error){infoEl.textContent=await errMsg(error,'Pembayaran belum bisa dibuat. Coba lagi.');return}
  location.href=data.redirect_url}
-$('#btnBayar').onclick=()=>bayar('lisensi',$('#payInfo'));
-$('#btnCek').onclick=()=>FAM&&loadFamily(FAM.id);
+$('#btnBayar').onclick=()=>bayar('lisensi',$('#payInfo'),$('#payHp').value);
+$('#btnCek').onclick=async()=>{if(!FAM)return;$('#payInfo').textContent='Mengecek pembayaran ke Mayar…';
+ const {data,error}=await sb.functions.invoke('buat-pembayaran',{body:{aksi:'cek'}});
+ if(error){$('#payInfo').textContent=await errMsg(error,'Belum bisa mengecek. Coba lagi sebentar.');return}
+ if(!data.lunas){$('#payInfo').textContent='Pembayaran belum diterima. Bila baru saja membayar, tunggu 1–2 menit lalu cek lagi.';return}
+ await loadFamily(FAM.id)};
+try{const hp=localStorage.getItem('rumahkita.hp');if(hp){$('#payHp').value=hp}}catch(e){}
 $('#btnKeluar').onclick=async()=>{await sb.auth.signOut();try{localStorage.removeItem(LS)}catch(e){}location.reload()};
 $('#btnLogout').onclick=()=>$('#btnKeluar').click();
-$('#btnKuota').onclick=()=>bayar('kuota',$('#stInfo'));
-$('#openSet').addEventListener('click',async()=>{if(!FAM)return;$('#stCode').textContent=FAM.kode_undangan;
+$('#btnKuota').onclick=()=>bayar('kuota',$('#stInfo'),$('#stHp').value);
+$('#openSet').addEventListener('click',async()=>{if(!FAM)return;try{$('#stHp').value=localStorage.getItem('rumahkita.hp')||''}catch(e){}$('#stCode').textContent=FAM.kode_undangan;
  $('#stShare').href='https://wa.me/?text='+encodeURIComponent(`Yuk pakai Rumah Kita bareng. Buka ${APPURL}, masuk, lalu pilih "Gabung" dan isi kode keluarga: ${FAM.kode_undangan}`);
  $('#stInfo').textContent='Memuat sisa kuota asisten…';
  const {data:p}=await sb.from('pemakaian_ai').select('jumlah').eq('keluarga_id',FAM.id).eq('bulan',new Date().toISOString().slice(0,7)).maybeSingle();

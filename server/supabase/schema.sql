@@ -44,13 +44,15 @@ create table if not exists public.data (
 );
 create index if not exists data_keluarga_koleksi on public.data(keluarga_id, koleksi);
 
--- Pesanan pembayaran (Midtrans)
+-- Pesanan pembayaran (Mayar)
 create table if not exists public.pesanan (
   order_id        text primary key,
   keluarga_id     uuid not null references public.keluarga(id) on delete cascade,
   jenis           text not null check (jenis in ('lisensi','kuota')),
   jumlah          int not null,
   status          text not null default 'menunggu',
+  ref_luar        text,            -- id permintaan bayar di Mayar
+  email           text,
   dibuat_pada     timestamptz not null default now(),
   diperbarui_pada timestamptz not null default now()
 );

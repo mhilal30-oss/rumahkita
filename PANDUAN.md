@@ -12,13 +12,13 @@ web/                    → diunggah ke hosting (Rumahweb)
   .htaccess             HTTPS paksa + tipe file (Apache/LiteSpeed)
 supabase/
   schema.sql            struktur database + aturan keamanan
-  functions/            3 fungsi server (asisten, buat-pembayaran, midtrans-notifikasi)
+  functions/            3 fungsi server (asisten, buat-pembayaran, mayar-notifikasi)
   config.toml           pengaturan fungsi bila memakai Supabase CLI
 ```
 
 Alamat contoh di panduan ini: `https://rumahkita.kriyakalastudio.com`. Ganti bila memakai alamat lain.
 
-**Tiga kunci rahasia (Anthropic, Midtrans server key, Supabase service_role) hanya boleh diisi di Secrets Supabase. Jangan pernah ditulis di config.js atau dikirim lewat chat.**
+**Kunci rahasia (Anthropic, Mayar, token webhook, Supabase service_role) hanya boleh diisi di Secrets Supabase. Jangan pernah ditulis di config.js atau dikirim lewat chat.**
 
 ---
 
@@ -41,17 +41,17 @@ Lewat dasbor, tanpa instal apa pun:
 
 1. **Edge Functions › Deploy a new function › Via Editor**.
 2. Nama `asisten` → hapus contoh kode → tempel isi `supabase/functions/asisten/index.ts` → **Deploy**.
-3. Ulangi untuk `buat-pembayaran` dan `midtrans-notifikasi` (nama harus persis).
-4. Buka fungsi **midtrans-notifikasi › Details** → matikan **Verify JWT / Enforce JWT verification**. Yang memanggil fungsi ini adalah server Midtrans, bukan pengguna.
+3. Ulangi untuk `buat-pembayaran` dan `mayar-notifikasi` (nama harus persis).
+4. Buka fungsi **mayar-notifikasi › Details** → matikan **Verify JWT / Enforce JWT verification**. Yang memanggil fungsi ini adalah server Mayar, bukan pengguna.
 5. **Edge Functions › Secrets** → tambahkan:
 
 | Nama | Isi |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | kunci dari console.anthropic.com › API Keys |
-| `MIDTRANS_SERVER_KEY` | Server Key Midtrans (sandbox dulu) |
-| `MIDTRANS_PRODUCTION` | `false` saat uji coba, `true` saat jualan |
-| `APP_URL` | `https://rumahkita.kriyakalastudio.com/` |
-| `APP_ORIGIN` | `https://rumahkita.kriyakalastudio.com` |
+| `MAYAR_API_KEY` | API key dari dashboard Mayar |
+| `MAYAR_WEBHOOK_TOKEN` | kata acak panjang buatan Anda |
+| `APP_URL` | alamat aplikasi, mis. `https://mhilal30-oss.github.io/rumahkita/` |
+| `APP_ORIGIN` | `https://mhilal30-oss.github.io` |
 | `HARGA_LISENSI` | `99000` (opsional) |
 | `HARGA_KUOTA` | `15000` (opsional) |
 
@@ -59,17 +59,20 @@ Lewat dasbor, tanpa instal apa pun:
 
 Di console.anthropic.com, isi saldo dan pasang **batas pengeluaran bulanan** supaya biaya asisten tidak pernah melewati batas.
 
-> Memakai Supabase CLI? Cukup `supabase link`, lalu `supabase functions deploy asisten buat-pembayaran midtrans-notifikasi` dari folder ini. `config.toml` sudah mematikan JWT untuk webhook.
+> Memakai Supabase CLI? Cukup `supabase link`, lalu `supabase functions deploy asisten buat-pembayaran mayar-notifikasi` dari folder ini. `config.toml` sudah mematikan JWT untuk webhook.
 
-## 3. Midtrans: pembayaran QRIS (±10 menit + verifikasi)
+## 3. Mayar: pembayaran (±10 menit)
 
-1. Daftar di dashboard Midtrans. Mulai di mode **Sandbox**.
-2. **Settings › Access Keys** → salin **Server Key** → isi secret `MIDTRANS_SERVER_KEY`.
-3. **Settings › Payment › Notification URL** → `https://<project-anda>.supabase.co/functions/v1/midtrans-notifikasi`
-4. Uji: buat keluarga di aplikasi → **Bayar dengan QRIS** → bayar memakai simulator QRIS sandbox Midtrans → layar aplikasi otomatis terbuka.
-5. Siap jualan: selesaikan verifikasi usaha di Midtrans, aktifkan QRIS di akun production, lalu ganti `MIDTRANS_SERVER_KEY` ke kunci production, `MIDTRANS_PRODUCTION` ke `true`, dan isi Notification URL yang sama di dashboard production.
+1. Masuk ke dashboard Mayar → **Integration › API Key** → buat API key.
+2. Di Supabase › Edge Functions › Secrets, isi:
+   - `MAYAR_API_KEY` = API key tadi
+   - `MAYAR_WEBHOOK_TOKEN` = kata acak panjang buatan Anda sendiri (mis. 32 huruf/angka)
+   - `MAYAR_API_BASE` = kosongkan untuk produksi (`https://api.mayar.id/hl/v1`), atau alamat sandbox Mayar saat uji coba
+3. Mayar › **Integration › Webhook** → URL Webhook:
+   `https://<project-anda>.supabase.co/functions/v1/mayar-notifikasi?token=<MAYAR_WEBHOOK_TOKEN>` → Simpan → Test.
+4. Uji: buat keluarga → isi nomor WA → **Bayar sekarang** → bayar di halaman Mayar → aplikasi aktif dalam beberapa detik. Bila tidak, tekan **Saya sudah bayar, cek lagi** (aplikasi mengecek langsung ke Mayar).
 
-Bila QRIS tidak muncul di halaman bayar, pastikan QRIS sudah aktif di akun Midtrans Anda.
+Catatan keamanan: Mayar tidak menandatangani webhook. Karena itu alamat webhook memakai token rahasia, dan setiap pembayaran dicek ulang ke API Mayar sebelum keluarga diaktifkan. Jangan bagikan alamat webhook lengkap dengan tokennya.
 
 ## 4. Rumahweb: unggah aplikasi (±10 menit)
 

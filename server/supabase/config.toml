@@ -5,6 +5,6 @@ verify_jwt = true
 [functions.buat-pembayaran]
 verify_jwt = true
 
-# Dipanggil server Midtrans, jadi tidak membawa token login
-[functions.midtrans-notifikasi]
+# Dipanggil server Mayar, jadi tidak membawa token login (diamankan dengan ?token=)
+[functions.mayar-notifikasi]
 verify_jwt = false
