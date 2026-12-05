@@ -1,5 +1,5 @@
 // Menerima webhook Mayar (payment.received). Mayar tidak menandatangani webhook, jadi:
-// 1) alamat webhook memakai ?token=<MAYAR_WEBHOOK_TOKEN> rahasia, dan
+// 1) (opsional) alamat webhook memakai ?token=<MAYAR_WEBHOOK_TOKEN>, dan
 // 2) setiap pembayaran dicek ulang langsung ke API Mayar sebelum keluarga diaktifkan.
 // Deploy TANPA verifikasi JWT.
 // Bantuan bersama untuk semua Edge Function Rumah Kita
@@ -75,7 +75,9 @@ Deno.serve(async (req) => {
   try {
     const token = new URL(req.url).searchParams.get("token") ?? "";
     const rahasia = Deno.env.get("MAYAR_WEBHOOK_TOKEN") ?? "";
-    if (!rahasia || token !== rahasia) return new Response("token tidak cocok", { status: 403 });
+    // Token opsional: bila MAYAR_WEBHOOK_TOKEN diisi, alamat webhook wajib memakainya.
+    // Pengaman utama tetap: setiap pembayaran dicek ulang ke API Mayar.
+    if (rahasia && token !== rahasia) return new Response("token tidak cocok", { status: 403 });
 
     const n = await req.json().catch(() => ({}));
     const d = n?.data ?? {};

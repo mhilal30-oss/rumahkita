@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
 
     const p = PRODUK[jenis as keyof typeof PRODUK];
     const orderId = `RK-${jenis === "lisensi" ? "L" : "K"}-${Date.now()}-${k.id.slice(0, 8)}`;
-    const appUrl = Deno.env.get("APP_URL") ?? "";
+    const appUrl = Deno.env.get("APP_URL") ?? "https://mhilal30-oss.github.io/rumahkita/";
     const res = await fetch(`${MAYAR}/payment/create`, {
       method: "POST",
       headers: mayarHeaders(),
