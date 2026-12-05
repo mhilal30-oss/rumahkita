@@ -415,6 +415,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </div></details>
  <div class="sxfoot"><div class="row2"><button class="btn" id="stSave" value="save">Simpan</button><button class="btn ghost" value="cancel" formnovalidate>Batal</button></div></div>
 </form></dialog>
+<dialog id="micDlg"><div class="in"><div style="color:var(--pan)" id="micIco"></div><h3 style="margin:0" id="micDlgT">Rumah Kita perlu mikrofon</h3><p style="margin:0" id="micDlgP"></p><div class="row2"><button type="button" class="btn" id="micGo">Lanjut</button><button type="button" class="btn ghost" onclick="this.closest('dialog').close()">Nanti saja</button></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -573,16 +574,24 @@ function applySay(raw,auto){const r=parseSay(raw);if(!raw.trim())return;
    toast('Tercatat: '+lbl,'Batalkan',()=>{del('tx',id).catch(()=>{});$('#txSayInfo').textContent='Catatan dibatalkan.'},8000);return}}
  (r.amt?$('#txForm button.btn'):$('#txAmt')).scrollIntoView({block:'center',behavior:'smooth'})}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-$('#txMic').innerHTML=ic('mic',24);
+$('#txMic').innerHTML=ic('mic',24);$('#micIco').innerHTML=ic('mic',32);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
-$('#txMic').onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}
+const MICK='rumahkita.mikrofon.ok';
+async function micState(){try{const q=await navigator.permissions.query({name:'microphone'});return q.state}catch(e){return 'prompt'}}
+$('#txMic').onclick=async()=>{if(rec){try{rec.stop()}catch(e){}return}
+ if(SR){const st=await micState();let seen=false;try{seen=!!localStorage.getItem(MICK)}catch(e){}
+  if(st==='denied'){$('#micDlgT').textContent='Mikrofon masih diblokir';$('#micDlgP').textContent='Izinkan lewat ikon gembok di sebelah alamat web, atau Pengaturan HP › Aplikasi › Chrome › Izin › Mikrofon. Setelah itu tekan mikrofon lagi.';$('#micGo').hidden=true;$('#micDlg').showModal();return}
+  if(st!=='granted'&&!seen){$('#micDlgT').textContent='Rumah Kita perlu mikrofon';$('#micDlgP').textContent='Mikrofon hanya aktif saat Anda menekan tombol ini, untuk mengubah ucapan menjadi catatan uang. Setelah ini HP akan meminta izin. Pilih Izinkan.';$('#micGo').hidden=false;$('#micDlg').showModal();return}}
+ startRec()};
+$('#micGo').onclick=()=>{try{localStorage.setItem(MICK,'1')}catch(e){}$('#micDlg').close();startRec()};
+function startRec(){
  if(!SR){$('#txSay').focus();$('#txSayInfo').textContent='HP ini belum mendukung mikrofon langsung di aplikasi. Ketuk ikon mikrofon di keyboard, lalu bicara.';return}
  try{rec=new SR()}catch(e){rec=null;$('#txSay').focus();return}
  rec.lang='id-ID';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;let fin='';
  rec.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;$('#txSay').value=s;if(e.results[e.results.length-1].isFinal)fin=s};
  rec.onerror=e=>{const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'Izin mikrofon ditolak. Izinkan mikrofon untuk aplikasi ini di pengaturan HP, atau pakai ikon mikrofon di keyboard.':e.error==='no-speech'?'Tidak terdengar suara. Tekan mikrofon dan coba lagi.':'Mikrofon tidak bisa dipakai saat ini. Coba ikon mikrofon di keyboard.';$('#txSayInfo').textContent=m;if(e.error!=='no-speech')$('#txSay').focus()};
  rec.onend=()=>{$('#txMic').classList.remove('rec');$('#txMic').setAttribute('aria-label','Catat dengan suara');rec=null;const v=fin||$('#txSay').value;if(v.trim())applySay(v,true)};
- try{rec.start();$('#txMic').classList.add('rec');$('#txMic').setAttribute('aria-label','Berhenti merekam');$('#txSay').value='';$('#txSayInfo').textContent='Mendengarkan… contoh: “bensin lima puluh ribu pakai BCA”.'}catch(e){rec=null;$('#txSay').focus()}};
+ try{rec.start();$('#txMic').classList.add('rec');$('#txMic').setAttribute('aria-label','Berhenti merekam');$('#txSay').value='';$('#txSayInfo').textContent='Mendengarkan… contoh: “bensin lima puluh ribu pakai BCA”.'}catch(e){rec=null;$('#txSay').focus()}}
 const MODEK='rumahkita.caraCatat';
 function setMode(m){m=m==='suara'?'suara':'ketik';try{localStorage.setItem(MODEK,m)}catch(e){}
  $$('#txMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const v=m==='suara';
