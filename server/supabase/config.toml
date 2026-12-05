@@ -1,0 +1,10 @@
+# Pengaturan Edge Function Rumah Kita
+[functions.asisten]
+verify_jwt = true
+
+[functions.buat-pembayaran]
+verify_jwt = true
+
+# Dipanggil server Midtrans, jadi tidak membawa token login
+[functions.midtrans-notifikasi]
+verify_jwt = false

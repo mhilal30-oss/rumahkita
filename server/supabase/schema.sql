@@ -1,0 +1,190 @@
+-- =====================================================================
+-- Rumah Kita — struktur database Supabase
+-- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run.
+-- =====================================================================
+
+create extension if not exists pgcrypto;
+
+-- Satu baris per keluarga (satu pembelian = satu keluarga)
+create table if not exists public.keluarga (
+  id                 uuid primary key default gen_random_uuid(),
+  nama               text not null default 'Keluarga Kita',
+  kode_undangan      text not null unique,
+  lunas              boolean not null default false,
+  lunas_pada         timestamptz,
+  maks_anggota       int not null default 2,
+  kuota_ai_bulanan   int not null default 10,
+  kuota_ai_tambahan  int not null default 0,
+  pengaturan         jsonb not null default '{}'::jsonb,
+  dibuat_oleh        uuid references auth.users(id) on delete set null,
+  dibuat_pada        timestamptz not null default now()
+);
+
+-- Siapa saja anggota tiap keluarga. Satu akun hanya boleh di satu keluarga.
+create table if not exists public.anggota (
+  keluarga_id     uuid not null references public.keluarga(id) on delete cascade,
+  user_id         uuid not null references auth.users(id) on delete cascade,
+  peran           text not null default 'anggota' check (peran in ('pemilik','anggota')),
+  bergabung_pada  timestamptz not null default now(),
+  primary key (keluarga_id, user_id)
+);
+create unique index if not exists anggota_satu_keluarga on public.anggota(user_id);
+
+-- Semua catatan aplikasi (uang, tagihan, belanja, anak, dst.) dalam satu tabel
+create table if not exists public.data (
+  keluarga_id  uuid not null references public.keluarga(id) on delete cascade,
+  id           text not null,
+  koleksi      text not null check (koleksi in
+               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores')),
+  isi          jsonb not null,
+  diubah_pada  timestamptz not null default now(),
+  diubah_oleh  uuid default auth.uid(),
+  primary key (keluarga_id, id),
+  check (pg_column_size(isi) < 200000)
+);
+create index if not exists data_keluarga_koleksi on public.data(keluarga_id, koleksi);
+
+-- Pesanan pembayaran (Midtrans)
+create table if not exists public.pesanan (
+  order_id        text primary key,
+  keluarga_id     uuid not null references public.keluarga(id) on delete cascade,
+  jenis           text not null check (jenis in ('lisensi','kuota')),
+  jumlah          int not null,
+  status          text not null default 'menunggu',
+  dibuat_pada     timestamptz not null default now(),
+  diperbarui_pada timestamptz not null default now()
+);
+
+-- Pemakaian asisten AI per bulan
+create table if not exists public.pemakaian_ai (
+  keluarga_id  uuid not null references public.keluarga(id) on delete cascade,
+  bulan        text not null,               -- 'YYYY-MM'
+  jumlah       int not null default 0,
+  primary key (keluarga_id, bulan)
+);
+
+-- ---------------------------------------------------------------------
+-- Fungsi bantu
+-- ---------------------------------------------------------------------
+create or replace function public.keluarga_saya() returns uuid
+language sql stable security definer set search_path = public as $$
+  select keluarga_id from anggota where user_id = auth.uid() limit 1
+$$;
+
+create or replace function public.keluarga_lunas(k uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select lunas from keluarga where id = k), false)
+$$;
+
+-- Membuat keluarga baru; pembuatnya jadi pemilik
+create or replace function public.buat_keluarga(p_nama text) returns public.keluarga
+language plpgsql security definer set search_path = public as $$
+declare k keluarga; kode text;
+begin
+  if auth.uid() is null then raise exception 'Silakan masuk dulu.'; end if;
+  if exists (select 1 from anggota where user_id = auth.uid()) then
+    raise exception 'Akun ini sudah tergabung dalam sebuah keluarga.';
+  end if;
+  loop
+    kode := upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 6));
+    exit when not exists (select 1 from keluarga where kode_undangan = kode);
+  end loop;
+  insert into keluarga (nama, kode_undangan, dibuat_oleh)
+  values (coalesce(nullif(trim(p_nama), ''), 'Keluarga Kita'), kode, auth.uid())
+  returning * into k;
+  insert into anggota (keluarga_id, user_id, peran) values (k.id, auth.uid(), 'pemilik');
+  return k;
+end $$;
+
+-- Bergabung ke keluarga pasangan dengan kode undangan
+create or replace function public.gabung_keluarga(p_kode text) returns public.keluarga
+language plpgsql security definer set search_path = public as $$
+declare k keluarga; n int;
+begin
+  if auth.uid() is null then raise exception 'Silakan masuk dulu.'; end if;
+  if exists (select 1 from anggota where user_id = auth.uid()) then
+    raise exception 'Akun ini sudah tergabung dalam sebuah keluarga.';
+  end if;
+  select * into k from keluarga where kode_undangan = upper(trim(p_kode));
+  if not found then raise exception 'Kode keluarga tidak ditemukan.'; end if;
+  select count(*) into n from anggota where keluarga_id = k.id;
+  if n >= k.maks_anggota then raise exception 'Keluarga ini sudah penuh.'; end if;
+  insert into anggota (keluarga_id, user_id, peran) values (k.id, auth.uid(), 'anggota');
+  return k;
+end $$;
+
+-- Dipakai webhook pembayaran (service role saja)
+create or replace function public.tambah_kuota_ai(k uuid, n int) returns void
+language sql security definer set search_path = public as $$
+  update keluarga set kuota_ai_tambahan = kuota_ai_tambahan + n where id = k
+$$;
+
+create or replace function public.catat_pemakaian_ai(k uuid, b text, pakai_tambahan boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into pemakaian_ai (keluarga_id, bulan, jumlah) values (k, b, 1)
+  on conflict (keluarga_id, bulan) do update set jumlah = pemakaian_ai.jumlah + 1;
+  if pakai_tambahan then
+    update keluarga set kuota_ai_tambahan = greatest(0, kuota_ai_tambahan - 1) where id = k;
+  end if;
+end $$;
+
+revoke all on function public.buat_keluarga(text), public.gabung_keluarga(text) from public, anon;
+grant execute on function public.buat_keluarga(text), public.gabung_keluarga(text) to authenticated;
+revoke all on function public.tambah_kuota_ai(uuid,int), public.catat_pemakaian_ai(uuid,text,boolean) from public, anon, authenticated;
+grant execute on function public.tambah_kuota_ai(uuid,int), public.catat_pemakaian_ai(uuid,text,boolean) to service_role;
+
+-- ---------------------------------------------------------------------
+-- Keamanan baris (RLS): tiap keluarga hanya melihat datanya sendiri
+-- ---------------------------------------------------------------------
+alter table public.keluarga     enable row level security;
+alter table public.anggota      enable row level security;
+alter table public.data         enable row level security;
+alter table public.pesanan      enable row level security;
+alter table public.pemakaian_ai enable row level security;
+
+drop policy if exists "baca keluarga sendiri" on public.keluarga;
+create policy "baca keluarga sendiri" on public.keluarga
+  for select to authenticated using (id = public.keluarga_saya());
+drop policy if exists "ubah nama dan pengaturan" on public.keluarga;
+create policy "ubah nama dan pengaturan" on public.keluarga
+  for update to authenticated using (id = public.keluarga_saya()) with check (id = public.keluarga_saya());
+-- Anggota hanya boleh mengubah nama & pengaturan, bukan status lunas/kuota
+revoke update on public.keluarga from anon, authenticated;
+grant update (nama, pengaturan) on public.keluarga to authenticated;
+
+drop policy if exists "lihat anggota keluarga" on public.anggota;
+create policy "lihat anggota keluarga" on public.anggota
+  for select to authenticated using (keluarga_id = public.keluarga_saya());
+
+drop policy if exists "baca data keluarga" on public.data;
+create policy "baca data keluarga" on public.data
+  for select to authenticated using (keluarga_id = public.keluarga_saya());
+drop policy if exists "tambah data keluarga" on public.data;
+create policy "tambah data keluarga" on public.data
+  for insert to authenticated
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+drop policy if exists "ubah data keluarga" on public.data;
+create policy "ubah data keluarga" on public.data
+  for update to authenticated
+  using (keluarga_id = public.keluarga_saya())
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+drop policy if exists "hapus data keluarga" on public.data;
+create policy "hapus data keluarga" on public.data
+  for delete to authenticated using (keluarga_id = public.keluarga_saya());
+
+drop policy if exists "lihat pesanan sendiri" on public.pesanan;
+create policy "lihat pesanan sendiri" on public.pesanan
+  for select to authenticated using (keluarga_id = public.keluarga_saya());
+
+drop policy if exists "lihat pemakaian ai" on public.pemakaian_ai;
+create policy "lihat pemakaian ai" on public.pemakaian_ai
+  for select to authenticated using (keluarga_id = public.keluarga_saya());
+
+-- ---------------------------------------------------------------------
+-- Sinkron langsung ke HP pasangan (Realtime)
+-- ---------------------------------------------------------------------
+do $$ begin
+  begin alter publication supabase_realtime add table public.data;     exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.keluarga; exception when duplicate_object then null; end;
+end $$;
