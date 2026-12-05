@@ -479,7 +479,7 @@ const walName=id=>{const w=wallets();return (w.find(x=>x.id===id)||w[0]||{}).nam
 const walOf=t=>{const w=wallets();return w.some(x=>x.id===t.wal)?t.wal:(w[0]||{}).id};
 function walBal(){const w=wallets();if(!w.length||!S.set.openDate)return null;const b=Object.fromEntries(w.map(x=>[x.id,+x.bal||0]));
  S.tx.forEach(t=>{if(!(t.date>=S.set.openDate&&t.date<=TODAY))return;const a=walOf(t);
-  if(t.type==='tr'){b[a]-=t.amt;const z=w.some(x=>x.id===t.wal2)?t.wal2:null;if(z)b[z]+=t.amt}else b[a]+=t.type==='in'?t.amt:-t.amt});return b}
+  if(t.type==='tr'){b[a]-=t.amt;b[walOf({wal:t.wal2})]+=t.amt}else b[a]+=t.type==='in'?t.amt:-t.amt});return b}
 const LASTW='rumahkita.dompet.terakhir';
 const walRow=(w={})=>`<div class="walrow" data-id="${esc(w.id||rid())}"><input class="wN" placeholder="Nama, mis. BCA" maxlength="30" value="${esc(w.name||'')}" aria-label="Nama dompet"><input class="wB" inputmode="numeric" placeholder="Saldo" value="${w.bal!==undefined&&w.bal!==''?nf.format(w.bal):''}" aria-label="Saldo"><button type="button" class="x" data-wdel aria-label="Hapus dompet">×</button></div>`;
 function fillSelects(){
@@ -968,7 +968,7 @@ async function start(){
  if(session)boot(session);else showGate('masuk')}
 $('#btnGoogle').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:APPURL}});
 let recovering=/type=recovery/.test(location.hash),pwSignup=false;
-const pwMsg=m=>{m=String(m||'');if(/invalid login/i.test(m))return 'Email atau kata sandi salah. Belum pernah membuat kata sandi? Pakai "Masuk tanpa kata sandi" di bawah, lalu buat kata sandi di Pengaturan.';
+const pwMsg=m=>{m=String(m||'');if(/invalid login/i.test(m))return 'Email atau kata sandi salah. Kalau akun ini dulu masuk lewat tautan email, ketuk "Lupa kata sandi" untuk membuat kata sandi baru, lalu masuk lagi di sini.';
  if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Buka email dari Supabase dan ketuk tautannya dulu.';
  if(/already registered|already exists/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk, atau pakai "Lupa kata sandi".';
  if(/at least|short|weak/i.test(m))return 'Kata sandi terlalu pendek atau lemah. Pakai minimal 8 karakter campuran huruf dan angka.';
@@ -1026,7 +1026,7 @@ $('#openSet').addEventListener('click',async()=>{if(!FAM)return;try{$('#stHp').v
  $('#stInfo').textContent='Memuat sisa kuota asisten…';
  const {data:p}=await sb.from('pemakaian_ai').select('jumlah').eq('keluarga_id',FAM.id).eq('bulan',new Date().toISOString().slice(0,7)).maybeSingle();
  $('#stInfo').textContent=`Asisten: sisa ${Math.max(0,FAM.kuota_ai_bulanan-(p?.jumlah||0))} pertanyaan bulan ini, ditambah ${FAM.kuota_ai_tambahan} kuota tambahan.`});
-if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(()=>{}))}
+if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;const busyNow=()=>!!document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');let pendingReload=false;const doReload=()=>{if(reloaded)return;if(busyNow()){pendingReload=true;return}reloaded=true;location.reload()};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW)doReload()});document.addEventListener('visibilitychange',()=>{if(pendingReload&&document.visibilityState==='hidden'){pendingReload=false;doReload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(()=>{}))}
 render();start();
 }
 </script>
