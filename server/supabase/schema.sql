@@ -189,3 +189,10 @@ do $$ begin
   begin alter publication supabase_realtime add table public.data;     exception when duplicate_object then null; end;
   begin alter publication supabase_realtime add table public.keluarga; exception when duplicate_object then null; end;
 end $$;
+
+-- ---------------------------------------------------------------------
+-- Masa uji coba (aktif sekarang): keluarga baru langsung aktif tanpa bayar.
+-- Saat pembayaran Mayar siap, jalankan:
+--   alter table public.keluarga alter column lunas set default false;
+-- ---------------------------------------------------------------------
+alter table public.keluarga alter column lunas set default true;
