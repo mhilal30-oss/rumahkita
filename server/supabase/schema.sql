@@ -3,7 +3,6 @@
 -- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run.
 -- =====================================================================
 
-create extension if not exists pgcrypto;
 
 -- Satu baris per keluarga (satu pembelian = satu keluarga)
 create table if not exists public.keluarga (
@@ -88,7 +87,7 @@ begin
     raise exception 'Akun ini sudah tergabung dalam sebuah keluarga.';
   end if;
   loop
-    kode := upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 6));
+    kode := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
     exit when not exists (select 1 from keluarga where kode_undangan = kode);
   end loop;
   insert into keluarga (nama, kode_undangan, dibuat_oleh)

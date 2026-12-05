@@ -1,7 +1,7 @@
-// Isi dua baris pertama dari Supabase: Project Settings > API
+// Alamat dan kunci publik Supabase (aman untuk publik; data dijaga aturan RLS di database)
 window.RUMAHKITA_CONFIG = {
-  supabaseUrl: 'https://XXXX.supabase.co',   // Project URL
-  supabaseAnonKey: 'ISI_ANON_KEY_DI_SINI',    // anon / publishable key (boleh publik)
-  harga: 'Rp99.000',                          // harga yang ditampilkan di layar aktivasi
-  google: true                                // false bila login Google belum disetel
+  supabaseUrl: 'https://tgirrgzvvqwjdtnadrgw.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnaXJyZ3p2dnF3amR0bmFkcmd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjU4NzUsImV4cCI6MjExMjA0MTg3NX0.A4-YznuVkSVuPlEL2ig_WLH5fSpTyUeUIcX4JdZQCUA',
+  harga: 'Rp99.000',
+  google: false   // ubah ke true setelah login Google disetel di Supabase
 };
