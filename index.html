@@ -822,9 +822,15 @@ async function start(){
  const {data:{session}}=await sb.auth.getSession();
  if(session)boot(session);else showGate('masuk')}
 $('#btnGoogle').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:APPURL}});
-$('#fMasuk').onsubmit=async e=>{e.preventDefault();const em=$('#mEmail').value.trim();const b=e.submitter;b.disabled=true;
- const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:APPURL}});b.disabled=false;
- $('#mInfo').textContent=error?'Gagal mengirim tautan. '+(/rate/i.test(error.message)?'Terlalu sering, coba lagi beberapa menit lagi.':'Coba lagi.'):'Tautan masuk sudah dikirim ke '+em+'. Buka email itu di HP ini.'};
+let otpWait=null;
+function otpCountdown(btn,sec){clearInterval(otpWait);let s=sec;btn.disabled=true;const t0=btn.dataset.t0||(btn.dataset.t0=btn.textContent);
+ const tick=()=>{if(s<=0){clearInterval(otpWait);btn.disabled=false;btn.textContent='Kirim ulang tautan';return}btn.textContent='Kirim ulang dalam '+s+' detik';s--};tick();otpWait=setInterval(tick,1000)}
+$('#fMasuk').onsubmit=async e=>{e.preventDefault();const em=$('#mEmail').value.trim();const b=$('#fMasuk button');if(b.disabled)return;b.disabled=true;
+ const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:APPURL}});
+ if(!error){$('#mInfo').textContent='Tautan masuk sudah dikirim ke '+em+'. Buka emailnya di HP ini dan cek juga folder Spam atau Promosi. Tautan hanya bisa dipakai sekali.';otpCountdown(b,60);return}
+ const m=String(error.message||''),sec=+((m.match(/after (\d+) second/)||[])[1]||0);
+ if(sec||/rate|too many|429/i.test(m)||error.status===429){$('#mInfo').textContent='Tautan sebelumnya sudah dikirim ke '+em+'. Cek email (termasuk Spam). Bila belum ada, kirim ulang setelah hitungan selesai.';otpCountdown(b,sec||60);return}
+ b.disabled=false;$('#mInfo').textContent='Gagal mengirim tautan. Periksa alamat email dan sinyal, lalu coba lagi.'};
 $('#fBuat').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';const {data,error}=await sb.rpc('buat_keluarga',{p_nama:$('#kNama').value});
  if(error){$('#kInfo').textContent=error.message;return}await loadFamily(data.id)};
 $('#fGabung').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';const {data,error}=await sb.rpc('gabung_keluarga',{p_kode:$('#kKode').value});
