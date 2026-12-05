@@ -900,7 +900,7 @@ $('#openSet').addEventListener('click',async()=>{if(!FAM)return;try{$('#stHp').v
  $('#stInfo').textContent='Memuat sisa kuota asisten…';
  const {data:p}=await sb.from('pemakaian_ai').select('jumlah').eq('keluarga_id',FAM.id).eq('bulan',new Date().toISOString().slice(0,7)).maybeSingle();
  $('#stInfo').textContent=`Asisten: sisa ${Math.max(0,FAM.kuota_ai_bulanan-(p?.jumlah||0))} pertanyaan bulan ini, ditambah ${FAM.kuota_ai_tambahan} kuota tambahan.`});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(()=>{}))}
 render();start();
 }
 </script>
