@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumah Kita</title>
-<meta name="theme-color" content="#0f5c4a">
+<meta name="theme-color" content="#1f3a5f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -20,9 +20,11 @@
    COLOUR+TYPE: hijau pandan dominan, pasir hangat, aksen merah cabai; Plus Jakarta Sans
    LAYOUT: pita hijau atas, tab bergulir, satu kolom tenang; dua kolom di atas 900px */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8efe9);--mute:light-dark(#5b6a63,#9fb0a7);
---pan:light-dark(#0f5c4a,#0f5c4a);--pan2:light-dark(#e6f1ec,#16271f);--sand:light-dark(#f6efe3,#1b211c);
---line:light-dark(#e3e7e4,#26322c);--card:light-dark(#ffffff,#141e19);--chili:light-dark(#d93a2e,#ff6b5e);--ok:light-dark(#1d8a5a,#4cc38a);--warn:light-dark(#b7791f,#f0b04f)}
+--bg:light-dark(#f4f6f9,#0d131b);--ink:light-dark(#16202c,#e6ecf3);--mute:light-dark(#5d6b7b,#9aa8b8);
+--pan:light-dark(#1f3a5f,#22406a);--pan2:light-dark(#e4ebf4,#172435);--sand:light-dark(#fbf3e4,#211d15);
+--line:light-dark(#e1e6ed,#243245);--card:light-dark(#ffffff,#131c27);--chili:light-dark(#c0392b,#ff6b5e);--ok:light-dark(#2e7d5b,#4cc38a);--warn:light-dark(#b7791f,#f0b04f);
+--acc:light-dark(#e9a23b,#f0b04f);--onacc:light-dark(#4a3005,#2a1b02);--hi:light-dark(#1f3a5f,#8fb4e3);
+--c1:light-dark(#1f3a5f,#8fb4e3);--c2:light-dark(#e9a23b,#f0b04f);--c3:light-dark(#4f7cac,#5f8fc4);--c4:light-dark(#9fbbdc,#c3d5ec);--c5:light-dark(#b9682e,#d98b52);--c6:light-dark(#2e7d5b,#4cc38a);--c7:light-dark(#9aa8b8,#5d6b7b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -33,10 +35,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top small{opacity:.8;display:block;font-size:13px}
 .gear{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
 #nav{position:sticky;top:0;z-index:5;background:var(--pan);display:flex;gap:4px;overflow-x:auto;padding:12px max(5vw,16px) 0;scrollbar-width:none}
-#nav a{flex:none;color:#dcefe6;text-decoration:none;padding:10px 14px 12px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;min-height:44px}
-#nav a[aria-current]{background:var(--bg);color:var(--pan)}
-:root[data-theme=dark] #nav a[aria-current]{color:#7fd6b2}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #nav a[aria-current]{color:#7fd6b2}}
+#nav a{flex:none;color:#d6e1ee;text-decoration:none;padding:10px 14px 12px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;min-height:44px}
+#nav a[aria-current]{background:var(--bg);color:var(--hi)}
+:root[data-theme=dark] #nav a[aria-current]{color:#8fb4e3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #nav a[aria-current]{color:#8fb4e3}}
 main{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 80px}
 section[data-v]{display:none}section[data-v].on{display:block}
 h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -51,17 +53,23 @@ h3{font-size:17px;margin:0 0 10px;font-weight:700}
 .env .l{display:flex;justify-content:space-between;gap:8px;font-size:14px}.env .l span:last-child{white-space:nowrap;color:var(--mute)}
 .bar{height:10px;border-radius:6px;background:var(--pan2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pan);border-radius:6px}
 .bar i.over{background:var(--chili)}.bar i.near{background:var(--warn)}
-:root[data-theme=dark] .bar i:not(.over):not(.near){background:#3fae85}
+:root[data-theme=dark] .bar i:not(.over):not(.near){background:#6e9bd3}
 form.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}
 label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
 input,select,textarea{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;width:100%}
 textarea{min-height:90px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6cc8a3;outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--pan);color:#fff;font-weight:700;cursor:pointer}
 .btn.ghost{background:var(--pan2);color:var(--ink)}.btn.red{background:var(--chili)}
 .seg{display:flex;gap:4px;background:var(--pan2);border-radius:12px;padding:4px}
 .seg button{flex:1;min-height:38px;border:0;background:none;border-radius:9px;font-weight:600;cursor:pointer}
 [hidden]{display:none!important}
+.donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.donut svg{width:132px;height:132px}.dl1{font-size:8px;fill:var(--mute)}.dl2{font-size:12px;font-weight:800;fill:var(--ink)}
+.dleg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.dleg li{display:flex;align-items:center;gap:8px}.dleg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dleg i,.tleg i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.trend{width:100%;height:auto;display:block}.trend .tl{font-size:10px;fill:var(--mute)}
+.tleg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:4px}.tleg span{display:inline-flex;align-items:center;gap:6px}
 .walrow{display:grid;grid-template-columns:1fr 1.15fr 40px;gap:8px;align-items:center}
 .walrow input{min-width:0}
 .wtot{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:15px}
@@ -70,8 +78,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .wlist b.neg{color:var(--neg,#c0392b)}
 .say{display:flex;gap:8px;align-items:center;margin-top:12px}
 .say input{flex:1;min-width:0}
-.micbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--pan);color:#fff;display:grid;place-items:center;cursor:pointer}
-.micbtn.rec{background:#c0392b;animation:pulse 1.2s infinite}
+.micbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center;cursor:pointer}
+.micbtn.rec{background:var(--chili);color:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.2)}}
 @media (prefers-reduced-motion:reduce){.micbtn.rec{animation:none}}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -91,14 +99,14 @@ ul.list li:first-child{border-top:0}
 .date{flex:none;width:54px;text-align:center;border-radius:12px;background:var(--pan2);padding:6px 0;line-height:1.1}
 .date b{display:block;font-size:20px}.date span{font-size:12px;color:var(--mute)}
 .date.hol{background:color-mix(in srgb,var(--warn) 16%,transparent)}.date.hol b{color:var(--warn)}
-.act{border:0;background:var(--pan2);margin-bottom:16px}.act.bad{background:color-mix(in srgb,var(--chili) 9%,var(--card))}
+.act{border:0;background:var(--pan2);margin-bottom:16px}.act.bad{background:var(--card);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--chili)}
 .act .tag{flex:none;width:78px;text-align:center}
 .act ul.list li{border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
 .act .tot{font-size:clamp(22px,4vw,28px);font-weight:800;white-space:nowrap}
-.go{color:var(--pan);font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
-:root[data-theme=dark] .go{color:#7fd6b2}
-.nextc{background:var(--pan);color:#fff;border:0}.nextc .mute{color:#cfe6dc}.nextc .big{font-size:clamp(30px,6vw,44px)}
-.nextc .btn{background:#fff;color:var(--pan)}.nextc .btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+.go{color:var(--hi);font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+:root[data-theme=dark] .go{color:#8fb4e3}
+.nextc{background:var(--pan);color:#fff;border:0}.nextc .mute{color:#c9d6e6}.nextc .big{font-size:clamp(30px,6vw,44px)}
+.nextc .btn{background:#fff;color:#1f3a5f}.nextc .btn.ghost{background:rgba(255,255,255,.15);color:#fff}
 .wa{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:10px;background:var(--pan2);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 .gh{padding:14px 0 4px!important;border-top:0!important;font-size:13px;font-weight:800;color:var(--mute)}
 .btn[data-st]{opacity:.85}
@@ -112,10 +120,10 @@ ul.list li:first-child{border-top:0}
 @media(max-width:700px){#nav{display:none}.top{padding-bottom:16px}
  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font-size:12px;color:var(--mute);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
- .bnav [aria-current]{color:var(--pan);font-weight:800}
- :root[data-theme=dark] .bnav [aria-current]{color:#7fd6b2}
+ .bnav [aria-current]{color:var(--hi);font-weight:800}
+ :root[data-theme=dark] .bnav [aria-current]{color:#8fb4e3}
  main{padding-bottom:110px}.toast{bottom:84px}html{scroll-padding-bottom:96px}}
-#heroNote .linkbtn{color:var(--pan);font-weight:700}
+#heroNote .linkbtn{color:var(--hi);font-weight:700}
 .sxhead{position:sticky;top:-20px;z-index:3;background:var(--card);margin:-20px -20px 0;padding:14px 12px 10px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .sxhead .x{font-size:28px;color:var(--ink)}
 .sxfoot{position:sticky;bottom:-20px;z-index:3;background:var(--card);margin:0 -20px -20px;padding:10px 20px 16px;border-top:1px solid var(--line)}
@@ -132,12 +140,12 @@ details.sx[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .gate{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:48px 16px}
 .gate[hidden]{display:none}body.gated{overflow:hidden}
 .gbox{width:100%;max-width:420px;display:grid;gap:14px}.gbox h2{margin:8px 0 0}
-.glogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--pan)}
-:root[data-theme=dark] .glogo{color:#7fd6b2}
+.glogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--hi)}
+:root[data-theme=dark] .glogo{color:#8fb4e3}
 .f1{display:grid;gap:10px}.or{text-align:center;color:var(--mute);margin:2px 0}
 .linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;cursor:pointer;justify-self:center}
-.ico{flex:none;width:42px;height:42px;border-radius:13px;background:var(--pan2);color:var(--pan);display:grid;place-items:center}
-:root[data-theme=dark] .ico{color:#7fd6b2}
+.ico{flex:none;width:42px;height:42px;border-radius:13px;background:var(--pan2);color:var(--hi);display:grid;place-items:center}
+:root[data-theme=dark] .ico{color:#8fb4e3}
 .ico.in{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 #nav a{display:inline-flex;align-items:center;gap:7px}#nav a svg{opacity:.9}
 .eico{color:var(--mute);display:grid;place-items:center;margin:0 auto 8px}
@@ -177,12 +185,39 @@ dialog .in{padding:20px;display:grid;gap:12px;max-height:85vh;overflow:auto}
 .age{font-size:14px;color:var(--mute);font-weight:500}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+@media (prefers-reduced-motion:no-preference){
+section[data-v].on.enter{animation:vin .24s ease-out both}
+section.enter .card{animation:cin .34s cubic-bezier(.2,.8,.2,1) both}
+section.enter .grid>.card:nth-child(2),section.enter .grid>div>.card:nth-child(2){animation-delay:.05s}
+section.enter .grid>.card:nth-child(3),section.enter .grid>div>.card:nth-child(3){animation-delay:.1s}
+section.enter .grid>.card:nth-child(n+4){animation-delay:.14s}
+section.enter .bar i{animation:growx .7s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
+section.enter .tbar{animation:growy .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom;transform-box:fill-box}
+section.enter .dseg{animation:dash .8s cubic-bezier(.2,.7,.2,1) both}
+.btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
+.btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
+dialog[open]{animation:dlg .24s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:fade .2s ease-out}
+.toast{transition:opacity .2s ease,transform .22s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,10px)}
+.toast.on{transform:translate(-50%,0)}
+li.new{animation:lin .45s cubic-bezier(.2,.8,.2,1)}
+details.sx[open]>.sxb{animation:fade .2s ease-out}
+}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@keyframes cin{from{opacity:0;transform:translateY(10px)}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes dash{from{stroke-dasharray:0 999}}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+@keyframes lin{from{opacity:0;transform:translateX(-10px);background:var(--pan2)}}
+
 @media(max-width:600px){.hide-s{display:none}.card{padding:15px}}
 </style>
 </head>
 <body>
 <div id="gate" class="gate"><div class="gbox">
- <div class="glogo"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#0f5c4a" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#f6c34a"/></svg>Rumah Kita</div>
+ <div class="glogo"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#1f3a5f" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#f6c34a"/></svg>Rumah Kita</div>
  <div data-g="muat"><p id="gMuat" class="mute">Memuat…</p></div>
  <div data-g="conf" hidden><h2>Aplikasi belum disetel</h2><p>Isi file config.js dengan Project URL dan anon key dari Supabase (Project Settings › API).</p></div>
  <div data-g="masuk" hidden><h2 id="pwTitle">Masuk ke Rumah Kita</h2>
@@ -264,6 +299,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     </form>
    </div>
    <div class="card"><h3>Amplop anggaran</h3><div class="env" id="uEnv"></div><p class="note">Ubah batas tiap amplop di Pengaturan.</p></div>
+   <div class="card"><h3>Grafik keuangan</h3><div id="uChart"></div></div>
   </div>
   <div class="card">
    <div class="monthbar"><button class="btn ghost" id="mPrev" type="button" aria-label="Bulan sebelumnya">‹</button><b id="mLbl"></b><button class="btn ghost" id="mNext" type="button" aria-label="Bulan berikutnya">›</button><span class="grow"></span><button class="btn ghost" id="copySum" type="button">Salin ringkasan</button></div>
@@ -467,7 +503,7 @@ addEventListener('online',()=>{sync();if(FAM&&FAM.lunas)loadAll()});addEventList
 async function send(fn){pend++;sync();try{let r=await fn();if(r&&r.error){await new Promise(z=>setTimeout(z,700+Math.random()*900));r=await fn();if(r&&r.error)throw r.error}return r}catch(e){fail(e);throw e}finally{pend--;sync()}}
 async function put(c,id,o){
  if(c==='set'){S.set=o;render();saveCache();return send(()=>sb.from('keluarga').update({pengaturan:o,nama:o.name||FAM.nama}).eq('id',FAM.id))}
- const i=S[c].findIndex(x=>x.id===id);const r={...o,id};i<0?S[c].push(r):S[c][i]=r;
+ const i=S[c].findIndex(x=>x.id===id);const r={...o,id};i<0?S[c].push(r):S[c][i]=r;if(i<0&&c==='tx'){NEWID=id;setTimeout(()=>{if(NEWID===id)NEWID=null},800)}
  render();saveCache();const body={...o};delete body.id;
  return send(()=>sb.from('data').upsert({keluarga_id:FAM.id,id,koleksi:c,isi:body,diubah_pada:new Date().toISOString()}))}
 async function del(c,id){S[c]=S[c].filter(x=>x.id!==id);render();saveCache();return send(()=>sb.from('data').delete().eq('keluarga_id',FAM.id).eq('id',id))}
@@ -600,7 +636,27 @@ function setMode(m){m=m==='suara'?'suara':'ketik';try{localStorage.setItem(MODEK
 $('#txMode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 {let m='ketik';try{m=localStorage.getItem(MODEK)||'ketik'}catch(e){}setMode(m)}
 $('#txSay').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applySay($('#txSay').value,true);$('#txSay').blur()}};
+
+/* ---------- grafik ---------- */
+const CCOL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)'];
+const short=v=>{const a=Math.abs(v),g=v<0?'−':'';return a>=1e9?g+(a/1e9).toFixed(1).replace('.0','').replace('.',',')+' M':a>=1e6?g+(a/1e6).toFixed(1).replace('.0','').replace('.',',')+' jt':a>=1e3?g+Math.round(a/1e3)+' rb':g+a};
+function chartsHTML(d){const mk=ym(d),{o,by}=sums(mk);let h='';
+ if(o>0){let ent=Object.entries(by).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);if(ent.length>6){const rest=ent.slice(5).reduce((a,e)=>a+e[1],0);ent=[...ent.slice(0,5),['Lainnya',rest]]}
+  const C=2*Math.PI*40;let acc=0;const segs=ent.map(([k,v],i)=>{const len=v/o*C;const col=k==='Lainnya'?'var(--c7)':CCOL[i];const g=`<circle class="dseg" cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${Math.max(len-1.2,0.5)} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 50 50)"><title>${esc(k)}: ${rp(v)}</title></circle>`;acc+=len;return g}).join('');
+  h+=`<p class="mute" style="margin:0 0 8px">Pengeluaran ${MONL[d.getMonth()]} per pos</p><div class="donut"><svg viewBox="0 0 100 100" role="img" aria-label="Komposisi pengeluaran ${MONL[d.getMonth()]}"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--pan2)" stroke-width="14"/>${segs}<text x="50" y="47" text-anchor="middle" class="dl1">Total</text><text x="50" y="59" text-anchor="middle" class="dl2">${short(o)}</text></svg>
+  <ul class="dleg">${ent.map(([k,v],i)=>`<li><i style="background:${k==='Lainnya'?'var(--c7)':CCOL[i]}"></i><span>${esc(k)}</span><b>${Math.round(v/o*100)}%</b></li>`).join('')}</ul></div>`}
+ else h+=`<p class="mute" style="margin:0 0 8px">Belum ada pengeluaran di ${MONL[d.getMonth()]}. Grafik komposisi muncul setelah ada catatan.</p>`;
+ const ms=[];for(let k=5;k>=0;k--){const x=new Date(d.getFullYear(),d.getMonth()-k,1);const r=sums(ym(x));ms.push({l:MON[x.getMonth()],i:r.i,o:r.o})}
+ const mx=Math.max(1,...ms.map(m=>Math.max(m.i,m.o)));const W=320,H=150,B=118,bw=14,gap=W/6;
+ const bars=ms.map((m,k)=>{const x=k*gap+gap/2;const hi=m.i/mx*100,ho=m.o/mx*100;return `<rect class="tbar" x="${x-bw-1}" y="${B-hi}" width="${bw}" height="${Math.max(hi,0)}" rx="3" fill="var(--ok)" style="animation-delay:${k*40}ms"><title>${m.l}: masuk ${rp(m.i)}</title></rect><rect class="tbar" x="${x+1}" y="${B-ho}" width="${bw}" height="${Math.max(ho,0)}" rx="3" fill="var(--c1)" style="animation-delay:${k*40+20}ms"><title>${m.l}: keluar ${rp(m.o)}</title></rect><text x="${x}" y="${B+16}" text-anchor="middle" class="tl">${m.l}</text>`}).join('');
+ h+=`<p class="mute" style="margin:18px 0 6px">Masuk dan keluar 6 bulan terakhir</p><svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pemasukan dan pengeluaran 6 bulan terakhir"><line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="var(--line)"/><text x="2" y="10" class="tl" text-anchor="start">${short(mx)}</text>${bars}</svg>
+ <div class="tleg"><span><i style="background:var(--ok)"></i>Masuk</span><span><i style="background:var(--c1)"></i>Keluar</span></div>`;
+ return h}
 $('#mPrev').onclick=()=>{curM.setMonth(curM.getMonth()-1);render()};$('#mNext').onclick=()=>{curM.setMonth(curM.getMonth()+1);render()};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function countTo(el,v){const from=el._v??0;el._v=v;if(RM.matches||from===v||document.hidden){el.textContent=rp(v);return}
+ const t0=performance.now(),d=550;cancelAnimationFrame(el._raf);const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=rp(Math.round(from+(v-from)*e));if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step)}
+let NEWID=null;
 const monthTx=m=>S.tx.filter(t=>(t.date||'').startsWith(m));
 const sums=m=>{let i=0,o=0;const by={};monthTx(m).forEach(t=>{if(t.type==='tr')return;if(t.type==='in')i+=t.amt;else{o+=t.amt;by[t.cat]=(by[t.cat]||0)+t.amt}});return{i,o,by}};
 function envHTML(m){const{by}=sums(m),b=budgets();const cats=[...OUT.filter(c=>b[c]||by[c]),...Object.keys(by).filter(c=>!OUT.includes(c))];
@@ -769,12 +825,12 @@ function render(){
  syncCats();const fam=S.set.name||'Rumah Kita';$('#famName').textContent=fam;document.title=fam;
  $('#today').textContent=DAY[now.getDay()]+', '+now.getDate()+' '+MONL[now.getMonth()]+' '+now.getFullYear();
  const started=S.set.started||S.tx.length||S.bills.length;$('#welcome').style.display=started?'none':'';
- const m=ym(now),{i,o}=sums(m);const bal=saldoNow();const big=bal===null?i-o:bal;$('#heroBal').textContent=rp(big);$('#heroBal').className='big '+(big<0?'neg':'');$('#hIn').textContent=rp(i);$('#hOut').textContent=rp(o);
+ const m=ym(now),{i,o}=sums(m);const bal=saldoNow();const big=bal===null?i-o:bal;countTo($('#heroBal'),big);$('#heroBal').className='big '+(big<0?'neg':'');$('#hIn').textContent=rp(i);$('#hOut').textContent=rp(o);
  $('#heroLbl').textContent=bal===null?'Selisih masuk dan keluar '+MONL[now.getMonth()]:'Perkiraan saldo sekarang';
  $('#heroNote').innerHTML=bal===null?'Ini bukan saldo rekening. <button type="button" class="linkbtn" style="min-height:0;padding:0" data-open="set">Isi saldo awal</button> agar terlihat perkiraan uang yang benar-benar ada.':`Dari saldo awal ${rp(S.set.openBal)} per ${fmtD(S.set.openDate)}, ditambah semua catatan sesudahnya. Selisih ${MONL[now.getMonth()]}: ${rp(i-o)}.`;
  {const wb=walBal(),w=wallets();$('#hWal').hidden=!wb||w.length<2;if(wb&&w.length>1)$('#hWal').innerHTML=w.map(x=>`<li><span>${esc(x.name)}</span><b class="${wb[x.id]<0?'neg':''}">${rp(wb[x.id])}</b></li>`).join('')}
  const pd=+S.set.payday;if(pd){const d=nextPayday(pd);const n=Math.round((d-now)/864e5);$('#hPay').textContent=n?n+' hari lagi':'Hari ini'}else $('#hPay').textContent='atur di Pengaturan';
- $('#hEnv').innerHTML=envHTML(m);$('#uEnv').innerHTML=envHTML(ym(curM));
+ $('#hEnv').innerHTML=envHTML(m);$('#uEnv').innerHTML=envHTML(ym(curM));$('#uChart').innerHTML=chartsHTML(curM);
  const bs=[...S.bills].sort((a,b)=>billState(a).paid-billState(b).paid||a.day-b.day);
  $('#hBills').innerHTML=bs.length?bs.slice(0,5).map(b=>billLi(b,false)).join(''):emp('doc','Belum ada tagihan. Tambahkan di tab Tagihan.');
  const up=upcoming(14);$('#hAgenda').innerHTML=up.length?up.slice(0,6).map(agLi).join(''):emp('cal','Tidak ada acara dua minggu ini.');
@@ -784,7 +840,7 @@ function render(){
  const q=($('#txQ').value||'').trim().toLowerCase(),qn=num(q);
  const tl=(q?S.tx.filter(t=>[t.note,t.cat,t.who].join(' ').toLowerCase().includes(q)||(qn&&String(t.amt).includes(String(qn)))):monthTx(cm)).sort((a,b)=>b.date.localeCompare(a.date));
  $('#txQInfo').textContent=q?tl.length+' catatan cocok di semua bulan':'';
- const nw=wallets().length;$('#txList').innerHTML=tl.length?tl.map(t=>{const d=parse(t.date),tr=t.type==='tr';return `<li>${tr?`<div class="ico">${ic('wallet')}</div>`:catIc(t.cat,t.type==='in')}<span class="grow txr"><span class="r1"><span class="tn">${tr?'Pindah dana: '+esc(walName(walOf(t)))+' → '+esc(walName(t.wal2)):esc(t.cat)}</span><span class="amt ${t.type==='in'?'pos':''}">${tr?'':t.type==='in'?'+':'−'}${rp(t.amt).replace('−','')}</span></span><span class="mute meta">${d.getDate()} ${MON[d.getMonth()]}${q?' '+d.getFullYear():''} · ${esc([!tr&&nw>1?walName(walOf(t)):'',t.note,t.who].filter(Boolean).join(' · '))}</span></span><button class="x" data-edit="tx:${esc(t.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`}).join(''):emp(q?'dots':'wallet',q?'Tidak ada catatan yang cocok.':'Belum ada catatan bulan ini.');
+ const nw=wallets().length;$('#txList').innerHTML=tl.length?tl.map(t=>{const d=parse(t.date),tr=t.type==='tr';return `<li${t.id===NEWID?' class="new"':''}>${tr?`<div class="ico">${ic('wallet')}</div>`:catIc(t.cat,t.type==='in')}<span class="grow txr"><span class="r1"><span class="tn">${tr?'Pindah dana: '+esc(walName(walOf(t)))+' → '+esc(walName(t.wal2)):esc(t.cat)}</span><span class="amt ${t.type==='in'?'pos':''}">${tr?'':t.type==='in'?'+':'−'}${rp(t.amt).replace('−','')}</span></span><span class="mute meta">${d.getDate()} ${MON[d.getMonth()]}${q?' '+d.getFullYear():''} · ${esc([!tr&&nw>1?walName(walOf(t)):'',t.note,t.who].filter(Boolean).join(' · '))}</span></span><button class="x" data-edit="tx:${esc(t.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></li>`}).join(''):emp(q?'dots':'wallet',q?'Tidak ada catatan yang cocok.':'Belum ada catatan bulan ini.');
  $('#insight').innerHTML=insightHTML(cm);
  // dana darurat: rata-rata 3 bulan terakhir
  let tot=0,c=0;for(let k=1;k<=3;k++){const d=new Date(now.getFullYear(),now.getMonth()-k,1);const o2=sums(ym(d)).o;if(o2){tot+=o2;c++}}const avg=c?tot/c:sm.o;
@@ -899,7 +955,7 @@ lockNow();
 const NAVI={'#beranda':'home','#uang':'wallet','#tagihan':'doc','#belanja':'bag','#anak':'kid','#sehat':'health','#rumah':'tool','#agenda':'cal','#asisten':'chat'};
 $$('#nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',ic(NAVI[a.getAttribute('href')],18)));
 const VIEWS=['beranda','uang','tagihan','belanja','anak','sehat','rumah','agenda','asisten'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='beranda';$$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='beranda';$$('section[data-v]').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);if(on){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(s._et);s._et=setTimeout(()=>s.classList.remove('enter'),1100)}});
  $$('#nav a,#bnav a,#moreList a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));$('#moreBtn').toggleAttribute('aria-current',['belanja','sehat','rumah','agenda','asisten'].includes(v));}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
