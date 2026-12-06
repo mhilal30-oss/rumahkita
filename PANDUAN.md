@@ -50,8 +50,8 @@ Lewat dasbor, tanpa instal apa pun:
 | `ANTHROPIC_API_KEY` | kunci dari console.anthropic.com › API Keys |
 | `MAYAR_API_KEY` | API key dari dashboard Mayar |
 | `MAYAR_WEBHOOK_TOKEN` | kata acak panjang buatan Anda |
-| `APP_URL` | alamat aplikasi, mis. `https://mhilal30-oss.github.io/rumahkita/` |
-| `APP_ORIGIN` | `https://mhilal30-oss.github.io` |
+| `APP_URL` | alamat aplikasi, mis. `https://rumahkita.kriyakalastudio.com/` |
+| `APP_ORIGIN` | `https://rumahkita.kriyakalastudio.com` |
 | `HARGA_LISENSI` | `29000` (opsional) |
 | `HARGA_KUOTA` | `15000` (opsional) |
 
