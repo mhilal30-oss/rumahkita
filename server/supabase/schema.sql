@@ -11,6 +11,7 @@ create table if not exists public.keluarga (
   kode_undangan      text not null unique,
   lunas              boolean not null default false,
   lunas_pada         timestamptz,
+  trial_sampai       timestamptz default (now() + interval '3 days'),
   maks_anggota       int not null default 2,
   kuota_ai_bulanan   int not null default 10,
   kuota_ai_tambahan  int not null default 0,
@@ -74,7 +75,7 @@ $$;
 
 create or replace function public.keluarga_lunas(k uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((select lunas from keluarga where id = k and id = keluarga_saya()), false)
+  select coalesce((select lunas or coalesce(trial_sampai > now(), false) from keluarga where id = k and id = keluarga_saya()), false)
 $$;
 
 -- Membuat keluarga baru; pembuatnya jadi pemilik
@@ -195,4 +196,5 @@ end $$;
 -- Saat pembayaran Mayar siap, jalankan:
 --   alter table public.keluarga alter column lunas set default false;
 -- ---------------------------------------------------------------------
-alter table public.keluarga alter column lunas set default true;
+-- Mode jual: keluarga baru mendapat masa coba 3 hari (trial_sampai), lalu wajib aktivasi.
+

@@ -32,7 +32,7 @@ async function penggunaDanKeluarga(req: Request) {
 // ---- selesai bagian bantuan ----
 
 const SYSTEM = `Anda asisten rumah tangga untuk keluarga Indonesia di aplikasi Rumah Kita.
-Jawab dalam bahasa Indonesia yang hangat dan praktis, pakai Rupiah, harga dan kebiasaan Indonesia.
+Jawab dalam bahasa Indonesia yang hangat dan praktis, kecuali pengguna meminta bahasa Inggris. Pakai Rupiah, harga dan kebiasaan Indonesia.
 Teks polos tanpa markdown tebal atau tanda #; boleh pakai daftar dengan tanda •. Maksimal 300 kata.
 Untuk soal kesehatan anak, sarankan konfirmasi ke bidan atau dokter.
 Untuk soal investasi, beri informasi umum saja dan sebutkan bahwa Anda bukan penasihat keuangan.
@@ -44,7 +44,8 @@ Deno.serve(async (req) => {
     const r = await penggunaDanKeluarga(req);
     if (r.error) return r.error;
     const { db, keluarga: k } = r;
-    if (!k.lunas) return json({ error: "Aktifkan Rumah Kita dulu untuk memakai asisten." }, 402);
+    const masaCoba = !!k.trial_sampai && new Date(k.trial_sampai) > new Date();
+    if (!k.lunas && !masaCoba) return json({ error: "Aktifkan Rumah Kita dulu untuk memakai asisten." }, 402);
 
     const { prompt } = await req.json().catch(() => ({}));
     if (typeof prompt !== "string" || !prompt.trim()) return json({ error: "Pertanyaannya kosong." }, 400);
