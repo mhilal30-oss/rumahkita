@@ -52,7 +52,7 @@ Lewat dasbor, tanpa instal apa pun:
 | `MAYAR_WEBHOOK_TOKEN` | kata acak panjang buatan Anda |
 | `APP_URL` | alamat aplikasi, mis. `https://mhilal30-oss.github.io/rumahkita/` |
 | `APP_ORIGIN` | `https://mhilal30-oss.github.io` |
-| `HARGA_LISENSI` | `99000` (opsional) |
+| `HARGA_LISENSI` | `49000` (opsional) |
 | `HARGA_KUOTA` | `15000` (opsional) |
 
 `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` sudah tersedia otomatis.

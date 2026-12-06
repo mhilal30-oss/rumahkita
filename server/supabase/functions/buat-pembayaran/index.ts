@@ -68,7 +68,7 @@ async function verifikasiPesanan(db: SupabaseClient, p: Record<string, any>): Pr
 }
 
 const PRODUK = {
-  lisensi: { harga: Number(Deno.env.get("HARGA_LISENSI") ?? 99000), nama: "Rumah Kita - satu keluarga" },
+  lisensi: { harga: Number(Deno.env.get("HARGA_LISENSI") ?? 49000), nama: "Rumah Kita - satu keluarga" },
   kuota: { harga: Number(Deno.env.get("HARGA_KUOTA") ?? 15000), nama: "Rumah Kita - 100 pertanyaan asisten" },
 } as const;
 
