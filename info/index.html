@@ -71,10 +71,10 @@ p{margin:0}
 @media(max-width:480px){.bubble{font-size:14px;max-width:100%}.line{flex-wrap:wrap;gap:4px 12px;font-size:14px;justify-self:stretch}.voice{max-width:100%}}
 
 /* phone */
-.phone{position:relative;justify-self:center;width:min(360px,100%);background:#0d1a2b;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.phone{position:relative;justify-self:center;margin-top:34px;width:min(360px,100%);background:#0d1a2b;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .phone .screen{border-radius:34px 34px 0 0;overflow:hidden;background:#fff;height:620px}
 .phone iframe{border:0;width:100%;height:100%;display:block}
-.phone .tap{position:absolute;left:50%;top:-18px;transform:translateX(-50%);background:var(--amber);color:#2a1a02;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.phone .tap{position:absolute;left:0;right:0;top:-30px;text-align:center;color:#d6e1ee;font-weight:600;font-size:14px}
 .phone .static{display:none}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:20px}
@@ -197,11 +197,11 @@ footer a{color:#d6e1ee}
    <p class="note">Demo tanpa daftar. Sekali bayar, tanpa langganan. Android dan iPhone.</p>
    <div class="voice" aria-label="Contoh mencatat dengan suara">
     <div class="bubble"><span class="mic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a1a02" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"/></svg></span><span class="said">"Bensin lima puluh ribu pakai BCA"</span></div>
-    <div class="line">Transport &amp; bensin <b>−Rp50.000</b><span>BCA · hari ini</span></div>
+    <div class="line">Transport &amp; bensin <b>−Rp50.000</b><span>BCA, hari ini</span></div>
    </div>
   </div>
   <div class="phone">
-   <span class="tap">Ini aplikasinya, coba ketuk</span>
+   <span class="tap">Demo langsung, bisa diketuk</span>
    <div class="screen">
     <iframe src="https://rumahkita.kriyakalastudio.com/?demo=1" title="Demo langsung aplikasi Rumah Kita" loading="lazy"></iframe>
     <a class="static" href="https://rumahkita.kriyakalastudio.com/?demo=1"><img src="img/beranda.webp" alt="Halaman Beranda Rumah Kita: daftar perlu tindakan berisi imunisasi terlambat, pajak STNK, dan amplop listrik hampir habis" width="390" height="780"></a>
@@ -212,12 +212,12 @@ footer a{color:#d6e1ee}
 
 <section class="probs">
  <div class="wrap">
-  <h2>Uang rumah tangga jarang hilang sekaligus. Bocornya pelan-pelan.</h2>
+  <h2>Yang biasanya bikin uang habis sebelum gajian</h2>
   <div class="pgrid">
    <div>
     <svg viewBox="0 0 320 190" role="img" aria-label="Tiga amplop anggaran bertuliskan Dapur, Listrik, dan Sekolah; amplop listrik sudah terpakai 96%"><g transform="rotate(-7 56 110)"><rect x="8" y="70" width="96" height="78" rx="7" fill="#e6c48f"/><path d="M8 76 L56 110 L104 76" fill="none" stroke="#b98d4f" stroke-width="2.5"/><text x="56" y="136" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15" fill="#5b3d12">Dapur</text></g><g transform="rotate(3 160 84)"><rect x="112" y="44" width="96" height="78" rx="7" fill="#d7b07a"/><path d="M112 50 L160 84 L208 50" fill="none" stroke="#a87b3e" stroke-width="2.5"/><text x="160" y="110" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15" fill="#5b3d12">Listrik</text><rect x="166" y="34" width="40" height="20" rx="10" fill="#c0392b"/><text x="186" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="#fff">96%</text></g><g transform="rotate(-3 264 116)"><rect x="216" y="76" width="96" height="78" rx="7" fill="#f0d6a8"/><path d="M216 82 L264 116 L312 82" fill="none" stroke="#c49a5c" stroke-width="2.5"/><text x="264" y="142" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15" fill="#5b3d12">Sekolah</text></g><rect x="112" y="160" width="96" height="10" rx="5" fill="#eef1f5"/><rect x="112" y="160" width="92" height="10" rx="5" fill="#c0392b"/></svg>
     <h3>Amplop yang kelihatan isinya</h3>
-    <p>Tiap pos punya batas bulanan. Saat listrik atau jajan hampir habis, Rumah Kita memberi tahu sebelum tanggal tua.</p>
+    <p>Tiap pos punya batas bulanan. Saat pemakaian sudah lewat 85%, amplop itu muncul di daftar "Perlu tindakan".</p>
    </div>
    <div>
     <svg viewBox="0 0 320 190" role="img" aria-label="Struk panjang berisi catatan belanja harian">
@@ -233,7 +233,7 @@ footer a{color:#d6e1ee}
      <text x="104" y="160" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#c0392b">Total</text><text x="216" y="160" text-anchor="end" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#c0392b">120.000</text>
     </svg>
     <h3>Yang kecil-kecil tercatat</h3>
-    <p>Catat sambil jalan, cukup bicara. Grafik bulanan menunjukkan ke mana uang sebenarnya pergi.</p>
+    <p>Pengeluaran kecil bisa dicatat sambil jalan dengan suara, lalu terlihat totalnya di grafik bulanan.</p>
    </div>
    <div>
     <svg viewBox="0 0 320 190" role="img" aria-label="Kalender dinding dengan tanggal jatuh tempo dilingkari merah">
@@ -261,8 +261,8 @@ footer a{color:#d6e1ee}
  <div class="wrap">
   <div class="shot framed"><img src="img/uang.webp" alt="Tab Uang: tombol mikrofon untuk mencatat dengan suara dan daftar amplop anggaran dengan batang terisi" width="390" height="780" loading="lazy"></div>
   <div class="txt">
-   <h2>Catat dengan suara, per dompet.</h2>
-   <p>Ucapkan saja, atau ketik kalau lebih suka. Saldo BCA, tunai, dan GoPay terpisah, pindah dana tidak dihitung sebagai pengeluaran.</p>
+   <h2>Catat pengeluaran dengan suara</h2>
+   <p>Ucapkan atau ketik. Saldo tiap dompet (BCA, tunai, GoPay) dicatat terpisah, dan pindah dana antardompet tidak dihitung sebagai pengeluaran.</p>
    <ul>
     <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pos pengeluaran bisa diganti sesuai kebiasaan keluarga</li>
     <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Salah dengar? Tombol Batalkan muncul beberapa detik</li>
@@ -276,8 +276,8 @@ footer a{color:#d6e1ee}
  <div class="wrap">
   <div class="shot framed"><img src="img/grafik.webp" alt="Grafik lingkaran komposisi pengeluaran Desember dan grafik batang masuk dan keluar enam bulan" width="390" height="780" loading="lazy"></div>
   <div class="txt">
-   <h2>Kelihatan bocornya di mana.</h2>
-   <p>Lingkaran pengeluaran per pos dan batang masuk-keluar enam bulan terakhir. Rumah Kita juga menandai kategori yang naik dibanding biasanya.</p>
+   <h2>Grafik pengeluaran per pos</h2>
+   <p>Grafik lingkaran menunjukkan porsi tiap pos bulan ini, grafik batang membandingkan uang masuk dan keluar enam bulan terakhir. Pos yang naik dibanding tiga bulan lalu ikut ditampilkan.</p>
   </div>
  </div>
 </section>
@@ -286,8 +286,8 @@ footer a{color:#d6e1ee}
  <div class="wrap">
   <div class="shot framed"><img src="img/tagihan.webp" alt="Tab Tagihan: BPJS dan SPP minggu ini, cicilan motor dan PDAM nanti, dengan tombol Ingatkan pasangan" width="390" height="780" loading="lazy"></div>
   <div class="txt">
-   <h2>Tagihan, sebelum telat.</h2>
-   <p>PLN, PDAM, BPJS, SPP, cicilan. Dikelompokkan minggu ini dan nanti. Centang lunas, pengeluarannya tercatat sendiri.</p>
+   <h2>Pengingat tagihan bulanan</h2>
+   <p>PLN, PDAM, BPJS, SPP, dan cicilan dikelompokkan jadi "minggu ini" dan "nanti". Saat dicentang lunas, pengeluarannya langsung tercatat.</p>
    <ul>
     <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"Ingatkan pasangan" membuka WA dengan pesan siap kirim</li>
     <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pajak STNK, SIM, dan paspor diingatkan sebelum habis</li>
@@ -300,8 +300,8 @@ footer a{color:#d6e1ee}
  <div class="wrap">
   <div class="shot framed"><img src="img/anak.webp" alt="Tab Anak: profil Adik 5 bulan dengan kurva tumbuh kembang berat dan tinggi" width="390" height="780" loading="lazy"></div>
   <div class="txt">
-   <h2>Jadwal imunisasi, dihitung dari tanggal lahir.</h2>
-   <p>Mengikuti imunisasi rutin program Kemenkes, dari HB-0 sampai lanjutan 18 bulan. Yang terlambat ditandai merah. Berat dan tinggi tercatat sebagai kurva.</p>
+   <h2>Jadwal imunisasi dari tanggal lahir</h2>
+   <p>Mengikuti imunisasi rutin program Kemenkes, dari HB-0 sampai lanjutan usia 18 bulan. Imunisasi yang terlambat ditandai merah, dan catatan berat serta tinggi badan ditampilkan sebagai kurva.</p>
   </div>
  </div>
 </section>
@@ -309,8 +309,8 @@ footer a{color:#d6e1ee}
 <section class="themes">
  <div class="wrap">
   <div>
-   <h2>Rumahnya, warnanya sendiri.</h2>
-   <p>Lima palet warna, tema terang atau gelap, dan bahasa Indonesia atau Inggris. Tiap anggota keluarga memilih untuk HP-nya sendiri.</p>
+   <h2>Pilih warna, tema, dan bahasa</h2>
+   <p>Ada lima palet warna, tema terang atau gelap, serta bahasa Indonesia atau Inggris. Pilihan ini berlaku per HP, jadi suami dan istri bisa memakai tampilan berbeda. Coba klik di bawah.</p>
    <div class="sw" id="sw" role="group" aria-label="Pilih palet contoh">
     <button type="button" aria-pressed="true" data-p="#1f3a5f" data-q="#e9a23b" style="--a:#1f3a5f;--c:#e9a23b"><i></i>Biru malam</button>
     <button type="button" aria-pressed="false" data-p="#a94a35" data-q="#3f6b5c" style="--a:#a94a35;--c:#3f6b5c"><i></i>Terakota</button>
@@ -345,8 +345,8 @@ footer a{color:#d6e1ee}
     <rect x="302" y="160" width="116" height="40" rx="10" fill="#eef2f7"/><text x="312" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#16202c">Ibu mencatat Rp85.000</text></g>
   </svg>
   <div>
-   <h2>Satu mencatat, dua yang tahu.</h2>
-   <p>Istri mencatat belanja pasar, suami langsung melihat sisa amplop dapur. Tidak perlu kirim foto struk atau bertanya "tadi habis berapa?". Bagikan kode keluarga, pasangan ikut tanpa bayar lagi.</p>
+   <h2>Data yang sama di HP suami dan istri</h2>
+   <p>Saat istri mencatat belanja pasar, sisa amplop dapur di HP suami ikut berkurang. Pasangan bergabung lewat kode keluarga dan tidak perlu membayar lagi.</p>
   </div>
  </div>
 </section>
@@ -354,12 +354,12 @@ footer a{color:#d6e1ee}
 <section class="price" id="harga">
  <div class="wrap">
   <div class="txt">
-   <h2>Lebih murah dari sekali ngopi berdua.</h2>
-   <p>Bayar sekali untuk satu keluarga. Tidak ada tagihan bulanan. Belum yakin? Coba demonya dulu, semua fitur terbuka tanpa daftar.</p>
+   <h2>Sekali bayar Rp29.000 untuk satu keluarga</h2>
+   <p>Tidak ada tagihan bulanan. Sebelum membeli, Anda bisa mencoba demo dengan semua fitur terbuka, tanpa daftar.</p>
   </div>
   <div class="rcpt">
    <div class="hd">Rumah Kita</div>
-   <div class="sub">Struk pembelian · satu keluarga</div>
+   <div class="sub">Struk pembelian untuk satu keluarga</div>
    <div class="dash"></div>
    <div class="r"><span>Semua fitur</span><span>Rp29.000</span></div>
    <div class="r"><span>Pasangan ikut</span><span>Rp0</span></div>
@@ -390,14 +390,14 @@ footer a{color:#d6e1ee}
   <details><summary>Bisa dicoba dulu sebelum bayar?</summary><p>Bisa. Tekan "Coba demo": semua fitur terbuka dengan data contoh, tanpa daftar. Demo tidak menyimpan apa pun.</p></details>
   <details><summary>Apakah ada biaya bulanan?</summary><p>Tidak. Rp29.000 dibayar sekali. Biaya lain hanya muncul bila Anda membeli kuota asisten tambahan, Rp15.000 untuk 100 pertanyaan.</p></details>
   <details><summary>Bisa dipakai di iPhone?</summary><p>Bisa. Buka di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama". Untuk catat dengan suara di iPhone, pakai ikon mikrofon di keyboard.</p></details>
-  <details><summary>Siapa yang bisa melihat data keluarga saya?</summary><p>Hanya anggota keluarga yang Anda undang. Data tiap keluarga dipisahkan di server, dan kami tidak menjual data Anda.</p></details>
+  <details><summary>Siapa yang bisa melihat data keluarga saya?</summary><p>Hanya anggota keluarga yang Anda undang. Data tiap keluarga dipisahkan di server, jadi keluarga lain tidak bisa melihatnya.</p></details>
   <details><summary>Kalau ganti HP, datanya hilang?</summary><p>Tidak. Data tersimpan di akun Anda. Masuk lagi dengan email dan kata sandi yang sama.</p></details>
  </div>
 </section>
 
 <section class="end">
  <div class="wrap">
-  <h2>Mulai rapikan uang rumah bulan ini.</h2>
+  <h2>Coba demonya sekarang, tanpa daftar</h2>
   <div class="ctas"><a class="btn amber" href="https://rumahkita.kriyakalastudio.com/?demo=1">Coba demo sekarang</a><a class="btn ghost" href="https://rumahkita.kriyakalastudio.com/?daftar=1">Beli Rp29.000</a></div>
  </div>
 </section>
