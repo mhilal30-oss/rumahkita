@@ -11,7 +11,7 @@ create table if not exists public.keluarga (
   kode_undangan      text not null unique,
   lunas              boolean not null default false,
   lunas_pada         timestamptz,
-  trial_sampai       timestamptz default (now() + interval '3 days'),
+  trial_sampai       timestamptz,  -- masa coba opsional; kosong = langsung wajib aktivasi
   maks_anggota       int not null default 2,
   kuota_ai_bulanan   int not null default 10,
   kuota_ai_tambahan  int not null default 0,
@@ -196,5 +196,5 @@ end $$;
 -- Saat pembayaran Mayar siap, jalankan:
 --   alter table public.keluarga alter column lunas set default false;
 -- ---------------------------------------------------------------------
--- Mode jual: keluarga baru mendapat masa coba 3 hari (trial_sampai), lalu wajib aktivasi.
+-- Mode jual: keluarga baru wajib aktivasi; calon pembeli mencoba lewat mode demo (tanpa akun, ?demo=1).
 
