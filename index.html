@@ -153,6 +153,7 @@ details.sx[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .gate{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:48px 16px}
 .gate[hidden]{display:none}body.gated{overflow:hidden}
 .gbox{width:100%;max-width:420px;display:grid;gap:14px}.gbox h2{margin:8px 0 0}
+.gpay:not([hidden]){display:grid;gap:24px}.gpay-h{display:grid;gap:8px}.gpay-h .big{margin-top:4px}.gpay #payInfo:empty{display:none}.gpay .f1 label{display:grid;gap:8px}
 .glogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--hi)}
 :root[data-theme=dark] .glogo{color:var(--hi)}
 .f1{display:grid;gap:10px}.or{text-align:center;color:var(--mute);margin:2px 0}
@@ -254,9 +255,9 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
   <p class="or">atau</p>
   <form id="fGabung" class="f1"><label>Kode dari pasangan<input id="kKode" required maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="A1B2C3"></label><button class="btn ghost">Gabung</button></form>
   <p id="kInfo" class="mute" aria-live="polite" style="color:var(--chili)"></p></div>
- <div data-g="bayar" hidden><h2>Aktifkan <span id="payFam"></span></h2><p id="payTrial" class="mute" style="margin:0"></p><div class="big" id="payPrice">Rp29.000</div>
-  <p class="mute" style="margin:0">Sekali bayar untuk satu keluarga. Pembayaran lewat Mayar: QRIS, e-wallet, atau transfer bank.</p>
-  <label>Nomor WhatsApp untuk bukti pembayaran<input id="payHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…"></label><button class="btn" id="btnBayar" type="button">Bayar sekarang</button><p id="payInfo" class="mute" aria-live="polite" style="margin:0"></p>
+ <div data-g="bayar" class="gpay" hidden><div class="gpay-h"><h2>Aktifkan <span id="payFam"></span></h2><p id="payTrial" class="mute" style="margin:0"></p><div class="big" id="payPrice">Rp29.000</div>
+  <p class="mute" style="margin:0">Sekali bayar untuk satu keluarga. Pembayaran lewat Mayar: QRIS, e-wallet, atau transfer bank.</p></div>
+  <div class="f1"><label>Nomor WhatsApp untuk bukti pembayaran<input id="payHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…"></label><button class="btn" id="btnBayar" type="button">Bayar sekarang</button><p id="payInfo" class="mute" aria-live="polite" style="margin:0"></p></div>
   <div class="banner" style="margin:0">Kode keluarga untuk pasangan: <b id="payCode"></b><br><span class="mute">Pasangan cukup masuk dengan akunnya lalu pilih Gabung. Tidak perlu bayar lagi.</span></div>
   <button type="button" class="btn ghost" id="btnCek">Saya sudah bayar, cek lagi</button>
   <button type="button" class="linkbtn" id="payBack" hidden>Kembali ke aplikasi</button></div>
