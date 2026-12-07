@@ -11,7 +11,8 @@
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--navy:#1f3a5f;--amber:#e9a23b;--ink:#16202c;--mute:#55657a;--line:#dfe5ee;--tint:#eef2f7}
 *{box-sizing:border-box}
@@ -31,9 +32,10 @@ ul{padding-left:22px}li{margin-bottom:6px}
 .lead{color:var(--mute);font-size:18px}
 .box{background:var(--tint);border-radius:16px;padding:18px 20px;margin:18px 0}
 .box b{display:block;margin-bottom:4px}
+.kontak{display:flex;flex-direction:column;align-items:flex-start}.kontak a{min-height:44px;display:inline-flex;align-items:center}
 nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;font-size:15px}
 footer{margin-top:60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer .w{padding-top:22px;padding-bottom:40px}
+footer .w{padding-top:22px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}footer a{min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -90,8 +92,8 @@ footer .w{padding-top:22px;padding-bottom:40px}
 
 <h2 id="kontak">Kontak</h2>
 <p>Rumah Kita dikelola oleh Kriyakala Digital.</p>
-<p>WhatsApp: <a href="https://wa.me/6285128015723">0851-2801-5723</a><br>Email: <a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a></p>
+<p class="kontak"><a href="https://wa.me/6285128015723">WhatsApp 0851-2801-5723</a><a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a></p>
 </main>
-<footer><div class="w">Rumah Kita oleh Kriyakala Digital · <a href="../">Halaman utama</a> · <a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></div></footer>
+<footer><div class="w"><span>Rumah Kita oleh Kriyakala Digital</span><a href="../">Halaman utama</a><a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></div></footer>
 </body>
 </html>
