@@ -35,7 +35,7 @@ create table if not exists public.data (
   keluarga_id  uuid not null references public.keluarga(id) on delete cascade,
   id           text not null,
   koleksi      text not null check (koleksi in
-               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores')),
+               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores','cicil','arisan')),
   isi          jsonb not null,
   diubah_pada  timestamptz not null default now(),
   diubah_oleh  uuid default auth.uid(),
