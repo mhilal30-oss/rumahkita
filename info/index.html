@@ -177,7 +177,7 @@ details p{margin-top:10px;color:#34465c}
 .end .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 footer{background:var(--deep);color:#b9c9dc;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px 24px}
-footer a{color:#d6e1ee}
+footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}footer .fl a{min-height:32px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -393,6 +393,7 @@ footer a{color:#d6e1ee}
   <div class="txt">
    <h2>Sekali bayar Rp29.000 untuk satu keluarga</h2>
    <p>Tidak ada tagihan bulanan. Sebelum membeli, Anda bisa mencoba demo dengan semua fitur terbuka, tanpa daftar.</p>
+   <p style="margin-top:14px">Bayar lewat Mayar dengan QRIS, e-wallet, atau transfer bank. Ada kendala? Chat <a href="https://wa.me/6285128015723">WhatsApp 0851-2801-5723</a>. Baca juga <a href="kebijakan/">aturan pembayaran dan privasi</a>.</p>
   </div>
   <div class="rcpt">
    <div class="hd">Rumah Kita</div>
@@ -426,6 +427,8 @@ footer a{color:#d6e1ee}
   <h2>Pertanyaan yang sering muncul</h2>
   <details><summary>Bisa dicoba dulu sebelum bayar?</summary><p>Bisa. Tekan "Coba demo": semua fitur terbuka dengan data contoh, tanpa daftar. Demo tidak menyimpan apa pun.</p></details>
   <details><summary>Gajian saya tanggal 25. Bulannya bisa mulai tanggal 25?</summary><p>Bisa. Isi tanggal gajian di Pengaturan. Pengeluaran 25 November sampai 24 Desember masuk ke bulan Desember. Kalau lebih suka hitungan tanggal 1 sampai akhir bulan, pilihan itu juga ada.</p></details>
+  <details><summary>Data keuangan saya disimpan di mana? Siapa yang bisa melihatnya?</summary><p>Di server Supabase di Singapura, dengan koneksi terenkripsi. Setiap data terkunci ke satu keluarga, jadi hanya akun yang bergabung lewat kode keluarga Anda yang bisa membacanya. Kami tidak menjual data dan tidak memasang iklan di aplikasi. Rinciannya ada di <a href="kebijakan/">halaman privasi</a>.</p></details>
+  <details><summary>Kalau sudah bayar lalu tidak cocok, bisa minta uang kembali?</summary><p>Karena demo bisa dicoba dulu dengan semua fitur terbuka, pembayaran yang sudah berhasil tidak dikembalikan. Pengecualiannya: tertagih dua kali, atau akun tidak aktif setelah bayar dan tidak bisa kami bereskan dalam 3 hari kerja. Hubungi WhatsApp <a href="https://wa.me/6285128015723">0851-2801-5723</a>.</p></details>
   <details><summary>Apakah ada biaya bulanan?</summary><p>Tidak. Rp29.000 dibayar sekali. Biaya lain hanya muncul bila Anda membeli kuota asisten tambahan, Rp15.000 untuk 100 pertanyaan.</p></details>
   <details><summary>Bisa dipakai di iPhone?</summary><p>Bisa. Buka di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama". Untuk catat dengan suara di iPhone, pakai ikon mikrofon di keyboard.</p></details>
   <details><summary>Siapa yang bisa melihat data keluarga saya?</summary><p>Hanya anggota keluarga yang Anda undang. Data tiap keluarga dipisahkan di server, jadi keluarga lain tidak bisa melihatnya.</p></details>
@@ -440,7 +443,7 @@ footer a{color:#d6e1ee}
  </div>
 </section>
 
-<footer><div class="wrap"><span>Rumah Kita oleh Kriyakala Digital</span><span><a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></span></div></footer>
+<footer><div class="wrap"><span>Rumah Kita oleh Kriyakala Digital</span><span class="fl"><a href="https://wa.me/6285128015723">WhatsApp 0851-2801-5723</a><a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a><a href="kebijakan/">Privasi dan pembayaran</a><a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></span></div></footer>
 
 <script>
 const mini=document.getElementById('mini');

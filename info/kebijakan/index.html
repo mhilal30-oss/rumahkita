@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privasi, syarat, dan pembayaran · Rumah Kita</title>
+<meta name="description" content="Data apa yang disimpan Rumah Kita, di mana, siapa yang bisa membacanya, dan aturan pembayaran.">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a5f;--amber:#e9a23b;--ink:#16202c;--mute:#55657a;--line:#dfe5ee;--tint:#eef2f7}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--navy);font-weight:600}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+header{background:var(--navy);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+header a{color:#fff;text-decoration:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+header .back{font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.85}
+.w{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(34px,6vw,50px);margin:48px 0 10px}
+h2{font-size:26px;margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+p,ul{margin:0 0 14px}
+ul{padding-left:22px}li{margin-bottom:6px}
+.lead{color:var(--mute);font-size:18px}
+.box{background:var(--tint);border-radius:16px;padding:18px 20px;margin:18px 0}
+.box b{display:block;margin-bottom:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;font-size:15px}
+footer{margin-top:60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .w{padding-top:22px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#e9a23b"/></svg>Rumah Kita</a><a class="back" href="../">Kembali ke halaman utama</a></div></header>
+<main class="w">
+<h1>Privasi, syarat, dan pembayaran</h1>
+<p class="lead">Berlaku sejak 7 Desember 2026. Ditulis dengan bahasa sehari-hari supaya mudah dipahami.</p>
+<nav class="toc" aria-label="Isi halaman"><a href="#data">Data yang disimpan</a><a href="#tempat">Tempat penyimpanan</a><a href="#pihak">Layanan pihak lain</a><a href="#hapus">Menghapus data</a><a href="#bayar">Pembayaran</a><a href="#syarat">Syarat pemakaian</a><a href="#kontak">Kontak</a></nav>
+
+<div class="box"><b>Ringkasnya</b>Data keluarga Anda hanya bisa dibaca oleh anggota keluarga yang bergabung dengan kode keluarga Anda. Kami tidak menjual data Anda dan tidak menampilkan iklan di dalam aplikasi.</div>
+
+<h2 id="data">Data yang disimpan</h2>
+<ul>
+<li><b>Akun:</b> email dan kata sandi. Kata sandi disimpan dalam bentuk acak (hash), jadi kami pun tidak bisa membacanya.</li>
+<li><b>Isi aplikasi:</b> catatan uang, saldo dompet, anggaran, tagihan, cicilan, arisan, daftar belanja, data anak (nama, tanggal lahir, imunisasi), agenda, dan pengaturan keluarga. Semua ini Anda sendiri yang mengisi.</li>
+<li><b>Pembayaran:</b> status lunas dan nomor pesanan. Nomor kartu, rekening, atau PIN e-wallet tidak pernah sampai ke kami.</li>
+<li><b>Pemakaian asisten:</b> jumlah pertanyaan per bulan, untuk menghitung kuota.</li>
+</ul>
+<p>Rumah Kita tidak membaca kontak, foto, SMS, atau lokasi HP Anda. Mikrofon hanya dipakai saat Anda menekan tombol catat dengan suara, dan suaranya diubah menjadi teks oleh layanan pengenal suara bawaan browser Anda (di Chrome dan Android, layanan Google). Rekaman suara tidak disimpan oleh Rumah Kita.</p>
+
+<h2 id="tempat">Tempat penyimpanan dan siapa yang bisa membaca</h2>
+<p>Data disimpan di server Supabase di Singapura. Hubungan antara HP Anda dan server selalu terenkripsi (HTTPS).</p>
+<p>Setiap baris data terkunci ke satu keluarga. Server hanya mengizinkan akun yang tergabung dalam keluarga itu untuk membaca atau mengubahnya. Pengguna lain tidak bisa melihat data Anda, walaupun memakai aplikasi yang sama.</p>
+<p>Pengelola Rumah Kita secara teknis punya akses ke database untuk perawatan dan perbaikan. Kami hanya membuka data keluarga tertentu kalau Anda sendiri meminta bantuan, misalnya karena akun tidak aktif setelah membayar.</p>
+
+<h2 id="pihak">Layanan pihak lain yang dipakai</h2>
+<ul>
+<li><b>Supabase:</b> server, database, dan login.</li>
+<li><b>Mayar:</b> halaman pembayaran (QRIS, e-wallet, transfer bank).</li>
+<li><b>Resend:</b> pengiriman email konfirmasi dan atur ulang kata sandi.</li>
+<li><b>Anthropic (Claude):</b> hanya saat Anda bertanya ke asisten. Pertanyaan Anda beserta ringkasan data yang relevan dikirim untuk dijawab. Anthropic tidak memakai data ini untuk melatih modelnya.</li>
+<li><b>Meta Pixel:</b> di halaman jualan dan saat mendaftar atau membayar, untuk mengukur iklan Facebook dan Instagram. Pixel tidak menerima isi catatan keuangan Anda.</li>
+</ul>
+
+<h2 id="hapus">Menghapus data dan cadangan</h2>
+<p>Anda bisa mengunduh cadangan data kapan saja dari Pengaturan → Kunci PIN dan cadangan data. Untuk menghapus akun dan semua data keluarga, kirim permintaan lewat WhatsApp atau email di bawah dari email akun Anda. Kami menghapusnya paling lambat 7 hari kerja dan memberi kabar setelah selesai. Data yang sudah dihapus tidak bisa dikembalikan.</p>
+
+<h2 id="bayar">Pembayaran</h2>
+<p>Harga Rp29.000 dibayar sekali untuk satu keluarga, termasuk pasangan dan anggota yang bergabung lewat kode keluarga. Tidak ada biaya bulanan. Kuota asisten tambahan dibeli terpisah dan hanya kalau Anda memilihnya.</p>
+<p>Sebelum membayar, silakan coba demo dengan semua fitur terbuka, tanpa daftar, supaya Anda yakin aplikasinya cocok. <b>Karena itu, pembayaran yang sudah berhasil tidak dapat dikembalikan</b>, kecuali dalam dua keadaan berikut:</p>
+<ul>
+<li>Anda tertagih dua kali untuk keluarga yang sama.</li>
+<li>Akun tidak aktif setelah pembayaran berhasil, dan kami tidak bisa membereskannya dalam 3 hari kerja setelah Anda menghubungi kami.</li>
+</ul>
+<p>Dalam dua keadaan itu, uang dikembalikan sebesar yang Anda bayarkan, ke rekening atau e-wallet yang Anda tunjuk.</p>
+
+<h2 id="syarat">Syarat pemakaian</h2>
+<ul>
+<li>Rumah Kita adalah alat bantu mencatat. Angka saldo, anggaran, zakat, dan jadwal imunisasi bergantung pada data yang Anda isi. Untuk keputusan keuangan, hukum, agama, atau kesehatan anak, tetap ikuti tenaga ahli dan petugas kesehatan Anda.</li>
+<li>Jawaban asisten bisa keliru. Periksa kembali sebelum memakainya untuk keputusan penting.</li>
+<li>Satu pembelian untuk satu keluarga. Kode keluarga jangan dibagikan ke orang di luar keluarga Anda.</li>
+<li>Aplikasi akan terus diperbarui. Fitur bisa ditambah atau diubah, dan perubahan pada halaman ini akan kami umumkan di sini dengan tanggal berlakunya.</li>
+</ul>
+
+<h2 id="kontak">Kontak</h2>
+<p>Rumah Kita dikelola oleh Kriyakala Digital.</p>
+<p>WhatsApp: <a href="https://wa.me/6285128015723">0851-2801-5723</a><br>Email: <a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a></p>
+</main>
+<footer><div class="w">Rumah Kita oleh Kriyakala Digital · <a href="../">Halaman utama</a> · <a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></div></footer>
+</body>
+</html>
