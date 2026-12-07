@@ -232,3 +232,22 @@ revoke all on function public.push_panggil(text) from public, anon, authenticate
 -- 07.02 WIB: tagihan; 20.02 WIB: catatan harian
 select cron.schedule('rumahkita-push-pagi', '2 0 * * *', $$select public.push_panggil('pagi')$$);
 select cron.schedule('rumahkita-push-malam', '2 13 * * *', $$select public.push_panggil('malam')$$);
+
+-- ===== Meta Pixel Purchase: sekali per keluarga, lintas browser =====
+alter table public.keluarga add column if not exists pixel_purchase_pada timestamptz;
+create or replace function public.klaim_pixel_purchase()
+returns table(order_id text, jumlah int)
+language plpgsql security definer set search_path = public as $$
+declare k uuid := public.keluarga_saya();
+begin
+  if k is null then return; end if;
+  update public.keluarga set pixel_purchase_pada = now()
+   where id = k and lunas and pixel_purchase_pada is null
+     and exists (select 1 from public.pesanan p where p.keluarga_id = k and p.jenis = 'lisensi' and p.status = 'lunas');
+  if not found then return; end if;
+  return query select p.order_id, p.jumlah from public.pesanan p
+    where p.keluarga_id = k and p.jenis = 'lisensi' and p.status = 'lunas'
+    order by p.diperbarui_pada desc nulls last limit 1;
+end $$;
+revoke all on function public.klaim_pixel_purchase() from public, anon;
+grant execute on function public.klaim_pixel_purchase() to authenticated;
