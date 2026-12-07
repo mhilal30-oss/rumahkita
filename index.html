@@ -1069,6 +1069,9 @@ $('#aiCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#aiOut
 /* ---------- masuk, keluarga, aktivasi ---------- */
 const CFG=window.RUMAHKITA_CONFIG||{};
 const APPURL=location.origin+location.pathname;
+const PX=String(CFG.metaPixel||'').trim();const HARGA=Number(String(CFG.harga||'').replace(/\D/g,''))||29000;
+function px(ev,params){if(!PX)return;try{if(!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,PX);fbq('init',PX)}fbq('track',ev,params||{})}catch(e){}}
+function pxPaid(f){if(!f||DEMO)return;const k='rumahkita.px.belum';try{if(!f.lunas){localStorage.setItem(k,f.id);return}if(localStorage.getItem(k)===f.id){localStorage.removeItem(k);px('Purchase',{value:HARGA,currency:'IDR'})}}catch(e){}}
 const aktif=f=>!!f&&(f.lunas||(!!f.trial_sampai&&new Date(f.trial_sampai)>new Date()));
 const sisaTrial=f=>f&&f.trial_sampai?Math.max(0,Math.ceil((new Date(f.trial_sampai)-new Date())/864e5)):0;
 let payOpen=false;
@@ -1092,11 +1095,11 @@ function gate(){if(!FAM||DEMO)return;const t=!FAM.lunas&&aktif(FAM);$('#trialBar
  showGate('bayar');$('#payBack').hidden=!t;$('#payTrial').textContent=t?'Data yang sudah Anda catat selama masa coba tetap tersimpan.':FAM.trial_sampai?'Masa coba sudah selesai. Data yang sudah dicatat tetap aman. Aktifkan untuk melanjutkan.':'';$('#payFam').textContent=FAM.nama;$('#payCode').textContent=FAM.kode_undangan;$('#payPrice').textContent=CFG.harga||'Rp29.000'}
 async function loadFamily(id){const {data:k,error}=await sb.from('keluarga').select('*').eq('id',id).single();
  if(error){$('#gMuat').textContent='Gagal memuat keluarga. Periksa sinyal lalu muat ulang.';showGate('muat');return}
- FAM=k;S.set=k.pengaturan||{};
+ FAM=k;S.set=k.pengaturan||{};pxPaid(k);
  try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c&&c.fam===k.id)COLS.forEach(x=>S[x]=c.S[x]||[])}catch(e){}
  filled=false;render();gate();listen();if(aktif(k))await loadAll();
  if(!k.lunas&&/bayar=selesai/.test(location.search)){let n=0;$('#payInfo').textContent='Menunggu konfirmasi pembayaran…';
-  const t=setInterval(async()=>{n++;const {data}=await sb.from('keluarga').select('*').eq('id',FAM.id).single();if(data&&data.lunas){clearInterval(t);FAM=data;payOpen=false;gate();loadAll()}else if(n>40){clearInterval(t);$('#payInfo').textContent='Pembayaran belum terkonfirmasi. Tekan "cek lagi" beberapa saat lagi.'}},3000)}
+  const t=setInterval(async()=>{n++;const {data}=await sb.from('keluarga').select('*').eq('id',FAM.id).single();if(data&&data.lunas){clearInterval(t);FAM=data;pxPaid(data);payOpen=false;gate();loadAll()}else if(n>40){clearInterval(t);$('#payInfo').textContent='Pembayaran belum terkonfirmasi. Tekan "cek lagi" beberapa saat lagi.'}},3000)}
  if(location.search)history.replaceState(null,'',location.pathname+location.hash)}
 let booting=false;
 async function boot(session){if(booting||FAM)return;booting=true;ME=session.user;showGate('muat');
@@ -1104,7 +1107,7 @@ async function boot(session){if(booting||FAM)return;booting=true;ME=session.user
  if(error){$('#gMuat').textContent='Gagal memuat. Periksa sinyal lalu muat ulang.';return}
  if(!m){showGate('keluarga');return}
  await loadFamily(m.keluarga_id)}
-function startDemo(){DEMO=true;ME={id:'demo'};FAM={id:'demo',nama:'Keluarga Demo',lunas:true,kode_undangan:'DEMO',kuota_ai_bulanan:10,kuota_ai_tambahan:0,pengaturan:{}};
+function startDemo(){DEMO=true;px('ViewContent',{content_name:'Demo'});ME={id:'demo'};FAM={id:'demo',nama:'Keluarga Demo',lunas:true,kode_undangan:'DEMO',kuota_ai_bulanan:10,kuota_ai_tambahan:0,pengaturan:{}};
  COLS.forEach(x=>S[x]=[]);S.set={};
  if(sb)sb.functions.invoke=async n=>({data:null,error:{context:{json:async()=>({error:n==='asisten'?'Asisten aktif setelah Rumah Kita diaktifkan. Mode demo tidak memakai asisten.':'Ini mode demo. Daftar dulu untuk mengaktifkan Rumah Kita.'})}}});
  showGate(null);$('#demoBar').hidden=false;$('#trialBar').hidden=true;render();$('#seed').onclick()}
@@ -1135,6 +1138,7 @@ $('#fPw').onsubmit=async e=>{e.preventDefault();const em=$('#pwEmail').value.tri
  b.disabled=true;$('#pwInfo').textContent=pwSignup?'Mendaftarkan…':'Masuk…';
  try{if(pwSignup){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:APPURL}});
    if(error){$('#pwInfo').textContent=pwMsg(error.message);return}
+   px('CompleteRegistration');
    if(!data.session){setPwMode(false);$('#pwEmail').value=em;$('#pwInfo').textContent='Akun dibuat. Buka email '+em+' (cek juga Spam) dan ketuk tautan konfirmasi sekali, lalu kembali ke sini dan masuk dengan kata sandi ini.'}}
   else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){$('#pwInfo').textContent=pwMsg(error.message);return}$('#pwInfo').textContent=''}}
  catch(err){$('#pwInfo').textContent=pwMsg('')}finally{b.disabled=false}};
@@ -1160,7 +1164,7 @@ $('#fBuat').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';con
 $('#fGabung').onsubmit=async e=>{e.preventDefault();$('#kInfo').textContent='';const {data,error}=await sb.rpc('gabung_keluarga',{p_kode:$('#kKode').value});
  if(error){$('#kInfo').textContent=error.message;return}await loadFamily(data.id)};
 async function bayar(jenis,infoEl,hp){if(String(hp||'').replace(/\D/g,'').length<9){infoEl.textContent='Isi nomor WhatsApp yang aktif dulu.';return}
- try{localStorage.setItem('rumahkita.hp',hp)}catch(e){}infoEl.textContent='Menyiapkan pembayaran…';
+ try{localStorage.setItem('rumahkita.hp',hp)}catch(e){}if(jenis==='lisensi')px('InitiateCheckout',{value:HARGA,currency:'IDR'});infoEl.textContent='Menyiapkan pembayaran…';
  const {data,error}=await sb.functions.invoke('buat-pembayaran',{body:{jenis,hp}});
  if(error){infoEl.textContent=await errMsg(error,'Pembayaran belum bisa dibuat. Coba lagi.');return}
  location.href=data.redirect_url}
