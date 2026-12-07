@@ -200,7 +200,7 @@ details.vx summary{font-weight:700;min-height:44px}
  .act li{animation:fi .25s ease-out both}.act li:nth-child(2){animation-delay:.05s}.act li:nth-child(3){animation-delay:.1s}.act li:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .monthbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.monthbar{flex-wrap:wrap;min-width:0}@media (max-width:420px){#copySum{flex-basis:100%}.monthbar .grow{display:none}}.monthbar b{min-width:150px;text-align:center}
+.monthbar{flex-wrap:wrap;min-width:0}@media (max-width:420px){#copySum{flex-basis:100%}.monthbar .grow{display:none}}.monthbar #mLbl{flex:1 1 0;min-width:0;max-width:none;text-align:center}.monthbar #mPrev,.monthbar #mNext{flex:none;min-width:52px}.monthbar #copySum{flex:1 0 100%}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 14px;cursor:pointer;font-size:14px}
 .out{white-space:pre-wrap;line-height:1.6;margin-top:12px}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
@@ -365,7 +365,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
    </div>
   </div>
   <div class="card">
-   <div class="monthbar"><button class="btn ghost" id="mPrev" type="button" aria-label="Bulan sebelumnya">‹</button><b id="mLbl"></b><button class="btn ghost" id="mNext" type="button" aria-label="Bulan berikutnya">›</button><span class="grow"></span><button class="btn ghost" id="copySum" type="button">Salin ringkasan</button></div>
+   <div class="monthbar"><button class="btn ghost" id="mPrev" type="button" aria-label="Bulan sebelumnya">‹</button><b id="mLbl"></b><button class="btn ghost" id="mNext" type="button" aria-label="Bulan berikutnya">›</button><button class="btn ghost" id="copySum" type="button">Salin ringkasan</button></div>
    <p class="mute" id="mRange" style="margin:0 0 4px;font-size:14px"></p><div class="stats" id="mStats" style="margin:0 0 10px"></div><p class="mute" id="mCarry" style="margin:0 0 10px;font-size:14px"></p>
    <label>Cari catatan<input id="txQ" type="search" placeholder="kata, kategori, atau nominal (mis. 50000)"></label>
    <p class="mute" id="txQInfo" style="margin:6px 0 0"></p>
@@ -1277,7 +1277,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='32';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='33';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
