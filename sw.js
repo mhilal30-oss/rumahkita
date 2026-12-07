@@ -1,5 +1,5 @@
 // Service worker Rumah Kita: aplikasi tetap bisa dibuka saat sinyal lemah.
-const CACHE = 'rumahkita-v29';
+const CACHE = 'rumahkita-v30';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
@@ -30,4 +30,22 @@ self.addEventListener('fetch', (e) => {
     );
   }
   // Permintaan ke Supabase tidak disimpan: selalu langsung ke server.
+});
+
+// Notifikasi pengingat dari server
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Rumah Kita', {
+    body: d.body || '', tag: d.tag, icon: './icons/icon-192.png', badge: './icons/icon-192.png',
+    data: { url: new URL(d.url || './', self.registration.scope).href },
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => {
+    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.focus(); return c.navigate(url).catch(() => {}); }
+    return self.clients.openWindow(url);
+  }));
 });

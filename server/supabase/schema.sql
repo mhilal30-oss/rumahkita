@@ -198,3 +198,37 @@ end $$;
 -- ---------------------------------------------------------------------
 -- Mode jual: keluarga baru wajib aktivasi; calon pembeli mencoba lewat mode demo (tanpa akun, ?demo=1).
 
+
+-- ===== Notifikasi push (lihat functions/push) =====
+create extension if not exists pg_net;
+create extension if not exists pg_cron;
+create table if not exists public.push_langganan (
+  endpoint text primary key,
+  keluarga_id uuid not null references public.keluarga(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  p256dh text not null, auth text not null,
+  tagihan boolean not null default true, harian boolean not null default true,
+  dibuat_pada timestamptz not null default now()
+);
+alter table public.push_langganan enable row level security;
+create policy "push milik sendiri dibaca" on public.push_langganan for select to authenticated using (user_id = auth.uid());
+create policy "push milik sendiri ditambah" on public.push_langganan for insert to authenticated with check (user_id = auth.uid() and keluarga_id = public.keluarga_saya());
+create policy "push milik sendiri diubah" on public.push_langganan for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and keluarga_id = public.keluarga_saya());
+create policy "push milik sendiri dihapus" on public.push_langganan for delete to authenticated using (user_id = auth.uid());
+-- Kunci VAPID dibuat otomatis oleh fungsi push; tabel ini tertutup untuk klien.
+create table if not exists public.push_kunci (
+  id int primary key default 1 check (id = 1), publik text, privat text,
+  cron_token text not null default encode(extensions.gen_random_bytes(24), 'hex')
+);
+alter table public.push_kunci enable row level security;
+insert into public.push_kunci (id) values (1) on conflict do nothing;
+create or replace function public.push_panggil(aksi text) returns void
+language sql security definer set search_path = public, extensions as $$
+  select net.http_post(url := '<SUPABASE_URL>/functions/v1/push',
+    headers := jsonb_build_object('Content-Type','application/json','x-cron',(select cron_token from public.push_kunci where id = 1)),
+    body := jsonb_build_object('aksi', aksi), timeout_milliseconds := 30000);
+$$;
+revoke all on function public.push_panggil(text) from public, anon, authenticated;
+-- 07.02 WIB: tagihan; 20.02 WIB: catatan harian
+select cron.schedule('rumahkita-push-pagi', '2 0 * * *', $$select public.push_panggil('pagi')$$);
+select cron.schedule('rumahkita-push-malam', '2 13 * * *', $$select public.push_panggil('malam')$$);
