@@ -142,3 +142,21 @@ test('laptop layar pendek: semua bagian Pengaturan bisa diklik dan tombol Simpan
   await expect(page.locator('#stSave')).toBeInViewport();
   expect(log.konsol).toEqual([]);
 });
+
+test('link undangan dengan kode 12 karakter dikenali', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await siapkan(page, { tema: 'light', bahasa: 'id', skenario: 'keluarga' });
+  await page.goto('./?gabung=k7m2q9x4tb8n');
+  await expect(page.locator('#kUndang')).toBeVisible();
+  await expect(page.locator('#kUndangT')).toContainText('Keluarga Kode Panjang');
+  await expect(page.locator('#kKode')).toHaveValue('K7M2Q9X4TB8N');
+});
+
+test('kode keluarga yang salah diketik memberi pesan, bukan halaman kosong', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await siapkan(page, { tema: 'light', bahasa: 'id', skenario: 'keluarga' });
+  await page.goto('./');
+  await page.locator('#kKode').fill('SALAHSALAH12');
+  await page.locator('#fGabung button').click();
+  await expect(page.locator('#kInfo')).toHaveText('Kode keluarga tidak ditemukan.');
+});

@@ -51,14 +51,17 @@ Deno.serve(async (req) => {
     if (typeof prompt !== "string" || !prompt.trim()) return json({ error: "Pertanyaannya kosong." }, 400);
     if (prompt.length > 8000) return json({ error: "Pertanyaannya terlalu panjang." }, 400);
 
-    const bulan = new Date().toISOString().slice(0, 7);
-    const { data: p } = await db.from("pemakaian_ai").select("jumlah")
-      .eq("keluarga_id", k.id).eq("bulan", bulan).maybeSingle();
-    const terpakai = p?.jumlah ?? 0;
-    const pakaiTambahan = terpakai >= k.kuota_ai_bulanan;
-    if (pakaiTambahan && k.kuota_ai_tambahan <= 0) {
+    // Bulan kuota mengikuti WIB, supaya kuota baru mulai tanggal 1 pukul 00.00 WIB.
+    const bulan = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 7);
+    // Kuota dipotong dulu secara atomik; pertanyaan yang datang bersamaan antre di database.
+    const { data: kq, error: ke } = await db.rpc("pakai_kuota_ai", { k: k.id, b: bulan });
+    if (ke) throw ke;
+    const kuota = Array.isArray(kq) ? kq[0] : kq;
+    if (!kuota?.boleh) {
       return json({ error: "Kuota asisten bulan ini sudah habis. Beli kuota tambahan di Pengaturan.", sisa: 0 }, 429);
     }
+    // Bila AI gagal menjawab, kuota yang sudah dipotong dikembalikan.
+    const kembalikan = () => db.rpc("kembalikan_kuota_ai", { k: k.id, b: bulan, tambahan: kuota.tambahan });
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -73,19 +76,20 @@ Deno.serve(async (req) => {
         system: SYSTEM,
         messages: [{ role: "user", content: prompt }],
       }),
-    });
-    if (!res.ok) {
-      console.error("Anthropic", res.status, await res.text());
+    }).catch((e) => { console.error("Anthropic", e); return null; });
+    if (!res || !res.ok) {
+      if (res) console.error("Anthropic", res.status, await res.text());
+      await kembalikan();
       return json({ error: "Asisten sedang tidak bisa dihubungi. Coba lagi sebentar." }, 502);
     }
-    const out = await res.json();
+    const out = await res.json().catch(() => ({}));
     const text = (out.content ?? []).filter((c: { type: string }) => c.type === "text")
       .map((c: { text: string }) => c.text).join("\n").trim();
-
-    await db.rpc("catat_pemakaian_ai", { k: k.id, b: bulan, pakai_tambahan: pakaiTambahan });
-    const sisa = Math.max(0, k.kuota_ai_bulanan - (terpakai + 1)) +
-      (pakaiTambahan ? k.kuota_ai_tambahan - 1 : k.kuota_ai_tambahan);
-    return json({ text, sisa });
+    if (!text) {
+      await kembalikan();
+      return json({ error: "Asisten tidak memberi jawaban. Coba lagi sebentar." }, 502);
+    }
+    return json({ text, sisa: kuota.sisa });
   } catch (e) {
     console.error(e);
     return json({ error: "Terjadi kesalahan di server." }, 500);

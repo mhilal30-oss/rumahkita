@@ -1,6 +1,6 @@
 // Service worker Rumah Kita: aplikasi tetap bisa dibuka saat sinyal lemah.
-const CACHE = 'rumahkita-v36';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg'];
+const CACHE = 'rumahkita-v37';
+const SHELL = ['./', './index.html', './config.js', './vendor/supabase-js-2.119.2.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
   self.skipWaiting();
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
         .then((r) => { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); return r; })
         .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
     );
-  } else if (u.hostname === 'cdn.jsdelivr.net' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
+  } else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(
       caches.match(e.request).then((r) => r || fetch(e.request).then((res) => {
         const cp = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); return res;

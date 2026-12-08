@@ -20,7 +20,8 @@
   };
   M.db = db;
   // Keluarga lain yang mengundang lewat link ?gabung=UNDG01 (skenario 'keluarga').
-  const LAIN = [{ ...keluarga, id: '00000000-0000-4000-8000-00000000f002', nama: 'Keluarga Undangan', kode_undangan: 'UNDG01', lunas: true }];
+  const LAIN = [{ ...keluarga, id: '00000000-0000-4000-8000-00000000f002', nama: 'Keluarga Undangan', kode_undangan: 'UNDG01', lunas: true },
+    { ...keluarga, id: '00000000-0000-4000-8000-00000000f003', nama: 'Keluarga Kode Panjang', kode_undangan: 'K7M2Q9X4TB8N', lunas: true }];
   const EMAIL = { [USER.id]: USER.email };
   M.email = EMAIL;
   const session = M.skenario === 'masuk' ? null : { user: USER, access_token: 'tiruan' };
@@ -89,12 +90,12 @@
         }
         if (name === 'lihat_undangan') {
           const k = [...db.keluarga, ...LAIN].find((x) => x.kode_undangan === String(args.p_kode || '').toUpperCase());
-          if (!k) return salah('Link undangan ini sudah tidak berlaku.');
+          if (!k) return ok({ error: 'Link undangan ini sudah tidak berlaku.' }); // server: kode salah dicatat, bukan error
           return ok({ nama: k.nama, penuh: db.anggota.filter((a) => a.keluarga_id === k.id).length >= k.maks_anggota });
         }
         if (name === 'gabung_keluarga') {
           const k = LAIN.find((x) => x.kode_undangan === String(args.p_kode || '').toUpperCase());
-          if (!k) return salah('Kode keluarga tidak ditemukan.');
+          if (!k) return ok(null); // server: kode salah dicatat lalu mengembalikan null
           db.keluarga.push(k); db.anggota.push({ keluarga_id: k.id, user_id: USER.id, peran: 'anggota' });
           return ok(k);
         }

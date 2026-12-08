@@ -44,7 +44,10 @@ test('lihat_undangan memberi nama keluarga untuk kode yang benar saja', async ()
   assert.ifError(r.error);
   assert.equal(r.data.nama, 'Keluarga Peran B');
   assert.equal(r.data.penuh, false);
-  assert.ok((await K.C.c.rpc('lihat_undangan', { p_kode: 'ZZZZZZ' })).error);
+  const salah = await K.C.c.rpc('lihat_undangan', { p_kode: 'ZZZZZZ' });
+  assert.ifError(salah.error);
+  assert.equal(salah.data.error, 'Link undangan ini sudah tidak berlaku.');
+  assert.equal(salah.data.nama, undefined, 'kode salah membocorkan nama keluarga');
 });
 
 test('anggota biasa tidak bisa memakai aksi Admin', async () => {
@@ -91,10 +94,10 @@ test('Admin mengeluarkan anggota: akses dan langganan notifikasinya hilang', asy
 test('link baru membuat kode lama tidak berlaku', async () => {
   const lama = await kodeDi(A.id);
   const baru = (await K.A1.c.rpc('buat_kode_baru')).data;
-  assert.match(baru, /^[0-9A-F]{6}$/);
+  assert.match(baru, /^[A-HJKMNP-Z2-9]{12}$/);
   assert.notEqual(baru, lama);
-  assert.ok((await K.C.c.rpc('lihat_undangan', { p_kode: lama })).error);
-  assert.ok((await K.C.c.rpc('gabung_keluarga', { p_kode: lama })).error, 'kode lama masih bisa dipakai');
+  assert.ok((await K.C.c.rpc('lihat_undangan', { p_kode: lama })).data.error);
+  assert.equal((await K.C.c.rpc('gabung_keluarga', { p_kode: lama })).data?.id ?? null, null, 'kode lama masih bisa dipakai');
   assert.ifError((await K.C.c.rpc('gabung_keluarga', { p_kode: baru })).error);
   assert.equal(await peranDi(A.id, K.C.id), 'anggota');
 });

@@ -22,9 +22,11 @@ export async function siapkan(page, { tema, bahasa, skenario = 'aktif' }) {
   page.on('websocket', (ws) => log.supabase.push('websocket ' + ws.url()));
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
-    if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return route.continue();
+    const lokal = u.hostname === '127.0.0.1' || u.hostname === 'localhost';
+    // supabase-js disimpan di repo (vendor/); di tes diganti tiruan supaya tidak pernah menghubungi Supabase.
+    if (lokal && /\/vendor\/supabase-js/.test(u.pathname)) return route.fulfill({ path: MOCK, contentType: 'text/javascript' });
+    if (lokal) return route.continue();
     if (u.hostname.endsWith('supabase.co')) { log.supabase.push(u.href); return route.abort(); }
-    if (u.hostname === 'cdn.jsdelivr.net' && /supabase-js/.test(u.pathname)) return route.fulfill({ path: MOCK, contentType: 'text/javascript' });
     if (u.hostname === 'fonts.googleapis.com') return route.fulfill({ body: '', contentType: 'text/css' });
     if (u.hostname === 'fonts.gstatic.com') return route.fulfill({ status: 204, body: '' });
     if (u.hostname === 'connect.facebook.net') return route.fulfill({ body: '', contentType: 'text/javascript' });
