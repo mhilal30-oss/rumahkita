@@ -35,7 +35,7 @@ export async function siapkan(page, { tema, bahasa, skenario = 'aktif' }) {
 }
 
 // Kata Indonesia yang tidak lazim muncul di teks bahasa Inggris. Nama diri dan data pengguna disaring terpisah.
-const KATA_ID = new Set(('dan yang untuk dengan belum sudah tidak bulan hari minggu tahun tagihan catatan simpan tambah hapus ubah '
+const KATA_ID = new Set(('dan yang untuk dengan belum tgl telat sudah tidak bulan hari minggu tahun tagihan catatan simpan tambah hapus ubah '
   + 'keluarga pengeluaran pemasukan dompet dari ini itu ada bisa akan atau juga saja lagi sisa lunas bayar jumlah tanggal '
   + 'kategori anak uang belanja rumah sehat pengaturan tutup batal masuk keluar daftar sandi nama nomor cicilan hutang utang '
   + 'piutang tabungan anggaran amplop imunisasi jadwal acara pengingat gajian gaji periode sekarang contoh misalnya lewat pakai '
