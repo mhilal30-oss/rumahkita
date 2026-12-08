@@ -1,2 +1,8 @@
 node_modules
 .DS_Store
+
+# hasil tes
+tests/hasil/
+tests/laporan/
+server/supabase/.temp/
+server/supabase/.branches/
