@@ -101,6 +101,7 @@ p{margin:0}
 .dcard b{display:block;font-family:var(--d);font-weight:800;font-size:40px;line-height:1}
 .dcard span{font-size:14px;color:var(--mute);font-weight:600}
 .dstrip .eq{font-family:var(--d);font-weight:800;font-size:26px;line-height:1.05}
+@media(max-width:360px){.dcard{min-width:88px;padding:10px 10px 12px}}
 /* pasangan fitur */
 .pair{padding:88px 0;background:var(--tint)}
 .pair .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:0}
@@ -428,7 +429,7 @@ details{background:#fffdf8;border:1px solid var(--line)}
   <article class="step" data-i="1" id="fitur-periode">
    <div class="num"><span>02</span><i aria-hidden="true"></i></div>
    <h2>Bulan dimulai saat gajian masuk</h2>
-   <p>Gajian tanggal 25? Isi tanggal itu di Pengaturan, dan bulan Desember berjalan dari 25 November sampai 24 Desember. Anggaran, grafik, dan rekap ikut periode itu, jadi gaji tidak terbelah ke dua bulan.</p><div class="dstrip" aria-label="Contoh: 25 November sampai 24 Desember dihitung sebagai bulan Desember"><div class="dcard"><b>25</b><span>November</span></div>
+   <p>Gajian tanggal 25? Isi tanggal itu di Pengaturan, dan bulan Desember berjalan dari 25 November sampai 24 Desember. Anggaran, grafik, dan rekap ikut periode itu, jadi gaji tidak terbelah ke dua bulan.</p><div class="dstrip" aria-label="Contoh: 25 November sampai 24 Desember dihitung sebagai bulan Desember"><div class="dcard"><b>25</b><span>November</span></div><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10H38M30 3l8 7-8 7" fill="none" stroke="var(--amber)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dcard"><b>24</b><span>Desember</span></div><span class="eq">= bulan<br>Desember</span></div>
    <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Yang lebih suka hitungan tanggal 1 tetap bisa memilihnya</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sisa uang periode lalu ikut terbawa ke periode baru</li></ul>
    <div class="mshot"><img src="img/periode.webp" alt="Tab Uang: periode Desember 2026 berjalan 25 November sampai 24 Desember, dengan uang masuk, keluar, selisih, dan sisa dari periode lalu" width="390" height="780" loading="lazy"></div>
   </article>
