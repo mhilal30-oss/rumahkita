@@ -270,7 +270,7 @@ h2{font-weight:600;letter-spacing:-.025em}
 .ribbon{background:var(--deep);padding:18px 0;overflow:hidden;display:grid;gap:12px}
 .ribbon .row{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ribbon .track{display:flex;width:max-content}
-.ribbon .track,.ribbon .dup{gap:12px}.ribbon .dup{display:flex;padding-left:12px}
+.ribbon .half{display:flex;gap:12px;padding-right:12px}.ribbon .more{display:contents}
 .pill{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font:600 17px var(--b);white-space:nowrap}
 .pill.am{background:#f2c879;color:#2a1a02}.pill.lt{background:rgba(255,255,255,.08);color:#e6edf5;border:1px solid rgba(255,255,255,.16)}
 @media(prefers-reduced-motion:no-preference){.ribbon .track{animation:marq 46s linear infinite}.ribbon .rev .track{animation-direction:reverse}.ribbon:hover .track{animation-play-state:paused}}
@@ -355,8 +355,8 @@ details{background:#fffdf8;border:1px solid var(--line)}
 </section>
 
 <div class="ribbon" aria-label="Yang dicatat Rumah Kita">
- <div class="row"><div class="track"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span><span class="dup" aria-hidden="true"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span></span></div></div>
- <div class="row rev"><div class="track"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span><span class="dup" aria-hidden="true"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span></span></div></div>
+ <div class="row"><div class="track"><span class="half"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span></span><span class="half" aria-hidden="true"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span></span></div></div>
+ <div class="row rev"><div class="track"><span class="half"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span></span><span class="half" aria-hidden="true"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span></span></div></div>
 </div>
 
 <section class="probs">
@@ -568,12 +568,19 @@ details{background:#fffdf8;border:1px solid var(--line)}
 // Fitur bertab: layar di kanan ikut bagian yang sedang dibaca. Demo langsung hanya dimuat di layar lebar.
 {const steps=[...document.querySelectorAll('.step')],shots=[...document.querySelectorAll('.ps')],tabs=[...document.querySelectorAll('.tabs button')],cur=document.getElementById('pcur'),nm=document.getElementById('pname');
  const wide=matchMedia('(min-width:901px)');
- if(wide.matches){const f=document.querySelector('.ps iframe');if(f){f.src=f.dataset.src;f.addEventListener('load',()=>f.parentNode.classList.add('live'),{once:true});f.removeAttribute('tabindex')}}
+ if(wide.matches){const f=document.querySelector('.ps iframe');if(f){f.src=f.dataset.src;f.addEventListener('load',()=>f.parentNode.classList.add('live'),{once:true})}}
  const set=i=>{shots.forEach((s,k)=>s.classList.toggle('on',k===i));tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));cur.textContent=String(i+1).padStart(2,'0');nm.textContent=tabs[i].textContent};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
  steps.forEach(s=>io.observe(s));
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  tabs.forEach((t,i)=>t.addEventListener('click',()=>{set(i);steps[i].scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}));}
+// Pita kategori bergeser sejauh satu separuh jalur. Tiap separuh diisi ulang sampai lebih lebar dari layar supaya tidak ada ruang kosong di layar lebar; durasinya ikut dipanjangkan agar kecepatannya tetap.
+{const tracks=[...document.querySelectorAll('.ribbon .track')].map(t=>({t,a:t.children[0],b:t.children[1],src:[...t.children[0].children]}));
+ const fill=()=>{const need=Math.max(innerWidth,screen.width||0);
+  tracks.forEach(({t,a,b,src})=>{let n=0;
+   while(a.offsetWidth<need&&n++<8){const g=document.createElement('span');g.className='more';g.setAttribute('aria-hidden','true');src.forEach(x=>g.appendChild(x.cloneNode(true)));a.appendChild(g);b.appendChild(g.cloneNode(true))}
+   t.style.animationDuration=46*(1+a.querySelectorAll('.more').length)+'s'})};
+ fill();if(document.fonts)document.fonts.ready.then(fill)}
 // Tombol jeda untuk animasi ketik suara yang berulang.
 {const v=document.querySelector('.voice'),b=document.getElementById('vpause');if(v&&b)b.addEventListener('click',()=>{const p=v.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Putar lagi animasi':'Jeda animasi'})}
 const mini=document.getElementById('mini');
