@@ -80,8 +80,10 @@
         return salah('Tidak tersedia di tes.');
       },
       functions: {
-        invoke: async (name) => {
-          M.panggilan.push({ fungsi: name });
+        invoke: async (name, opsi) => {
+          M.panggilan.push({ fungsi: name, body: opsi && opsi.body });
+          // Pesan ini sama dengan jawaban asli hapus-akun saat gagal, supaya terjemahannya ikut diuji.
+          if (name === 'hapus-akun') return salah('Penghapusan gagal. Coba lagi, atau hubungi kami lewat WhatsApp.');
           return salah('Fungsi server tidak dipanggil di tes.');
         },
       },

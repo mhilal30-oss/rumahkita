@@ -6,37 +6,8 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { execSync } from 'node:child_process';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
-
-const WORKDIR = path.dirname(fileURLToPath(import.meta.url));
-
-function envLokal() {
-  const out = execSync('npx supabase status -o env --workdir .', { cwd: WORKDIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  const env = Object.fromEntries(out.split(/\r?\n/).map((l) => l.match(/^([A-Z_]+)="?(.*?)"?$/)).filter(Boolean).map((m) => [m[1], m[2]]));
-  const url = env.API_URL;
-  if (!url || !/^http:\/\/(127\.0\.0\.1|localhost)/.test(url)) throw new Error('Supabase lokal belum jalan (npm run supabase:mulai). Tes ini tidak boleh memakai server produksi.');
-  return { url, anon: env.ANON_KEY || env.PUBLISHABLE_KEY, service: env.SERVICE_ROLE_KEY || env.SECRET_KEY };
-}
-
-const E = envLokal();
-const opsi = { auth: { persistSession: false, autoRefreshToken: false } };
-const admin = createClient(E.url, E.service, opsi);
-const anon = createClient(E.url, E.anon, opsi);
-const SANDI = 'sandi-tes-' + Math.random().toString(36).slice(2);
-const akhiran = Date.now().toString(36);
-
-async function akun(nama) {
-  const email = `${nama}-${akhiran}@contoh.test`;
-  const { data, error } = await admin.auth.admin.createUser({ email, password: SANDI, email_confirm: true });
-  assert.ifError(error);
-  const c = createClient(E.url, E.anon, opsi);
-  const { data: s, error: e2 } = await c.auth.signInWithPassword({ email, password: SANDI });
-  assert.ifError(e2);
-  return { id: data.user.id, email, c, token: s.session.access_token };
-}
+import { E, opsi, admin, anon, akhiran, akun, fungsi } from './lokal.mjs';
 
 // Server Mayar palsu: setiap link dianggap "paid" dengan nominal yang diminta. Dipakai untuk
 // membuktikan "Saya sudah bayar, cek lagi" hanya memeriksa pesanan keluarga pemanggil.
@@ -199,11 +170,7 @@ test('Realtime: perubahan data keluarga B tidak sampai ke A', async () => {
 });
 
 // ---------- Edge Function ----------
-const fungsi = (nama, { token, body, query = '', headers = {} } = {}) => fetch(`${E.url}/functions/v1/${nama}${query}`, {
-  method: 'POST',
-  headers: { 'content-type': 'application/json', apikey: E.anon, ...(token ? { authorization: 'Bearer ' + token } : {}), ...headers },
-  body: JSON.stringify(body || {}),
-});
+
 
 test('buat-pembayaran "cek" dari A tidak menyentuh pesanan keluarga B', async () => {
   const r = await fungsi('buat-pembayaran', { token: K.A1.token, body: { aksi: 'cek' } });
