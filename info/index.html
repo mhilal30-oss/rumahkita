@@ -28,8 +28,8 @@
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--navy:#1f3a5f;--deep:#132841;--amber:#e9a23b;--ink:#16202c;--mute:#55657a;--line:#dfe5ee;--tint:#eef2f7;--paper:#fffdf6;--kraft:#d7b07a;--red:#c0392b;--green:#2e7d5b;
  --d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Plus Jakarta Sans',system-ui,sans-serif}
@@ -249,40 +249,114 @@ footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}foote
  .phone{width:440px}
  .phone .screen{height:780px}
 }
+/* ===== desain ulang: hero foto, pita bergerak, fitur bertab, nuansa krem ===== */
+:root{--cream:#f7f2e8;--cream2:#efe7d8;--tint:#f2ebdd;--line:#e4dccb}
+body{background:var(--cream)}
+h2{font-weight:600;letter-spacing:-.025em}
+.top{position:fixed;inset:14px 0 auto;z-index:50;background:none;pointer-events:none}
+.top .nav{pointer-events:auto;max-width:1180px;margin:0 auto;width:calc(100% - 28px);padding:10px 12px 10px 20px;background:rgba(19,40,65,.92);border:1px solid rgba(255,255,255,.14);border-radius:18px;color:#fff;box-shadow:0 10px 30px rgba(10,20,35,.18)}
+.top .nav .btn{background:var(--amber);color:#2a1a02;min-height:44px}
+.hero{position:relative;isolation:isolate;min-height:min(100svh,940px);display:flex;align-items:center;background:var(--deep);text-align:center}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:-2}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,30,50,.78) 0%,rgba(19,40,65,.62) 45%,rgba(15,30,50,.9) 100%)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:130px;padding-bottom:90px;max-width:1100px}
+.hero .vpause{justify-self:center}
+.hero h1{font-size:clamp(42px,6.4vw,92px);font-weight:600;line-height:1;letter-spacing:-.035em;max-width:15ch}
+.hero h1 span{display:block}.hero h1 .hl{color:#f2b24f}
+.hero .lead{margin:26px auto 0;font-size:clamp(17px,1.5vw,21px);max-width:36em;color:#e1e9f2}
+.hero .ctas{justify-content:center}
+.hero .voice{margin:36px auto 0;justify-items:center}
+.hero .bubble,.hero .line{justify-self:center}
+.ribbon{background:var(--deep);padding:18px 0;overflow:hidden;display:grid;gap:12px}
+.ribbon .row{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon .track{display:flex;width:max-content}
+.ribbon .track,.ribbon .dup{gap:12px}.ribbon .dup{display:flex;padding-left:12px}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font:600 17px var(--b);white-space:nowrap}
+.pill.am{background:#f2c879;color:#2a1a02}.pill.lt{background:rgba(255,255,255,.08);color:#e6edf5;border:1px solid rgba(255,255,255,.16)}
+@media(prefers-reduced-motion:no-preference){.ribbon .track{animation:marq 46s linear infinite}.ribbon .rev .track{animation-direction:reverse}.ribbon:hover .track{animation-play-state:paused}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.probs{background:var(--cream)}
+.probs h2{max-width:16em}
+.show{padding:110px 0 60px;background:var(--cream)}
+.show .intro{text-align:center;max-width:900px}
+.show .intro p{margin:16px auto 0;color:var(--mute);font-size:19px;max-width:32em}
+.sgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;margin-top:40px}
+.step{min-height:66vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.step .num{display:flex;align-items:center;gap:14px;color:#b06d12;font-family:var(--d);font-size:44px;font-weight:500;letter-spacing:-.02em}
+.step .num i{display:block;width:56px;height:1px;background:#d8c7a6}
+.step h2{margin-top:18px;font-size:clamp(34px,3.6vw,54px)}
+.step p{margin-top:16px;font-size:19px;color:#3e4b5c;max-width:30em}
+.step ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#34465c}
+.step li{display:flex;gap:12px;align-items:flex-start}.step li svg{flex:none;margin-top:4px}
+.step .dstrip .dcard{background:#fff}
+.mshot{display:none}
+.stick{position:sticky;top:92px;align-self:start;height:calc(100vh - 110px);display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.tabs button{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:transparent;color:#4a5869;font:600 15px var(--b);cursor:pointer}
+.tabs button:hover{background:var(--cream2)}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;background:#fbf8f2;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(60,45,20,.10)}
+.ph,.pf{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:14px;color:#6b6252}
+.ph{border-bottom:1px solid var(--line)}.pf{border-top:1px solid var(--line)}
+.ph .pb{display:flex;align-items:center;gap:8px;font-family:var(--d);font-weight:700;font-size:16px;color:var(--ink)}
+.cnt{font-variant-numeric:tabular-nums}.cnt b{color:var(--ink)}
+.pbody{flex:1;min-height:0;display:grid;place-items:center;padding:22px;background:var(--cream2)}
+.dev{position:relative;height:100%;max-height:720px;aspect-ratio:9/17.5;background:#0d1a2b;border-radius:38px;padding:9px;box-shadow:0 20px 50px rgba(19,40,65,.25)}
+.ps{position:absolute;inset:9px;border-radius:30px;overflow:hidden;background:#fff;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.ps.on{opacity:1;pointer-events:auto}
+.ps img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ps iframe{display:none;border:0;width:100%;height:100%}
+.ps.live iframe{display:block}.ps.live .fallback{display:none}
+@media(prefers-reduced-motion:reduce){.ps{transition:none}}
+@media(max-width:900px){
+ .sgrid2{grid-template-columns:1fr;gap:0}.stick{display:none}
+ .step{min-height:0;padding:40px 0;border-top:1px solid var(--line)}
+ .mshot{display:block;margin-top:28px;width:min(300px,100%);align-self:center;background:#0d1a2b;border-radius:34px;padding:9px;box-shadow:0 20px 50px rgba(19,40,65,.22)}
+ .mshot img{border-radius:26px;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top}
+}
+@media(max-width:760px){.top .nav{padding-left:14px}.hero .wrap{padding-top:110px}}
+.themes{background:var(--deep)}
+.duo{background:var(--cream)}
+.price{background:var(--cream2)}
+.rcpt{background:#fffdf8}
+.faq{background:var(--cream)}
+details{background:#fffdf8;border:1px solid var(--line)}
+@media(min-width:1280px){
+ .hero h1{font-size:clamp(84px,6vw,104px)}
+ .top .nav{max-width:1380px}
+}
+@media(min-width:1680px){.top .nav{max-width:1560px}.hero h1{font-size:112px}}
 </style>
 </head>
 <body>
 
 <header class="top">
- <div class="wrap nav">
-  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#e9a23b"/></svg>Rumah Kita</a>
+ <div class="nav">
+  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#e9a23b"/></svg>Rumah Kita</a>
   <nav aria-label="Bagian halaman"><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#pasang">Cara pasang</a><a href="#tanya">Pertanyaan</a></nav>
-  <a class="btn" href="https://rumahkita.kriyakalastudio.com/?demo=1">Coba demo</a>
+  <a class="btn amber" href="https://rumahkita.kriyakalastudio.com/?demo=1">Coba demo</a>
  </div>
 </header>
 
 <section class="hero" id="top">
+ <img class="bg" src="https://images.unsplash.com/photo-1641232458416-feace752b346?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1641232458416-feace752b346?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1641232458416-feace752b346?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w, https://images.unsplash.com/photo-1641232458416-feace752b346?auto=format&amp;fit=crop&amp;q=70&amp;w=2200 2200w" sizes="100vw" alt="" fetchpriority="high">
  <div class="wrap">
-  <div class="left">
-   <h1>Gajian tanggal 25, kok tanggal 15 sudah menipis?</h1>
-   <p class="lead">Rumah Kita mencatat uang per dompet dan amplop, mengingatkan tagihan sebelum telat, dan menyusun jadwal imunisasi si kecil. Suami dan istri melihat data yang sama di HP masing-masing.</p>
-   <div class="ctas"><a class="btn amber" href="https://rumahkita.kriyakalastudio.com/?demo=1">Coba demo sekarang</a><a class="btn ghost" href="https://rumahkita.kriyakalastudio.com/?daftar=1">Beli Rp29.000</a></div>
-   <p class="note">Demo tanpa daftar. Sekali bayar, tanpa langganan. Android dan iPhone.</p>
-   <div class="voice" aria-label="Contoh mencatat dengan suara">
+  <h1><span>Gajian tanggal 25,</span> <span class="hl">kok tanggal 15 sudah menipis?</span></h1>
+  <p class="lead">Rumah Kita mencatat uang per dompet dan amplop, mengingatkan tagihan sebelum telat, dan menyusun jadwal imunisasi si kecil. Suami dan istri melihat data yang sama di HP masing-masing.</p>
+  <div class="ctas"><a class="btn amber" href="https://rumahkita.kriyakalastudio.com/?demo=1">Coba demo sekarang</a><a class="btn ghost" href="https://rumahkita.kriyakalastudio.com/?daftar=1">Beli Rp29.000</a></div>
+  <p class="note">Demo tanpa daftar. Sekali bayar, tanpa langganan. Android dan iPhone.</p>
+  <div class="voice" aria-label="Contoh mencatat dengan suara">
     <div class="bubble"><span class="mic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a1a02" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"/></svg></span><span class="said">"Bensin lima puluh ribu pakai BCA"</span></div>
     <div class="line">Transport &amp; bensin <b>−Rp50.000</b><span>BCA, hari ini</span></div>
     <button type="button" class="vpause" id="vpause" aria-pressed="false">Jeda animasi</button>
    </div>
-  </div>
-  <div class="phone">
-   <span class="tap">Demo langsung, bisa diketuk</span>
-   <div class="screen">
-    <iframe data-src="https://rumahkita.kriyakalastudio.com/?demo=1" title="Demo langsung aplikasi Rumah Kita" width="336" height="620"></iframe>
-    <a class="static" href="https://rumahkita.kriyakalastudio.com/?demo=1"><img src="img/beranda.webp" alt="Halaman Beranda Rumah Kita: daftar perlu tindakan berisi imunisasi terlambat, pajak STNK, dan amplop listrik hampir habis" width="390" height="780" fetchpriority="high"></a>
-   </div>
-  </div>
  </div>
 </section>
+
+<div class="ribbon" aria-label="Yang dicatat Rumah Kita">
+ <div class="row"><div class="track"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span><span class="dup" aria-hidden="true"><span class="pill am">Gajian tanggal 25</span><span class="pill lt">Amplop dapur</span><span class="pill am">Token listrik</span><span class="pill lt">Cicilan motor</span><span class="pill am">Paylater</span><span class="pill lt">Arisan RT</span><span class="pill am">BPJS Kesehatan</span><span class="pill lt">SPP sekolah</span><span class="pill am">Tabungan DP rumah</span></span></div></div>
+ <div class="row rev"><div class="track"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span><span class="dup" aria-hidden="true"><span class="pill lt">Imunisasi Posyandu</span><span class="pill am">Pajak STNK</span><span class="pill lt">Galon dan gas</span><span class="pill am">Uang jajan</span><span class="pill lt">Zakat penghasilan</span><span class="pill am">Mudik Lebaran</span><span class="pill lt">Hutang piutang</span><span class="pill am">Dana darurat</span><span class="pill lt">Libur nasional 2027</span></span></div></div>
+</div>
 
 <section class="probs">
  <div class="wrap">
@@ -327,70 +401,70 @@ footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}foote
  </div>
 </section>
 
-<section class="feat lead alt" id="fitur">
- <div class="wrap">
-  <div class="shot framed"><img src="img/periode.webp" alt="Tab Uang: periode Desember 2026 berjalan 25 November sampai 24 Desember, dengan uang masuk, keluar, selisih, dan sisa dari periode lalu" width="390" height="780" loading="lazy"></div>
-  <div class="txt">
-   <h2>Bulan dimulai saat gajian masuk</h2>
-   <p>Gajian tanggal 25? Isi tanggal itu di Pengaturan, dan bulan Desember berjalan dari 25 November sampai 24 Desember. Anggaran, grafik, dan rekap ikut periode itu, jadi gaji tidak terbelah ke dua bulan.</p>
-   <div class="dstrip" aria-label="Contoh: 25 November sampai 24 Desember dihitung sebagai bulan Desember"><div class="dcard"><b>25</b><span>November</span></div><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10H38M30 3l8 7-8 7" fill="none" stroke="#e9a23b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="dcard"><b>24</b><span>Desember</span></div><span class="eq">= bulan<br>Desember</span></div>
-   <ul>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Yang lebih suka hitungan tanggal 1 tetap bisa memilihnya</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sisa uang periode lalu ikut terbawa ke periode baru</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pengingat "Gajian 18 hari lagi" di Beranda</li>
-   </ul>
-  </div>
+<section class="show" id="fitur">
+ <div class="wrap intro">
+  <h2>Satu aplikasi untuk uang, tagihan, dan si kecil</h2>
+  <p>Gulir untuk melihat tiap bagian. Layar di kanan adalah tampilan asli aplikasi.</p>
  </div>
-</section>
-
-<section class="feat flip">
- <div class="wrap">
-  <div class="shot framed"><img src="img/uang.webp" alt="Tab Uang: tombol mikrofon untuk mencatat dengan suara dan daftar amplop anggaran dengan batang terisi" width="390" height="780" loading="lazy"></div>
-  <div class="txt">
+ <div class="wrap sgrid2">
+  <div class="steps">
+  <article class="step" data-i="0" id="fitur-beranda">
+   <div class="num"><span>01</span><i aria-hidden="true"></i></div>
+   <h2>Yang perlu diurus, di satu layar</h2>
+   <p>Begitu dibuka, Beranda menampilkan saldo semua dompet, hari menuju gajian, dan daftar "Perlu tindakan": tagihan yang dekat jatuh tempo, amplop yang hampir habis, dan imunisasi yang terlambat.</p>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo di kanan bisa langsung diketuk</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Saldo BCA, tunai, dan e-wallet terlihat terpisah</li></ul>
+   <div class="mshot"><img src="img/beranda.webp" alt="Halaman Beranda Rumah Kita: daftar perlu tindakan berisi imunisasi terlambat, pajak STNK, dan amplop listrik hampir habis" width="390" height="780" loading="lazy"></div>
+  </article>
+  <article class="step" data-i="1" id="fitur-periode">
+   <div class="num"><span>02</span><i aria-hidden="true"></i></div>
+   <h2>Bulan dimulai saat gajian masuk</h2>
+   <p>Gajian tanggal 25? Isi tanggal itu di Pengaturan, dan bulan Desember berjalan dari 25 November sampai 24 Desember. Anggaran, grafik, dan rekap ikut periode itu, jadi gaji tidak terbelah ke dua bulan.</p><div class="dstrip" aria-label="Contoh: 25 November sampai 24 Desember dihitung sebagai bulan Desember"><div class="dcard"><b>25</b><span>November</span></div>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Yang lebih suka hitungan tanggal 1 tetap bisa memilihnya</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sisa uang periode lalu ikut terbawa ke periode baru</li></ul>
+   <div class="mshot"><img src="img/periode.webp" alt="Tab Uang: periode Desember 2026 berjalan 25 November sampai 24 Desember, dengan uang masuk, keluar, selisih, dan sisa dari periode lalu" width="390" height="780" loading="lazy"></div>
+  </article>
+  <article class="step" data-i="2" id="fitur-suara">
+   <div class="num"><span>03</span><i aria-hidden="true"></i></div>
    <h2>Catat pengeluaran dengan suara</h2>
    <p>Ucapkan atau ketik. Saldo tiap dompet (BCA, tunai, GoPay) dicatat terpisah, dan pindah dana antardompet tidak dihitung sebagai pengeluaran.</p>
-   <ul>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pos pengeluaran bisa diganti sesuai kebiasaan keluarga</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Salah dengar? Tombol Batalkan muncul beberapa detik</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ringkasan bulanan bisa disalin ke WhatsApp</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="pair">
- <div class="wrap pg">
-  <article class="pcard">
-   <div class="crop" style="--y:-25%"><img src="img/amplop.webp" alt="Amplop anggaran dikelompokkan per kategori: tagihan rutin, kebutuhan rumah tangga, dan personal, masing-masing dengan batas dan batang terisi" width="390" height="780" loading="lazy"></div>
-   <div><h3>Pos dikelompokkan per kategori</h3><p>Pos pengeluaran tersusun seperti spreadsheet keuangan keluarga: utang dan cicilan, tagihan rutin, kebutuhan rumah tangga, lalu kebutuhan pribadi. Tiap kategori punya total dan batangnya sendiri, dan pos yang belum terpakai bulan ini dilipat.</p><ul><li>Ganti nama, pindah, atau tambah pos dengan sekali ketuk</li><li>Grafik lingkaran dan batang enam bulan terakhir</li><li>Laju belanja: terlalu cepat atau sesuai jadwal</li></ul></div>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Salah dengar? Tombol Batalkan muncul beberapa detik</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ringkasan bulanan bisa disalin ke WhatsApp</li></ul>
+   <div class="mshot"><img src="img/uang.webp" alt="Tab Uang: tombol mikrofon untuk mencatat dengan suara, dan ringkasan periode gajian" width="390" height="780" loading="lazy"></div>
   </article>
-  <article class="pcard">
-   <div class="crop" style="--y:-6.5%"><img src="img/utang.webp" alt="Daftar cicilan: HP Ibu lewat paylater, 7 dari 12 kali dibayar, sisa Rp2.250.000, lunas April 2027" width="390" height="780" loading="lazy"></div>
-   <div><h3>Cicilan, paylater, dan arisan</h3><p>Tulis cicilan sekali, lalu tekan "Catat bayar bulan ini" tiap bulan. Rumah Kita menghitung sisa utang dan kapan lunas. Arisan juga tercatat: giliran setor, giliran dapat, dan putaran keberapa.</p><ul><li>Hutang dan piutang dengan tanggal jatuh tempo</li><li>Pengingat setor arisan dan cicilan di Beranda</li><li>Bulan lunas dihitung otomatis</li></ul></div>
+  <article class="step" data-i="3" id="fitur-amplop">
+   <div class="num"><span>04</span><i aria-hidden="true"></i></div>
+   <h2>Pos dikelompokkan per kategori</h2>
+   <p>Pos pengeluaran tersusun seperti spreadsheet keuangan keluarga: utang dan cicilan, tagihan rutin, kebutuhan rumah tangga, lalu kebutuhan pribadi. Tiap kategori punya total dan batangnya sendiri.</p>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ganti nama, pindah, atau tambah pos dengan sekali ketuk</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Laju belanja: terlalu cepat atau sesuai jadwal</li></ul>
+   <div class="mshot"><img src="img/amplop.webp" alt="Amplop anggaran dikelompokkan per kategori: tagihan rutin, kebutuhan rumah tangga, dan personal, masing-masing dengan batas dan batang terisi" width="390" height="780" loading="lazy"></div>
   </article>
- </div>
-</section>
-
-<section class="feat ">
- <div class="wrap">
-  <div class="shot framed"><img src="img/tagihan.webp" alt="Tab Tagihan: BPJS dan SPP minggu ini, cicilan motor dan PDAM nanti, dengan tombol Ingatkan pasangan" width="390" height="780" loading="lazy"></div>
-  <div class="txt">
+  <article class="step" data-i="4" id="fitur-cicilan">
+   <div class="num"><span>05</span><i aria-hidden="true"></i></div>
+   <h2>Cicilan, paylater, dan arisan</h2>
+   <p>Tulis cicilan sekali, lalu tekan "Catat bayar bulan ini" tiap bulan. Rumah Kita menghitung sisa utang dan kapan lunas. Arisan juga tercatat: giliran setor, giliran dapat, dan putaran keberapa.</p>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Hutang dan piutang dengan tanggal jatuh tempo</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bulan lunas dihitung otomatis</li></ul>
+   <div class="mshot"><img src="img/utang.webp" alt="Daftar cicilan: HP Ibu lewat paylater, 7 dari 12 kali dibayar, sisa Rp2.250.000, lunas April 2027" width="390" height="780" loading="lazy"></div>
+  </article>
+  <article class="step" data-i="5" id="fitur-tagihan">
+   <div class="num"><span>06</span><i aria-hidden="true"></i></div>
    <h2>Pengingat tagihan bulanan</h2>
    <p>PLN, PDAM, BPJS, SPP, dan cicilan dikelompokkan jadi "minggu ini" dan "nanti". Saat dicentang lunas, pengeluarannya langsung tercatat.</p>
-   <ul>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"Ingatkan pasangan" membuka WA dengan pesan siap kirim</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pajak STNK, SIM, dan paspor diingatkan sebelum habis</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="feat compact alt">
- <div class="wrap">
-  <div class="shot framed"><img src="img/anak.webp" alt="Tab Anak: profil Adik 5 bulan dengan kurva tumbuh kembang berat dan tinggi" width="390" height="780" loading="lazy"></div>
-  <div class="txt">
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"Ingatkan pasangan" membuka WA dengan pesan siap kirim</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pajak STNK, SIM, dan paspor diingatkan sebelum habis</li></ul>
+   <div class="mshot"><img src="img/tagihan.webp" alt="Tab Tagihan: BPJS dan SPP minggu ini, cicilan motor dan PDAM nanti, dengan tombol Ingatkan pasangan" width="390" height="780" loading="lazy"></div>
+  </article>
+  <article class="step" data-i="6" id="fitur-anak">
+   <div class="num"><span>07</span><i aria-hidden="true"></i></div>
    <h2>Jadwal imunisasi dari tanggal lahir</h2>
-   <p>Mengikuti imunisasi rutin program Kemenkes, dari HB-0 sampai lanjutan usia 18 bulan. Imunisasi yang terlambat ditandai merah, dan catatan berat serta tinggi badan ditampilkan sebagai kurva.</p>
+   <p>Mengikuti imunisasi rutin program Kemenkes, dari HB-0 sampai lanjutan usia 18 bulan. Imunisasi yang terlambat ditandai merah, dan berat serta tinggi badan ditampilkan sebagai kurva.</p>
+   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pengingat imunisasi muncul di Beranda</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Profil kesehatan keluarga: golongan darah, alergi, faskes BPJS</li></ul>
+   <div class="mshot"><img src="img/anak.webp" alt="Tab Anak: profil Adik 5 bulan dengan kurva tumbuh kembang berat dan tinggi" width="390" height="780" loading="lazy"></div>
+  </article>
+  </div>
+  <div class="stick">
+   <div class="tabs" role="tablist" aria-label="Bagian aplikasi"><button type="button" role="tab" aria-selected="true" data-i="0">Beranda</button><button type="button" role="tab" aria-selected="false" data-i="1">Periode</button><button type="button" role="tab" aria-selected="false" data-i="2">Suara</button><button type="button" role="tab" aria-selected="false" data-i="3">Amplop</button><button type="button" role="tab" aria-selected="false" data-i="4">Cicilan</button><button type="button" role="tab" aria-selected="false" data-i="5">Tagihan</button><button type="button" role="tab" aria-selected="false" data-i="6">Anak</button></div>
+   <div class="panel">
+    <div class="ph"><span class="pb"><svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13 L14 4 L24 13 V24 H4 Z" fill="none" stroke="#1f3a5f" stroke-width="2.6" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" rx="1.5" fill="#e9a23b"/></svg>Rumah Kita</span><span class="cnt"><b id="pcur">01</b> / 07</span></div>
+    <div class="pbody"><div class="dev"><div class="ps on" data-i="0"><iframe data-src="https://rumahkita.kriyakalastudio.com/?demo=1" title="Demo langsung aplikasi Rumah Kita" tabindex="-1"></iframe><img class="fallback" src="img/beranda.webp" alt="Halaman Beranda Rumah Kita: daftar perlu tindakan berisi imunisasi terlambat, pajak STNK, dan amplop listrik hampir habis" width="390" height="780" loading="lazy"></div><div class="ps" data-i="1"><img src="img/periode.webp" alt="Tab Uang: periode Desember 2026 berjalan 25 November sampai 24 Desember, dengan uang masuk, keluar, selisih, dan sisa dari periode lalu" width="390" height="780" loading="lazy"></div><div class="ps" data-i="2"><img src="img/uang.webp" alt="Tab Uang: tombol mikrofon untuk mencatat dengan suara, dan ringkasan periode gajian" width="390" height="780" loading="lazy"></div><div class="ps" data-i="3"><img src="img/amplop.webp" alt="Amplop anggaran dikelompokkan per kategori: tagihan rutin, kebutuhan rumah tangga, dan personal, masing-masing dengan batas dan batang terisi" width="390" height="780" loading="lazy"></div><div class="ps" data-i="4"><img src="img/utang.webp" alt="Daftar cicilan: HP Ibu lewat paylater, 7 dari 12 kali dibayar, sisa Rp2.250.000, lunas April 2027" width="390" height="780" loading="lazy"></div><div class="ps" data-i="5"><img src="img/tagihan.webp" alt="Tab Tagihan: BPJS dan SPP minggu ini, cicilan motor dan PDAM nanti, dengan tombol Ingatkan pasangan" width="390" height="780" loading="lazy"></div><div class="ps" data-i="6"><img src="img/anak.webp" alt="Tab Anak: profil Adik 5 bulan dengan kurva tumbuh kembang berat dan tinggi" width="390" height="780" loading="lazy"></div></div></div>
+    <div class="pf"><span id="pname">Beranda</span><span>Android · iPhone</span></div>
+   </div>
   </div>
  </div>
 </section>
@@ -487,11 +561,18 @@ footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}foote
  </div>
 </section>
 
-<footer><div class="wrap"><span>Rumah Kita oleh Kriyakala Digital</span><span class="fl"><a href="https://wa.me/6285128015723">WhatsApp 0851-2801-5723</a><a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a><a href="kebijakan/">Privasi dan pembayaran</a><a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></span></div></footer>
+<footer><div class="wrap"><span>Rumah Kita oleh Kriyakala Digital. Foto: Joao Macedo, Unsplash.</span><span class="fl"><a href="https://wa.me/6285128015723">WhatsApp 0851-2801-5723</a><a href="mailto:rumahkita@kriyakalastudio.com">rumahkita@kriyakalastudio.com</a><a href="kebijakan/">Privasi dan pembayaran</a><a href="https://rumahkita.kriyakalastudio.com/">Masuk ke aplikasi</a></span></div></footer>
 
 <script>
-// Demo langsung hanya dimuat di layar lebar; di HP diganti gambar Beranda supaya halaman tetap ringan.
-{const f=document.querySelector('.phone iframe');if(f&&matchMedia('(min-width:901px)').matches)f.src=f.dataset.src}
+// Fitur bertab: layar di kanan ikut bagian yang sedang dibaca. Demo langsung hanya dimuat di layar lebar.
+{const steps=[...document.querySelectorAll('.step')],shots=[...document.querySelectorAll('.ps')],tabs=[...document.querySelectorAll('.tabs button')],cur=document.getElementById('pcur'),nm=document.getElementById('pname');
+ const wide=matchMedia('(min-width:901px)');
+ if(wide.matches){const f=document.querySelector('.ps iframe');if(f){f.src=f.dataset.src;f.addEventListener('load',()=>f.parentNode.classList.add('live'),{once:true});f.removeAttribute('tabindex')}}
+ const set=i=>{shots.forEach((s,k)=>s.classList.toggle('on',k===i));tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));cur.textContent=String(i+1).padStart(2,'0');nm.textContent=tabs[i].textContent};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>io.observe(s));
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>{set(i);steps[i].scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}));}
 // Tombol jeda untuk animasi ketik suara yang berulang.
 {const v=document.querySelector('.voice'),b=document.getElementById('vpause');if(v&&b)b.addEventListener('click',()=>{const p=v.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Putar lagi animasi':'Jeda animasi'})}
 const mini=document.getElementById('mini');
