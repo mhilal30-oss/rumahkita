@@ -47,7 +47,7 @@ create index if not exists data_keluarga_koleksi on public.data(keluarga_id, kol
 -- Pesanan pembayaran (Mayar)
 create table if not exists public.pesanan (
   order_id        text primary key,
-  keluarga_id     uuid not null references public.keluarga(id) on delete cascade,
+  keluarga_id     uuid references public.keluarga(id) on delete set null,  -- kosong bila keluarga sudah dihapus (riwayat disimpan untuk pajak)
   jenis           text not null check (jenis in ('lisensi','kuota')),
   jumlah          int not null,
   status          text not null default 'menunggu',

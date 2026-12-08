@@ -8,3 +8,7 @@ verify_jwt = true
 # Dipanggil server Mayar, jadi tidak membawa token login (diamankan dengan ?token=)
 [functions.mayar-notifikasi]
 verify_jwt = false
+
+# Hak penghapusan data: hapus akun atau keluarga (perlu login)
+[functions.hapus-akun]
+verify_jwt = true
