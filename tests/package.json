@@ -1,0 +1,19 @@
+{
+  "name": "rumahkita-tes",
+  "private": true,
+  "type": "module",
+  "description": "Tes Rumah Kita: tampilan (Playwright + supabase tiruan) dan pemisahan data antarkeluarga (Supabase lokal).",
+  "scripts": {
+    "pasang": "playwright install chromium",
+    "server": "node server.mjs",
+    "tes:tampilan": "playwright test",
+    "supabase:mulai": "node isolasi/siapkan.mjs && supabase start --workdir isolasi",
+    "supabase:berhenti": "supabase stop --workdir isolasi --no-backup",
+    "tes:isolasi": "node --test --test-concurrency=1 isolasi/"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@supabase/supabase-js": "2.120.0",
+    "supabase": "3.5.0"
+  }
+}

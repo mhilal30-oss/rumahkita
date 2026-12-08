@@ -1,0 +1,93 @@
+// Tiruan supabase-js untuk tes tampilan. Playwright menyajikan file ini sebagai pengganti
+// supabase.js dari jsDelivr, sehingga aplikasi tidak pernah menghubungi Supabase.
+// Skenario diatur lewat window.__RK_MOCK sebelum halaman dimuat:
+//   { skenario: 'masuk' | 'keluarga' | 'bayar' | 'aktif' }
+// Semua data di sini contoh; tidak ada data asli siapa pun.
+(function () {
+  const M = (window.__RK_MOCK = Object.assign({ skenario: 'aktif' }, window.__RK_MOCK || {}));
+  M.panggilan = [];
+  const USER = { id: '00000000-0000-4000-8000-0000000000a1', email: 'contoh@example.com' };
+  const FAM_ID = '00000000-0000-4000-8000-00000000f001';
+  const keluarga = {
+    id: FAM_ID, nama: 'Keluarga Contoh', kode_undangan: 'CNTH01',
+    lunas: M.skenario === 'aktif', trial_sampai: null, maks_anggota: 2,
+    kuota_ai_bulanan: 10, kuota_ai_tambahan: 0, pengaturan: {}, pixel_purchase_pada: null,
+  };
+  const db = {
+    keluarga: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [keluarga],
+    anggota: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [{ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' }],
+    data: [], pemakaian_ai: [], push_langganan: [], pesanan: [],
+  };
+  M.db = db;
+  const session = M.skenario === 'masuk' ? null : { user: USER, access_token: 'tiruan' };
+  const ok = (data) => ({ data, error: null, count: Array.isArray(data) ? data.length : null });
+  const salah = (message) => ({ data: null, error: { message, context: { json: async () => ({ error: message }) } } });
+
+  function query(table) {
+    const st = { op: 'select', f: [], body: null, one: null, from: 0, to: Infinity };
+    const run = () => {
+      M.panggilan.push({ table, op: st.op });
+      const rows = db[table] || (db[table] = []);
+      const match = (r) => st.f.every(([k, v]) => String(r[k]) === String(v));
+      if (st.op === 'upsert' || st.op === 'insert') {
+        const list = Array.isArray(st.body) ? st.body : [st.body];
+        for (const b of list) {
+          const key = table === 'data' ? (r) => r.keluarga_id === b.keluarga_id && r.id === b.id
+            : table === 'push_langganan' ? (r) => r.endpoint === b.endpoint : () => false;
+          const i = rows.findIndex(key);
+          i < 0 ? rows.push({ ...b }) : (rows[i] = { ...rows[i], ...b });
+        }
+        return ok(null);
+      }
+      if (st.op === 'update') { rows.filter(match).forEach((r) => Object.assign(r, st.body)); return ok(null); }
+      if (st.op === 'delete') { db[table] = rows.filter((r) => !match(r)); return ok(null); }
+      const res = rows.filter(match).slice(st.from, st.to + 1).map((r) => ({ ...r }));
+      if (st.one === 'single') return res.length ? ok(res[0]) : salah('baris tidak ditemukan');
+      if (st.one === 'maybe') return ok(res[0] || null);
+      return ok(res);
+    };
+    const q = {
+      select() { return q; }, order() { return q; }, limit() { return q; },
+      eq(k, v) { st.f.push([k, v]); return q; },
+      range(a, b) { st.from = a; st.to = b; return q; },
+      single() { st.one = 'single'; return q; }, maybeSingle() { st.one = 'maybe'; return q; },
+      insert(b) { st.op = 'insert'; st.body = b; return q; }, upsert(b) { st.op = 'upsert'; st.body = b; return q; },
+      update(b) { st.op = 'update'; st.body = b; return q; }, delete() { st.op = 'delete'; return q; },
+      then(res, rej) { return Promise.resolve().then(run).then(res, rej); },
+    };
+    return q;
+  }
+
+  function createClient() {
+    const auth = {
+      getSession: async () => ({ data: { session } }),
+      getUser: async () => ({ data: { user: session && session.user } }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      signInWithPassword: async () => salah('Invalid login credentials'),
+      signUp: async () => ({ data: { session: null }, error: null }),
+      signInWithOtp: async () => ({ data: {}, error: null }),
+      signInWithOAuth: async () => ({ data: {}, error: null }),
+      resetPasswordForEmail: async () => ({ data: {}, error: null }),
+      updateUser: async () => ({ data: {}, error: null }),
+      signOut: async () => ({ error: null }),
+    };
+    return {
+      auth,
+      from: query,
+      rpc: async (name) => {
+        M.panggilan.push({ rpc: name });
+        if (name === 'klaim_pixel_purchase') return ok([]);
+        return salah('Tidak tersedia di tes.');
+      },
+      functions: {
+        invoke: async (name) => {
+          M.panggilan.push({ fungsi: name });
+          return salah('Fungsi server tidak dipanggil di tes.');
+        },
+      },
+      channel: () => { const c = { on: () => c, subscribe: () => c }; return c; },
+      removeChannel: async () => {}, removeAllChannels: async () => {},
+    };
+  }
+  window.supabase = { createClient };
+})();
