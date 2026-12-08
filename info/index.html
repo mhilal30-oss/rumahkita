@@ -224,6 +224,30 @@ details p{margin-top:10px;color:#34465c}
 footer{background:var(--deep);color:#b9c9dc;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px 24px}
 footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}footer .fl a{min-height:44px;display:inline-flex;align-items:center}
+/* desktop lebar: isi layar, bukan kolom sempit di tengah */
+@media(min-width:1280px){
+ body{font-size:18px}
+ .wrap{max-width:1380px;padding:0 48px}
+ .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:72px;padding-top:56px}
+ .hero h1{font-size:clamp(84px,6vw,100px)}
+ .hero .lead{font-size:21px}
+ .hero .left{padding-bottom:96px}
+ .phone{width:410px}
+ .phone .screen{height:720px}
+ .feat .shot{width:min(380px,100%)}
+ .feat.compact .shot{width:min(280px,100%)}
+ .feat h2{font-size:clamp(48px,3.8vw,62px)}
+ .feat .txt p,.duo p,.themes p,.price .txt p{font-size:20px}
+ .pcard{padding:36px}
+ .pcard .crop{height:380px}
+ .mini{width:min(380px,100%)}
+}
+@media(min-width:1680px){
+ .wrap{max-width:1560px}
+ .hero h1{font-size:108px}
+ .phone{width:440px}
+ .phone .screen{height:780px}
+}
 </style>
 </head>
 <body>
