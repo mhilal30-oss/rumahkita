@@ -102,8 +102,8 @@ p{margin:0}
 .pair{padding:88px 0;background:var(--tint)}
 .pair .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:0}
 .pcard{background:#fff;border-radius:20px;padding:28px;display:grid;gap:22px;align-content:start}
-.pcard .crop{border-radius:14px;overflow:hidden;border:1px solid var(--line);height:300px;background:#f4f6f9}
-.pcard .crop img{width:100%;max-width:none;margin-top:var(--off,0)}
+.pcard .crop{border-radius:14px;overflow:hidden;border:1px solid var(--line);height:300px;background:#f4f6f9;display:flex;justify-content:center;align-items:flex-start}
+.pcard .crop img{width:min(100%,390px);max-width:none;flex:none;transform:translateY(var(--y,0))}
 .pcard h3{font-size:26px}
 .pcard p{margin-top:10px;color:#34465c}
 .pcard ul{margin:14px 0 0;padding:0 0 0 18px;display:grid;gap:6px;color:#34465c}
@@ -340,11 +340,11 @@ footer a{color:#d6e1ee}footer .fl{display:flex;flex-wrap:wrap;gap:6px 20px}foote
 <section class="pair">
  <div class="wrap pg">
   <article class="pcard">
-   <div class="crop" style="--off:-47%"><img src="img/amplop.webp" alt="Amplop anggaran dikelompokkan per kategori: tagihan rutin, kebutuhan rumah tangga, dan personal, masing-masing dengan batas dan batang terisi" width="390" height="780" loading="lazy"></div>
+   <div class="crop" style="--y:-25%"><img src="img/amplop.webp" alt="Amplop anggaran dikelompokkan per kategori: tagihan rutin, kebutuhan rumah tangga, dan personal, masing-masing dengan batas dan batang terisi" width="390" height="780" loading="lazy"></div>
    <div><h3>Pos dikelompokkan per kategori</h3><p>Pos pengeluaran tersusun seperti spreadsheet keuangan keluarga: utang dan cicilan, tagihan rutin, kebutuhan rumah tangga, lalu kebutuhan pribadi. Tiap kategori punya total dan batangnya sendiri, dan pos yang belum terpakai bulan ini dilipat.</p><ul><li>Ganti nama, pindah, atau tambah pos dengan sekali ketuk</li><li>Grafik lingkaran dan batang enam bulan terakhir</li><li>Laju belanja: terlalu cepat atau sesuai jadwal</li></ul></div>
   </article>
   <article class="pcard">
-   <div class="crop" style="--off:-13%"><img src="img/utang.webp" alt="Daftar cicilan: HP Ibu lewat paylater, 7 dari 12 kali dibayar, sisa Rp2.250.000, lunas April 2027" width="390" height="780" loading="lazy"></div>
+   <div class="crop" style="--y:-6.5%"><img src="img/utang.webp" alt="Daftar cicilan: HP Ibu lewat paylater, 7 dari 12 kali dibayar, sisa Rp2.250.000, lunas April 2027" width="390" height="780" loading="lazy"></div>
    <div><h3>Cicilan, paylater, dan arisan</h3><p>Tulis cicilan sekali, lalu tekan "Catat bayar bulan ini" tiap bulan. Rumah Kita menghitung sisa utang dan kapan lunas. Arisan juga tercatat: giliran setor, giliran dapat, dan putaran keberapa.</p><ul><li>Hutang dan piutang dengan tanggal jatuh tempo</li><li>Pengingat setor arisan dan cicilan di Beranda</li><li>Bulan lunas dihitung otomatis</li></ul></div>
   </article>
  </div>
