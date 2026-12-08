@@ -19,6 +19,10 @@
     data: [], pemakaian_ai: [], push_langganan: [], pesanan: [],
   };
   M.db = db;
+  // Keluarga lain yang mengundang lewat link ?gabung=UNDG01 (skenario 'keluarga').
+  const LAIN = [{ ...keluarga, id: '00000000-0000-4000-8000-00000000f002', nama: 'Keluarga Undangan', kode_undangan: 'UNDG01', lunas: true }];
+  const EMAIL = { [USER.id]: USER.email };
+  M.email = EMAIL;
   const session = M.skenario === 'masuk' ? null : { user: USER, access_token: 'tiruan' };
   const ok = (data) => ({ data, error: null, count: Array.isArray(data) ? data.length : null });
   const salah = (message) => ({ data: null, error: { message, context: { json: async () => ({ error: message }) } } });
@@ -74,9 +78,40 @@
     return {
       auth,
       from: query,
-      rpc: async (name) => {
-        M.panggilan.push({ rpc: name });
+      rpc: async (name, args = {}) => {
+        M.panggilan.push({ rpc: name, args });
         if (name === 'klaim_pixel_purchase') return ok([]);
+        const saya = db.anggota.find((a) => a.user_id === USER.id);
+        const admin = saya && saya.peran === 'pemilik';
+        if (name === 'anggota_keluarga') {
+          return ok(db.anggota.filter((a) => saya && a.keluarga_id === saya.keluarga_id)
+            .map((a) => ({ user_id: a.user_id, email: EMAIL[a.user_id] || 'anggota@example.com', peran: a.peran, bergabung_pada: a.bergabung_pada || '2026-12-01T03:00:00Z' })));
+        }
+        if (name === 'lihat_undangan') {
+          const k = [...db.keluarga, ...LAIN].find((x) => x.kode_undangan === String(args.p_kode || '').toUpperCase());
+          if (!k) return salah('Link undangan ini sudah tidak berlaku.');
+          return ok({ nama: k.nama, penuh: db.anggota.filter((a) => a.keluarga_id === k.id).length >= k.maks_anggota });
+        }
+        if (name === 'gabung_keluarga') {
+          const k = LAIN.find((x) => x.kode_undangan === String(args.p_kode || '').toUpperCase());
+          if (!k) return salah('Kode keluarga tidak ditemukan.');
+          db.keluarga.push(k); db.anggota.push({ keluarga_id: k.id, user_id: USER.id, peran: 'anggota' });
+          return ok(k);
+        }
+        if (name === 'ubah_peran') {
+          if (!admin) return salah('Hanya Admin yang bisa mengubah peran.');
+          const a = db.anggota.find((x) => x.user_id === args.p_user);
+          if (args.p_peran === 'anggota' && !db.anggota.some((x) => x.peran === 'pemilik' && x.user_id !== args.p_user)) return salah('Keluarga harus punya minimal satu Admin.');
+          a.peran = args.p_peran; return ok(null);
+        }
+        if (name === 'keluarkan_anggota') {
+          if (!admin) return salah('Hanya Admin yang bisa mengeluarkan anggota.');
+          db.anggota = db.anggota.filter((x) => x.user_id !== args.p_user); return ok(null);
+        }
+        if (name === 'buat_kode_baru') {
+          if (!admin) return salah('Hanya Admin yang bisa membuat link baru.');
+          keluarga.kode_undangan = 'BARU02'; return ok('BARU02');
+        }
         return salah('Tidak tersedia di tes.');
       },
       functions: {

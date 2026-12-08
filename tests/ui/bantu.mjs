@@ -75,6 +75,7 @@ export async function teksData(page) {
     const db = (window.__RK_MOCK && window.__RK_MOCK.db) || {};
     (db.data || []).forEach((r) => ambil(r.isi));
     (db.keluarga || []).forEach((k) => { ambil(k.pengaturan); ambil(k.nama); });
+    ambil(window.__RK_MOCK && window.__RK_MOCK.email); // email akun contoh di daftar anggota
     // Data contoh mode demo tidak lewat tiruan; nama pos bawaan ikut dianggap data karena bisa diubah pengguna.
     return [...s].sort((a, b) => b.length - a.length);
   });
