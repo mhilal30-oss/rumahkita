@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /info/
+Disallow: /server/
+Disallow: /tests/
+Disallow: /anti-slop/
+Disallow: /antislop/
+
+Sitemap: https://rumahkita.kriyakalastudio.com/sitemap.xml
