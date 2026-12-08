@@ -280,6 +280,7 @@ h2{font-weight:600;letter-spacing:-.025em}
 .show{padding:110px 0 60px;background:var(--cream)}
 .show .intro{text-align:center;max-width:900px}
 .show .intro p{margin:16px auto 0;color:var(--mute);font-size:19px;max-width:32em}
+@media(min-width:901px){.show .narrow-only{display:none}}
 .sgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;margin-top:40px}
 .step{min-height:66vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 .step .num{display:flex;align-items:center;gap:14px;color:#b06d12;font-family:var(--d);font-size:44px;font-weight:500;letter-spacing:-.02em}
@@ -309,7 +310,7 @@ h2{font-weight:600;letter-spacing:-.025em}
 .ps.live iframe{display:block}.ps.live .fallback{display:none}
 @media(prefers-reduced-motion:reduce){.ps{transition:none}}
 @media(max-width:900px){
- .sgrid2{grid-template-columns:1fr;gap:0}.stick{display:none}
+ .sgrid2{grid-template-columns:1fr;gap:0}.stick,.show .wide-only{display:none}
  .step{min-height:0;padding:40px 0;border-top:1px solid var(--line)}
  .mshot{display:block;margin-top:28px;width:min(300px,100%);align-self:center;background:#0d1a2b;border-radius:34px;padding:9px;box-shadow:0 20px 50px rgba(19,40,65,.22)}
  .mshot img{border-radius:26px;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top}
@@ -404,7 +405,7 @@ details{background:#fffdf8;border:1px solid var(--line)}
 <section class="show" id="fitur">
  <div class="wrap intro">
   <h2>Satu aplikasi untuk uang, tagihan, dan si kecil</h2>
-  <p>Gulir untuk melihat tiap bagian. Layar di kanan adalah tampilan asli aplikasi.</p>
+  <p>Gulir untuk melihat tiap bagian. <span class="wide-only">Layar di kanan adalah tampilan asli aplikasi.</span><span class="narrow-only">Gambar HP di tiap bagian adalah tampilan asli aplikasi.</span></p>
  </div>
  <div class="wrap sgrid2">
   <div class="steps">
@@ -412,7 +413,7 @@ details{background:#fffdf8;border:1px solid var(--line)}
    <div class="num"><span>01</span><i aria-hidden="true"></i></div>
    <h2>Yang perlu diurus, di satu layar</h2>
    <p>Begitu dibuka, Beranda menampilkan saldo semua dompet, hari menuju gajian, dan daftar "Perlu tindakan": tagihan yang dekat jatuh tempo, amplop yang hampir habis, dan imunisasi yang terlambat.</p>
-   <ul><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo di kanan bisa langsung diketuk</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Saldo BCA, tunai, dan e-wallet terlihat terpisah</li></ul>
+   <ul><li class="wide-only"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo di kanan bisa langsung diketuk</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14 16 6" fill="none" stroke="#2e7d5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Saldo BCA, tunai, dan e-wallet terlihat terpisah</li></ul>
    <div class="mshot"><img src="img/beranda.webp" alt="Halaman Beranda Rumah Kita: daftar perlu tindakan berisi imunisasi terlambat, pajak STNK, dan amplop listrik hampir habis" width="390" height="780" loading="lazy"></div>
   </article>
   <article class="step" data-i="1" id="fitur-periode">
