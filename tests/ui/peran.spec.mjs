@@ -126,7 +126,7 @@ test('link undangan yang sudah tidak berlaku memberi pesan jelas', async ({ page
   expect(await page.evaluate(() => localStorage.getItem('rumahkita.undangan'))).toBeNull();
 });
 
-test('laptop layar pendek: semua bagian Pengaturan bisa diklik dan tombol Simpan terjangkau', async ({ page }) => {
+test('laptop layar pendek: semua bagian Pengaturan bisa diklik dan tombol Simpan tiap bagian terjangkau', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 700 });
   const log = await siapkan(page, { tema: 'light', bahasa: 'id' });
   await page.goto('./');
@@ -138,8 +138,14 @@ test('laptop layar pendek: semua bagian Pengaturan bisa diklik dan tombol Simpan
     await ringkasan.nth(i).click({ timeout: 5000 }); // gagal bila tertutup elemen lain
     await expect(page.locator('#setForm details.sx').nth(i)).toHaveAttribute('open', '');
   }
-  await page.locator('#stSave').scrollIntoViewIfNeeded();
-  await expect(page.locator('#stSave')).toBeInViewport();
+  // Tombol Simpan tiap bagian bisa dijangkau.
+  for (const sel of ['#stName', '#stMenu', '#stBud', '#cgBox', '#stWal']) {
+    const d = page.locator('#setForm details.sx', { has: page.locator(sel) });
+    await d.locator('summary').click();
+    const b = d.locator('[data-simpan]');
+    await b.scrollIntoViewIfNeeded();
+    await expect(b).toBeInViewport();
+  }
   expect(log.konsol).toEqual([]);
 });
 
