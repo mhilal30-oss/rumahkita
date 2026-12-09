@@ -11,12 +11,12 @@ export const TEMA = ['light', 'dark'];
 export const HALAMAN = ['beranda', 'uang/catat', 'uang/anggaran', 'uang/utang', 'uang/tabungan', 'tagihan', 'belanja', 'anak', 'sehat', 'rumah', 'agenda', 'asisten'];
 
 // Siapkan halaman: tampilan (tema, bahasa), skenario supabase tiruan, dan pencatat jaringan serta konsol.
-export async function siapkan(page, { tema, bahasa, skenario = 'aktif' }) {
+export async function siapkan(page, { tema, bahasa, skenario = 'aktif', sesi = null }) {
   const log = { konsol: [], luar: [], supabase: [] };
-  await page.addInitScript(({ tema, bahasa, skenario }) => {
+  await page.addInitScript(({ tema, bahasa, skenario, sesi }) => {
     try { localStorage.setItem('rumahkita.tampilan', JSON.stringify({ theme: tema, pal: 'malam', lang: bahasa })); } catch (e) {}
-    window.__RK_MOCK = { skenario };
-  }, { tema, bahasa, skenario });
+    window.__RK_MOCK = { skenario, sesi };
+  }, { tema, bahasa, skenario, sesi });
   page.on('console', (m) => { if (m.type() === 'error') log.konsol.push(m.text()); });
   page.on('pageerror', (e) => log.konsol.push('pageerror: ' + e.message));
   page.on('websocket', (ws) => log.supabase.push('websocket ' + ws.url()));

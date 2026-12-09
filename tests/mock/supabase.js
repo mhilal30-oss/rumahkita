@@ -1,7 +1,9 @@
 // Tiruan supabase-js untuk tes tampilan. Playwright menyajikan file ini sebagai pengganti
 // supabase.js dari jsDelivr, sehingga aplikasi tidak pernah menghubungi Supabase.
 // Skenario diatur lewat window.__RK_MOCK sebelum halaman dimuat:
-//   { skenario: 'masuk' | 'keluarga' | 'bayar' | 'aktif' }
+//   { skenario: 'masuk' | 'keluarga' | 'bayar' | 'aktif', sesi?: 'jaringan' | 'kedaluwarsa' }
+//   sesi 'jaringan': pembaruan login gagal karena sinyal sampai M.sinyal = true.
+//   sesi 'kedaluwarsa': login di perangkat sudah tidak berlaku di server.
 // Semua data di sini contoh; tidak ada data asli siapa pun.
 (function () {
   const M = (window.__RK_MOCK = Object.assign({ skenario: 'aktif' }, window.__RK_MOCK || {}));
@@ -65,7 +67,12 @@
 
   function createClient() {
     const auth = {
-      getSession: async () => ({ data: { session } }),
+      getSession: async () => {
+        M.panggilan.push({ auth: 'getSession' });
+        if (M.sesi === 'jaringan' && !M.sinyal) return { data: { session: null }, error: { name: 'AuthRetryableFetchError', status: 0, message: 'Failed to fetch' } };
+        if (M.sesi === 'kedaluwarsa') return { data: { session: null }, error: { name: 'AuthApiError', status: 400, message: 'Invalid Refresh Token: Refresh Token Not Found' } };
+        return { data: { session } };
+      },
       getUser: async () => ({ data: { user: session && session.user } }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
       signInWithPassword: async () => salah('Invalid login credentials'),
