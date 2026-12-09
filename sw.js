@@ -1,5 +1,5 @@
 // Service worker Rumah Kita: aplikasi tetap bisa dibuka saat sinyal lemah.
-const CACHE = 'rumahkita-v39';
+const CACHE = 'rumahkita-v40';
 const SHELL = ['./', './index.html', './config.js', './vendor/supabase-js-2.119.2.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

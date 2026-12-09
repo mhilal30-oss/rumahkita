@@ -81,7 +81,7 @@
       signInWithOAuth: async () => ({ data: {}, error: null }),
       resetPasswordForEmail: async () => ({ data: {}, error: null }),
       updateUser: async () => ({ data: {}, error: null }),
-      signOut: async () => ({ error: null }),
+      signOut: async (opsi) => { try { sessionStorage.setItem('rk_keluar', JSON.stringify(opsi || {})); } catch (e) {} return { error: null }; },
     };
     return {
       auth,
