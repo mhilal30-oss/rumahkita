@@ -167,7 +167,7 @@ ul.list li:first-child{border-top:0}
 .sxhead .x{font-size:28px;color:var(--ink)}
 .sxfoot{position:sticky;bottom:-20px;z-index:3;background:var(--card);margin:0 -20px -20px;padding:10px 20px 16px;border-top:1px solid var(--line)}
 .sxfoot .row2{margin:0}.sxsimpan{display:flex;padding-top:4px}.sxbelum{margin-left:auto;font-size:12px;font-weight:600;color:var(--warnt)}
-details.sx{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.sx{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px}#setForm:not(.paged){gap:0}#setForm:not(.paged) .sxhead{margin-bottom:6px}
 details.sx>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:17px}
 details.sx>summary::-webkit-details-marker{display:none}
 details.sx>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;flex:none}
@@ -182,7 +182,7 @@ details.sx>summary::after{transform:rotate(-45deg);margin:0 4px 0 0}
 
 .gate{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:48px 16px}
 .gate[hidden]{display:none}body.gated{overflow:hidden}
-.gbox{width:100%;max-width:420px;display:grid;gap:14px}.gbox h2{margin:8px 0 0}
+.gbox{width:100%;max-width:420px;display:grid;gap:14px;position:relative}.gate::before{content:"";position:absolute;left:0;right:0;top:0;height:136px;background:var(--pan);border-radius:0 0 22px 22px}.gate .glogo,:root[data-theme=dark] .gate .glogo{color:#fff;margin-bottom:44px}.gbox h2{margin:8px 0 12px}
 .gpay:not([hidden]){display:grid;gap:24px}.gpay-h{display:grid;gap:8px}.gpay-h .big{margin-top:4px}.gpay #payInfo:empty{display:none}.gpay .f1 label{display:grid;gap:8px}
 .glogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--hi)}
 :root[data-theme=dark] .glogo{color:var(--hi)}
@@ -221,8 +221,8 @@ details.vx summary{font-weight:700;min-height:44px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
 .toast.on{opacity:1}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}.toast button{border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;min-height:40px;padding:0 4px;cursor:pointer}
-dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}dialog .in>h3:first-child{font-size:19px}dialog .in>.row2:last-child{margin-top:4px}
+dialog::backdrop{background:rgba(13,19,27,.55)}
 dialog .in{padding:20px;display:grid;gap:12px;max-height:85vh;overflow:auto}
 .welcome{background:var(--pan2);border:0}
 .kid h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -275,7 +275,8 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  #setForm{position:relative;min-height:min(660px,82vh);align-content:start;padding-bottom:24px;max-height:none;gap:8px}
  #setForm details.sx{width:270px;box-sizing:border-box}
  #setForm.paged details.sx:not([open]){display:block}
- #setForm.paged details.sx[open]{border:1px solid var(--pan);padding:0 14px;background:var(--pan2)}
+ #setForm{gap:0}#setForm details.sx{border-bottom:0;border-radius:12px;padding:0 14px}#setForm details.sx:not([open])>summary{color:var(--ink)}
+ #setForm.paged details.sx[open]{border:0;padding:0 14px;background:var(--pan2);box-shadow:inset 3px 0 0 var(--pan)}
  #setForm.paged details.sx[open]>summary{display:flex}
  #setForm details.sx[open]>.sxb{position:absolute;left:316px;right:20px;top:78px;bottom:84px;overflow:auto;align-content:start;padding:2px 4px 14px 0}
  #setForm .sxback{display:none}
@@ -1391,7 +1392,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='43';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='44';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
