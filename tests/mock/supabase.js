@@ -4,6 +4,7 @@
 //   { skenario: 'masuk' | 'keluarga' | 'bayar' | 'aktif', sesi?: 'jaringan' | 'kedaluwarsa' }
 //   sesi 'jaringan': pembaruan login gagal karena sinyal sampai M.sinyal = true.
 //   sesi 'kedaluwarsa': login di perangkat sudah tidak berlaku di server.
+// Isi awal opsional: pengaturan (objek) dan isi (baris tabel data: { id, koleksi, isi }).
 // Semua data di sini contoh; tidak ada data asli siapa pun.
 (function () {
   const M = (window.__RK_MOCK = Object.assign({ skenario: 'aktif' }, window.__RK_MOCK || {}));
@@ -13,12 +14,12 @@
   const keluarga = {
     id: FAM_ID, nama: 'Keluarga Contoh', kode_undangan: 'CNTH01',
     lunas: M.skenario === 'aktif', trial_sampai: null, maks_anggota: 2,
-    kuota_ai_bulanan: 10, kuota_ai_tambahan: 0, pengaturan: {}, pixel_purchase_pada: null,
+    kuota_ai_bulanan: 10, kuota_ai_tambahan: 0, pengaturan: M.pengaturan || {}, pixel_purchase_pada: null,
   };
   const db = {
     keluarga: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [keluarga],
     anggota: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [{ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' }],
-    data: [], pemakaian_ai: [], push_langganan: [], pesanan: [],
+    data: (M.isi || []).map((r) => ({ keluarga_id: FAM_ID, ...r })), pemakaian_ai: [], push_langganan: [], pesanan: [],
   };
   M.db = db;
   // Keluarga lain yang mengundang lewat link ?gabung=UNDG01 (skenario 'keluarga').
