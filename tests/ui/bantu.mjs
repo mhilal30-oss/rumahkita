@@ -42,7 +42,7 @@ const KATA_ID = new Set(('dan yang untuk dengan belum tgl telat sudah tidak bula
   + 'kategori anak uang belanja rumah sehat pengaturan tutup batal masuk keluar daftar sandi nama nomor cicilan hutang utang '
   + 'piutang tabungan anggaran amplop imunisasi jadwal acara pengingat gajian gaji periode sekarang contoh misalnya lewat pakai '
   + 'tiap setiap semua perlu tindakan segera terlambat kami kita anda oleh pada dalam sampai mulai baru harga cari kembali pilih '
-  + 'isi buka kirim salin pindah tujuan terkumpul perkiraan selisih berikutnya rutin bersama ganti berlaku habis telat nanti '
+  + 'isi buka kirim salin pindah tujuan terkumpul perkiraan selisih berikutnya rutin bersama ganti berlaku habis telat nanti detik '
   + 'kontak penting darurat golongan darah obat catat tercatat ulangi jam acara siapa sering ringkasan memuat gagal coba').split(' '));
 
 // Nama diri, singkatan resmi, dan istilah yang memang tetap ditulis dalam bahasa Indonesia.
