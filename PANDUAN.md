@@ -32,7 +32,7 @@ Alamat contoh di panduan ini: `https://rumahkita.kriyakalastudio.com`. Ganti bil
    - Redirect URLs: tambahkan `https://rumahkita.kriyakalastudio.com/**`
 
 ### Login
-- **Daftar langsung masuk:** **Authentication › Sign In / Providers › Email** → matikan **Confirm email**. Pendaftar langsung lanjut membuat keluarga dan membayar. Kalau saklar ini menyala, aplikasi meminta konfirmasi dan menyediakan tombol kirim ulang. Tinjau lagi saklar ini sebelum menyalakan login Google.
+- **Daftar langsung masuk:** **Authentication › Sign In / Providers › User Signups** → matikan **Confirm email**, lalu **Save changes**. Pendaftar langsung lanjut membuat keluarga dan membayar. Kalau saklar ini menyala, aplikasi meminta konfirmasi dan menyediakan tombol kirim ulang. Tinjau lagi saklar ini sebelum menyalakan login Google.
 - **Email** langsung jalan, tapi pengirim email bawaan Supabase dibatasi beberapa email per jam. Sebelum dijual, isi **Authentication › Emails › SMTP Settings** dengan email domain Anda (mis. dari Rumahweb).
 - **Google** (disarankan, pembeli tidak perlu buka email): **Authentication › Sign In / Providers › Google** → isi Client ID dan Client Secret dari Google Cloud Console (buat *OAuth client* jenis Web; *Authorized redirect URI* = `https://<project-anda>.supabase.co/auth/v1/callback`). Bila belum sempat, ubah `google: false` di `config.js` agar tombolnya disembunyikan.
 
