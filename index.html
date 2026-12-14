@@ -922,7 +922,7 @@ function trCore(c){if(EN[c]!==undefined)return EN[c];const hp=/^(.+) Penghapusan
  o=o.replace(/(\d)\s(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\b/g,(x,d,m)=>d+' '+SMON[m]).replace(/(Rp[\d.]+) dari (Rp[\d.]+)/g,'$1 of $2')
   .replace(/(\d+) hari\b/g,(x,n)=>n+(n==='1'?' day':' days')).replace(/(\d+) minggu\b/g,(x,n)=>n+(n==='1'?' week':' weeks')).replace(/(\d+) bulan\b/g,(x,n)=>n+(n==='1'?' month':' months')).replace(/(\d+) tahun\b/g,(x,n)=>n+(n==='1'?' year':' years'))
   .replace(/\b1 days left\b/,'1 day left')
-  .replace(/^(Telat|Minggu ini|Nanti|Lunas) \((\d+)\)$/,(x,g,n)=>EN[g]+' ('+n+')').replace(/^Jumlah setoran (?=\S)/,'Deposit amount for ').replace(/ \(terlambat\)$/,' (overdue)').replace(/ · perkiraan$/,' · estimated').replace(/^Tgl (\d+)$/,'Day $1').replace(/^Telat (?=\d)/,'Late by ')
+  .replace(/^(Telat|Minggu ini|Nanti|Lunas) \((\d+)\)$/,(x,g,n)=>EN[g]+' ('+n+')').replace(/^Jumlah setoran (?=\S)/,'Deposit amount for ').replace(/ \(terlambat\)$/,' (overdue)').replace(/ · perkiraan$/,' · estimated').replace(/(^|· )Tgl (\d+)$/,'$1Day $2').replace(/(^|· )Telat (?=\d)/,'$1Late by ')
   .replace(/^Bayar (?=\S)/,'Pay ').replace(/^Tandai (.+) lunas$/,'Mark $1 paid').replace(/^Sudah (?=\S)/,'Done: ').replace(/^Imunisasi (.+) terlambat$/,"$1's immunization overdue").replace(/^Imunisasi (?=\S)/,'Immunization: ')
   .replace(/^Amplop (?=\S)/,'Envelope ').replace(/^Hutang (?=Rp)/,'Debt ').replace(/^(.+) habis$/,'$1 expired').replace(/(\d+) dari (\d+) tercatat/,'$1 of $2 recorded').replace(/\bdari (?=Rp)/g,'of ')
   .replace(/\btiap (?=\d)/g,'every ').replace(/\/bulan\b/g,'/month').replace(/\bsampai (Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\b/g,(x,m)=>'until '+SMON[m]).replace(/\bsampai\b/g,'until')
@@ -1411,7 +1411,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='45';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='46';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}

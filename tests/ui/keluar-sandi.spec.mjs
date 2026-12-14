@@ -2,7 +2,9 @@
 import { test, expect } from '@playwright/test';
 import { LEBAR, BAHASA, siapkan, periksaLayar } from './bantu.mjs';
 
-const keluarTercatat = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem('rk_keluar') || 'null'));
+// Keluar memuat ulang halaman. Pembacaan yang terputus olehnya dianggap belum ada hasil, lalu poll mencoba lagi.
+const keluarTercatat = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem('rk_keluar') || 'null'))
+  .catch((e) => { if (/context was destroyed/i.test(e.message)) return undefined; throw e; });
 
 for (const l of LEBAR) {
   for (const bahasa of BAHASA) {
