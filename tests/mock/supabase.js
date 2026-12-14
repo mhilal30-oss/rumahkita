@@ -75,9 +75,19 @@
         return { data: { session } };
       },
       getUser: async () => ({ data: { user: session && session.user } }),
-      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      signInWithPassword: async () => salah('Invalid login credentials'),
-      signUp: async () => ({ data: { session: null }, error: null }),
+      onAuthStateChange: (cb) => { M.kabarSesi = cb; return { data: { subscription: { unsubscribe() {} } } }; },
+      signInWithPassword: async () => salah(M.galatMasuk || 'Invalid login credentials'),
+      // M.daftar: 'langsung' (tanpa konfirmasi email), 'terdaftar' (email sudah dipakai), selain itu menunggu konfirmasi.
+      signUp: async ({ email }) => {
+        M.panggilan.push({ auth: 'signUp', email });
+        if (M.daftar === 'langsung') {
+          const baru = { user: { ...USER, email }, access_token: 'tiruan' };
+          if (M.kabarSesi) M.kabarSesi('SIGNED_IN', baru);
+          return { data: { user: baru.user, session: baru }, error: null };
+        }
+        return { data: { user: { ...USER, email, identities: M.daftar === 'terdaftar' ? [] : [{}] }, session: null }, error: null };
+      },
+      resend: async (opsi) => { M.panggilan.push({ auth: 'resend', ...opsi }); return M.galatUlang ? salah(M.galatUlang) : { data: {}, error: null }; },
       signInWithOtp: async () => ({ data: {}, error: null }),
       signInWithOAuth: async () => ({ data: {}, error: null }),
       resetPasswordForEmail: async () => ({ data: {}, error: null }),
