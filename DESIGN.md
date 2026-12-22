@@ -42,7 +42,8 @@ Landing (`/info/`) memakai palet Biru plus kertas (`#fffdf6`) dan kraft (`#d7b07
 
 ## Tata letak (Layout)
 
-- **Aplikasi:** satu kolom di HP dengan navigasi bawah (Beranda, Uang, Tagihan, Anak, Lainnya). Di desktop (≥1100px) navigasi pindah ke sidebar kiri, dan Pengaturan tampil dua panel. Uang dipecah menjadi sub-menu Catat, Anggaran, Utang, dan Tabungan.
+- **Aplikasi:** satu kolom di HP dengan navigasi bawah (Beranda, Uang, Catat, Tagihan, Lainnya). Agenda, Belanja, Anak, Sehat, Rumah, dan Asisten ada di Lainnya; bila menu Tagihan dimatikan, Agenda mengisi tempatnya. Di desktop (≥1100px) navigasi pindah ke sidebar kiri, kartu saldo dua kolom, dan Pengaturan tampil dua panel dengan tombol Simpan yang selalu terlihat. Uang dipecah menjadi sub-menu Catat, Anggaran, Utang, dan Tabungan. Pengaturan dikelompokkan: keluarga dan anggota, uang, tampilan, akun dan data.
+- **Tambah data:** di HP, Tagihan, Agenda, dan Anak memakai satu pola: tombol "+ Tambah ..." di atas daftar yang membuka formulir di lembar bawah. Di desktop formulir tampil di samping daftar. Belanja sengaja tetap memakai isian di atas daftar karena barang dicatat beruntun.
 - **Fokus per layar:** Beranda dibuka dengan "Perlu tindakan" dan saldo. Uang dibuka dengan form catat.
 - **Landing:** dibuka dengan pertanyaan gajian sebagai judul, lalu demo suara, demo langsung di HP, masalah, fitur dengan screenshot asli, harga berbentuk struk, cara pasang, dan FAQ.
 
@@ -70,7 +71,7 @@ Dicatat dari CSS di `index.html` (v57). Semua warna memakai variabel palet (`--p
 - **Batang amplop (`.bar`):** tinggi 10px, radius 6px, jalur `--pan2`. Isi `--pan` (gelap: `--hi`). Hampir habis `--warn`, jebol `--chili`, tercapai `--ok`. Lebarnya bergerak 0,5 detik.
 - **Ikon kategori (`.ico`):** kotak 42px radius 13px, latar `--pan2`, ikon `--hi`. Pemasukan memakai `--ok` 14% dengan ikon `--ok`.
 - **Navigasi:**
-  - HP (`.bnav`): lima kolom tetap di bawah, latar `--card`, garis atas `--line`, tinggi item 54px, label 12px `--mute`. Menu aktif: label `--hi` tebal 800, ikon diberi pil `--pan` dengan ikon putih. Tombol Catat di tengah.
+  - HP (`.bnav`): lima kolom tetap di bawah, latar `--card`, garis atas `--line`, tinggi item 54px, label 12px `--mute`. Menu aktif: label `--hi` tebal 800, ikon diberi pil `--pan` dengan ikon putih. Tombol Catat di tengah, Tagihan di kolom keempat.
   - Tab atas (`#nav`): di atas panel `--pan`, teks `#d6e1ee`. Tab aktif tampil seperti kertas terbuka: latar `--bg`, teks `--hi`, radius 12px hanya di sudut atas.
   - Sub-menu Uang (`.usub`): pil 44px radius 22px, latar `--pan2`. Aktif: latar `--pan`, teks putih.
 - **Dialog (`dialog`):** radius 22px, latar `--card`, lebar maksimal 560px, padding 20px, tinggi maksimal 85% layar, latar belakang gelap 55%. Di HP menjadi lembar dari bawah (radius hanya di atas) dan menghormati area aman layar. Muncul dalam 0,24 detik.

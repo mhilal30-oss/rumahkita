@@ -5,20 +5,20 @@ import { siapkan, LEBAR, BAHASA } from './bantu.mjs';
 // Semua nama dan angka di bawah karangan.
 const HP = LEBAR.find((l) => l.nama === 'hp');
 
-async function mulai(page, { l = HP, bahasa = 'id', tema = 'light', anggaran = true } = {}) {
+async function mulai(page, { l = HP, bahasa = 'id', tema = 'light', anggaran = true, tambahan = {} } = {}) {
   await page.setViewportSize({ width: l.w, height: l.h });
   const log = await siapkan(page, { tema, bahasa });
-  await page.addInitScript((anggaran) => {
+  await page.addInitScript(([anggaran, tambahan]) => {
     const d = new Date(), p = (n) => String(n).padStart(2, '0'), hari = (n) => d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(n);
     const tx = (id, type, amt, cat, wal, who, note) => ({ id, koleksi: 'tx', isi: { type, amt, cat, wal, who, note, date: hari(1) } });
     Object.assign(window.__RK_MOCK, {
       pengaturan: { name: 'Keluarga Contoh', started: true, perMode: '1', members: 'Ayah, Ibu', openDate: hari(1), openIncl: false,
         wallets: [{ id: 'w1', name: 'Bank Contoh', bal: 2000000 }, { id: 'w2', name: 'Tunai', bal: 300000 }],
-        budgets: anggaran ? { 'Dapur & makan': 1000000, 'Hiburan': 200000, 'Listrik (PLN)': 400000, 'Transport & bensin': 500000, 'Pendidikan': 600000 } : {} },
+        budgets: anggaran ? { 'Dapur & makan': 1000000, 'Hiburan': 200000, 'Listrik (PLN)': 400000, 'Transport & bensin': 500000, 'Pendidikan': 600000 } : {}, ...tambahan },
       isi: [tx('a', 'out', 950000, 'Dapur & makan', 'w1', 'Ibu', 'pasar'), tx('b', 'out', 160000, 'Hiburan', 'w2', 'Ayah', 'nonton'),
         tx('c', 'out', 100000, 'Listrik (PLN)', 'w1', 'Ayah', 'token'), tx('d', 'out', 50000, 'Transport & bensin', 'w2', 'Ibu', 'parkir')],
     });
-  }, anggaran);
+  }, [anggaran, tambahan]);
   await page.goto('./');
   await expect(page.locator('#gate')).toBeHidden();
   return log;
@@ -61,7 +61,7 @@ test('sembunyikan saldo menutupi angka dan diingat di HP ini', async ({ page }) 
 test('menu bawah: Catat di tengah membuka lembar, formulir di lembar menyimpan lalu kembali ke tempatnya', async ({ page }) => {
   const log = await mulai(page);
   const isi = await page.locator('#bnav > :visible').allTextContents();
-  expect(isi.map((t) => t.trim())).toEqual(['Beranda', 'Uang', 'Catat', 'Agenda', 'Lainnya']);
+  expect(isi.map((t) => t.trim())).toEqual(['Beranda', 'Uang', 'Catat', 'Tagihan', 'Lainnya']);
   for (const a of await page.locator('#bnav > :visible').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await page.locator('#catatBtn').click();
   await expect(page.locator('#catatDlg')).toBeVisible();
@@ -90,12 +90,35 @@ test('Pindah dana dari tombol Catat langsung memilih jenis pindah dana', async (
   await expect(page.locator('section[data-v="uang"] #txForm')).toHaveCount(1);
 });
 
-test('Lainnya berisi Tagihan, Belanja, Anak, Sehat, Rumah, Asisten', async ({ page }) => {
+test('Lainnya berisi Agenda, Belanja, Anak, Sehat, Rumah, Asisten', async ({ page }) => {
   await mulai(page);
   await page.locator('#moreBtn').click();
-  expect((await page.locator('#moreList a').allTextContents()).map((t) => t.trim())).toEqual(['Tagihan', 'Belanja', 'Anak', 'Sehat', 'Rumah', 'Asisten']);
-  await page.locator('#moreList a[href="#tagihan"]').click();
+  expect((await page.locator('#moreList a').allTextContents()).map((t) => t.trim())).toEqual(['Agenda', 'Belanja', 'Anak', 'Sehat', 'Rumah', 'Asisten']);
+  await page.locator('#moreList a[href="#agenda"]').click();
   await expect(page.locator('#moreBtn')).toHaveAttribute('aria-current', '');
+});
+
+for (const [hal, tombol, isian, judul] of [['agenda', '#eAddBtn', '#eTitle', 'Tambah acara'], ['anak', '#kAddBtn', '#kName', 'Tambah anak']]) {
+  test(`${hal}: tambah lewat lembar bawah di HP, formulir disembunyikan dari halaman`, async ({ page }) => {
+    const log = await mulai(page);
+    await page.goto('./#' + hal);
+    await expect(page.locator(tombol)).toBeVisible();
+    await expect(page.locator(`section[data-v="${hal}"] .lembarcard`)).toBeHidden();
+    await page.locator(tombol).click();
+    await expect(page.locator('#formDlg')).toBeVisible();
+    await expect(page.locator('#formT')).toHaveText(judul);
+    await expect(page.locator(isian)).toBeFocused();
+    await page.locator('#formClose').click();
+    await expect(page.locator('#formDlg')).toBeHidden();
+    await expect(page.locator(`section[data-v="${hal}"] .lembarcard`)).toBeAttached();
+    expect(log.konsol).toEqual([]);
+  });
+}
+
+test('menu bawah: Agenda menggantikan Tagihan bila menu Tagihan dimatikan', async ({ page }) => {
+  await mulai(page, { tambahan: { menuOff: ['tagihan'] } });
+  const isi = await page.locator('#bnav > :visible').allTextContents();
+  expect(isi.map((t) => t.trim())).toEqual(['Beranda', 'Uang', 'Catat', 'Agenda', 'Lainnya']);
 });
 
 test('tagihan ditambah lewat lembar bawah di HP', async ({ page }) => {

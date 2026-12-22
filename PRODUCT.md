@@ -29,7 +29,7 @@ Empat hal yang dipilih pemilik sebagai pembeda dari aplikasi keuangan lain dan s
 
 - Dipakai di HP, sering sambil beraktivitas, kadang dengan sinyal lemah. Aplikasi tetap terbuka saat offline, dan catatan yang dibuat saat offline dikirim begitu sinyal kembali.
 - Bisa dipasang ke layar utama HP sebagai PWA. Pintasan langsung ke form catat dan catat dengan suara.
-- Halaman: Beranda, Uang (Catat, Anggaran, Utang, Tabungan, Tagihan, Belanja), Anak, Sehat, Rumah, Agenda, Asisten, Pengaturan.
+- Halaman: Beranda, Uang (Catat, Anggaran, Utang, Tabungan), Tagihan, Belanja, Anak, Sehat, Rumah, Agenda, Asisten, Pengaturan. Menu bawah HP: Beranda, Uang, Catat, Tagihan, Lainnya.
 - Mode demo (`?demo=1`) untuk calon pembeli mencoba tanpa akun dan tanpa menghubungi server.
 
 ## Capabilities and Constraints

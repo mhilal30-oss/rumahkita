@@ -66,8 +66,15 @@ for (const l of LEBAR) for (const b of BAHASA) {
     await page.locator('#seed').click();
     await ke(page, 'anak');
     await expect(page.locator('#kids .kid')).toBeVisible();
-    const k = await page.locator('#kids').boundingBox(), f = await page.locator('#kForm').boundingBox();
-    expect(f.y).toBeGreaterThan(k.y + k.height);
+    const k = await page.locator('#kids').boundingBox();
+    if (l.nama === 'hp') {
+      // HP: tombol tambah di atas daftar, formulir dibuka di lembar bawah
+      await expect(page.locator('#kForm')).toBeHidden();
+      expect((await page.locator('#kAddBtn').boundingBox()).y).toBeLessThan(k.y);
+    } else {
+      const f = await page.locator('#kForm').boundingBox();
+      expect(f.y).toBeGreaterThan(k.y + k.height);
+    }
   });
 }
 

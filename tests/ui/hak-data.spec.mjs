@@ -1,4 +1,4 @@
-// Tes tampilan bagian Pengaturan › Data dan akun Anda: unduh JSON/CSV, konfirmasi hapus akun
+// Tes tampilan bagian Pengaturan › Unduh atau hapus data: unduh JSON/CSV, konfirmasi hapus akun
 // dan hapus keluarga. Supabase diganti tiruan; fungsi hapus-akun di tiruan selalu menjawab gagal,
 // jadi aplikasi tidak pernah benar-benar menghapus apa pun di tes ini.
 import { test, expect } from '@playwright/test';
