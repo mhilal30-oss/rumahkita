@@ -53,7 +53,7 @@ test('ringkasan memakai kata sehari-hari, bukan istilah analis', async ({ page }
   await expect(page.locator('#heroLbl')).toHaveText(/^Sisa uang (bulan|periode) ini$/);
   await page.goto('./?demo=1');
   await expect(page.locator('#hBar')).toBeVisible();
-  await expect(page.locator('#heroNote')).toHaveText(/Masuk dikurangi keluar \S+: Rp/);
+  await expect(page.locator('#heroNote')).toHaveText(/Sisa (periode|bulan) \S+: Rp/);
   const teks = await page.locator('main').innerText();
   for (const kata of ['Selisih', 'Laju belanja', 'Sisa terbawa']) expect(teks).not.toContain(kata);
 });

@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+import { siapkan } from './bantu.mjs';
+
+// Critique ulang F1, F8, F14, F17: satu nama per konsep uang, amplop menampilkan sisa dan bisa diketuk untuk ubah batas.
+async function mulai(page, bahasa = 'id', lebar = 390) {
+  await page.setViewportSize({ width: lebar, height: 844 });
+  const log = await siapkan(page, { tema: 'light', bahasa });
+  await page.goto('./?demo=1');
+  await expect(page.locator('#hBar')).toBeVisible();
+  return log;
+}
+
+test('istilah uang: Beranda memakai "Uang di semua dompet", tidak ada lagi "Perkiraan saldo" atau "Sisa sekarang"', async ({ page }) => {
+  const log = await mulai(page);
+  await expect(page.locator('#heroLbl')).toHaveText('Uang di semua dompet');
+  await page.goto('./?demo=1#uang/catat');
+  const isi = await page.locator('main').innerText();
+  expect(isi).not.toMatch(/Perkiraan saldo|Sisa sekarang|Masuk dikurangi keluar/);
+  expect(log.konsol).toEqual([]);
+});
+
+test('Anggaran: amplop berbatas menampilkan Sisa/Lebih dan pemakaian, ketuk membuka batas di Pengaturan', async ({ page }) => {
+  await mulai(page);
+  await page.goto('./?demo=1#uang/anggaran');
+  const r = page.locator('#uEnv .envrow').first();
+  await expect(r).toBeVisible();
+  await expect(r.locator('.l>span:last-child')).toHaveText(/^(Sisa|Lebih) Rp[\d.]+$/);
+  await expect(r.locator('.envsub')).toHaveText(/^Rp[\d.]+ dari Rp[\d.]+$/);
+  expect((await r.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  const kat = await r.getAttribute('data-bud');
+  await r.click();
+  await expect(page.locator('#setDlg')).toBeVisible();
+  await expect(page.locator(`#stBud [data-b="${kat}"]`)).toBeFocused();
+});
+
+test('versi Inggris: istilah baru diterjemahkan', async ({ page }) => {
+  await mulai(page, 'en');
+  await expect(page.locator('#heroLbl')).toHaveText('Money in all wallets');
+  await page.goto('./?demo=1#uang/anggaran');
+  const r = page.locator('#uEnv .envrow').first();
+  await expect(r.locator('.l>span:last-child')).toHaveText(/^Rp[\d.]+ (left|over)$/);
+  await expect(r.locator('.envsub')).toHaveText(/^Rp[\d.]+ of Rp[\d.]+$/);
+  expect(await page.locator('main').innerText()).not.toMatch(/\b(Sisa|Lebih|dari) Rp/);
+});
+
+for (const lebar of [390, 1366]) {
+  test(`Anggaran tanpa scroll horizontal di ${lebar}px`, async ({ page }) => {
+    await mulai(page, 'id', lebar);
+    await page.goto('./?demo=1#uang/anggaran');
+    await expect(page.locator('#uEnv .envrow').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
