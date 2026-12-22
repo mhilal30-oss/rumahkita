@@ -51,6 +51,13 @@ Deno.serve(async (req) => {
     if (typeof prompt !== "string" || !prompt.trim()) return json({ error: "Pertanyaannya kosong." }, 400);
     if (prompt.length > 8000) return json({ error: "Pertanyaannya terlalu panjang." }, 400);
 
+    // Jeda minimal 3 detik antarpertanyaan per keluarga, dicek atomik sebelum kuota dipotong.
+    const { data: bolehTanya, error: je } = await db.rpc("cek_jeda_ai", { k: k.id, detik: 3 });
+    if (je) throw je;
+    if (bolehTanya === false) {
+      return json({ error: "Pelan-pelan dulu ya. Tunggu 3 detik sebelum bertanya lagi.", jeda: 3 }, 429);
+    }
+
     // Bulan kuota mengikuti WIB, supaya kuota baru mulai tanggal 1 pukul 00.00 WIB.
     const bulan = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 7);
     // Kuota dipotong dulu secara atomik; pertanyaan yang datang bersamaan antre di database.

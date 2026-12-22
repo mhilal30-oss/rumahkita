@@ -1,4 +1,4 @@
-// Tes migrasi 004 terhadap Supabase LOKAL (Docker): pindah ke keluarga pasangan.
+// Tes migrasi 005 terhadap Supabase LOKAL (Docker): pindah ke keluarga pasangan.
 // Memastikan catatan pindah utuh, keluarga lain tetap terpisah, dan keluarga lama tidak bocor.
 // Semua akun dan isi data di sini contoh.
 import { test, before, after } from 'node:test';

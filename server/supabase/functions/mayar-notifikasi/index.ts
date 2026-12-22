@@ -44,6 +44,9 @@ async function verifikasiPesanan(db: SupabaseClient, p: Record<string, any>): Pr
     if (p.jenis === "lisensi") {
       await db.from("keluarga").update({ lunas: true, lunas_pada: new Date().toISOString() }).eq("id", p.keluarga_id);
       await kirimCapi(p).catch((e) => console.error("CAPI", e));
+      // Bonus referral +50 kuota untuk keluarga pengundang. Hanya sekali per keluarga baru (dijaga di database).
+      const { error: eb } = await db.rpc("beri_bonus_referral", { k: p.keluarga_id, o: p.order_id, n: 50 });
+      if (eb) console.error("Bonus referral", eb.message);
     } else {
       await db.rpc("tambah_kuota_ai", { k: p.keluarga_id, n: 100 });
     }
@@ -72,6 +75,8 @@ async function kirimCapi(p: Record<string, any>) {
 }
 // ---- selesai verifikasi ----
 
+const jsonOk = (body: unknown) => new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
+
 /** Bandingkan dua teks dalam waktu tetap. */
 function samaPersis(a: string, b: string) {
   const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
@@ -94,17 +99,41 @@ Deno.serve(async (req) => {
     const d = n?.data ?? {};
     const email = String(d.customerEmail ?? "").toLowerCase();
     const amount = Math.round(Number(d.amount) || 0);
-    // Sapuan hanya untuk request sah, dan tetap dipersempit ke email/nominal dari webhook bila ada.
     const db = admin();
+
+    // Idempotensi: satu baris log per transaksi Mayar. Bila transaksi ini sudah "processed",
+    // balas 200 tanpa memproses lagi, supaya webhook yang dikirim ulang tidak menambah kuota dua kali.
+    const idMayar = String(d.id ?? d.transactionId ?? d.paymentId ?? "").trim().slice(0, 200);
+    const event = String(n?.event ?? n?.type ?? "").slice(0, 60) || null;
+    if (idMayar) {
+      const { data: baru, error: eLog } = await db.from("payment_webhook_logs")
+        .insert({ mayar_payment_id: idMayar, event, jumlah: amount || null })
+        .select("id").maybeSingle();
+      if (eLog && eLog.code !== "23505") throw eLog;
+      if (!baru) {
+        const { data: lama } = await db.from("payment_webhook_logs")
+          .select("id, status, percobaan").eq("mayar_payment_id", idMayar).single();
+        await db.from("payment_webhook_logs").update({ percobaan: (lama?.percobaan ?? 1) + 1 }).eq("mayar_payment_id", idMayar);
+        if (lama?.status === "processed") return jsonOk({ ok: true, duplikat: true });
+      }
+    }
+
+    // Sapuan hanya untuk request sah, dan tetap dipersempit ke email/nominal dari webhook bila ada.
     let q = db.from("pesanan").select("*").eq("status", "menunggu")
       .gte("dibuat_pada", new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString())
       .order("dibuat_pada", { ascending: false }).limit(20);
     if (email) q = q.ilike("email", email);
     if (amount) q = q.eq("jumlah", amount);
     const { data: ps } = await q;
-    let jumlah = 0;
-    for (const p of ps ?? []) if (await verifikasiPesanan(db, p)) jumlah++;
-    return new Response(JSON.stringify({ ok: true, diaktifkan: jumlah }), { headers: { "Content-Type": "application/json" } });
+    let jumlah = 0, orderId: string | null = null;
+    for (const p of ps ?? []) if (await verifikasiPesanan(db, p)) { jumlah++; orderId ??= p.order_id; }
+
+    if (idMayar) {
+      await db.from("payment_webhook_logs").update({
+        status: jumlah ? "processed" : "tidak_cocok", order_id: orderId, diproses_pada: new Date().toISOString(),
+      }).eq("mayar_payment_id", idMayar).neq("status", "processed");
+    }
+    return jsonOk({ ok: true, diaktifkan: jumlah });
   } catch (e) {
     console.error(e);
     return new Response("error", { status: 500 });

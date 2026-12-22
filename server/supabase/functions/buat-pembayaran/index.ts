@@ -71,6 +71,9 @@ async function verifikasiPesanan(db: SupabaseClient, p: Record<string, any>): Pr
     if (p.jenis === "lisensi") {
       await db.from("keluarga").update({ lunas: true, lunas_pada: new Date().toISOString() }).eq("id", p.keluarga_id);
       await kirimCapi(p).catch((e) => console.error("CAPI", e));
+      // Bonus referral +50 kuota untuk keluarga pengundang. Hanya sekali per keluarga baru (dijaga di database).
+      const { error: eb } = await db.rpc("beri_bonus_referral", { k: p.keluarga_id, o: p.order_id, n: 50 });
+      if (eb) console.error("Bonus referral", eb.message);
     } else {
       await db.rpc("tambah_kuota_ai", { k: p.keluarga_id, n: 100 });
     }
