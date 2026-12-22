@@ -10,12 +10,18 @@ async function mulai(page, bahasa = 'id', lebar = 390) {
   return log;
 }
 
-test('istilah uang: Beranda memakai "Uang di semua dompet", tidak ada lagi "Perkiraan saldo" atau "Sisa sekarang"', async ({ page }) => {
+test('istilah uang: total Beranda menyebut dompet pribadi tidak ikut, tidak ada total kedua di Uang', async ({ page }) => {
   const log = await mulai(page);
-  await expect(page.locator('#heroLbl')).toHaveText('Uang di semua dompet');
+  // Data demo punya dompet pribadi (uang pegangan)
+  await expect(page.locator('#heroLbl')).toHaveText('Uang bersama, tanpa dompet pribadi');
+  await expect(page.locator('#act .row2 .mute').first()).toHaveText(/^\d+ tagihan\s*$/);
   await page.goto('./?demo=1#uang/catat');
   const isi = await page.locator('main').innerText();
-  expect(isi).not.toMatch(/Perkiraan saldo|Sisa sekarang|Masuk dikurangi keluar/);
+  expect(isi).not.toMatch(/Perkiraan saldo|Sisa sekarang|Masuk dikurangi keluar|menjadi Rp/);
+  await expect(page.locator('#mCarry')).toHaveText(/^Periode lalu tersisa Rp[\d.]+\. Sisa itu sudah termasuk di Uang bersama di Beranda\.$/);
+  // Tombol pensil menyebut itemnya
+  const lab = await page.locator('section[data-v="uang"] button.x[data-edit^="tx:"]').first().getAttribute('aria-label');
+  expect(lab).toMatch(/^Ubah atau hapus: \S/);
   expect(log.konsol).toEqual([]);
 });
 
@@ -35,7 +41,7 @@ test('Anggaran: amplop berbatas menampilkan Sisa/Lebih dan pemakaian, ketuk memb
 
 test('versi Inggris: istilah baru diterjemahkan', async ({ page }) => {
   await mulai(page, 'en');
-  await expect(page.locator('#heroLbl')).toHaveText('Money in all wallets');
+  await expect(page.locator('#heroLbl')).toHaveText('Shared money, excluding private wallets');
   await page.goto('./?demo=1#uang/anggaran');
   const r = page.locator('#uEnv .envrow').first();
   await expect(r.locator('.l>span:last-child')).toHaveText(/^Rp[\d.]+ (left|over)$/);
