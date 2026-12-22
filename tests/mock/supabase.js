@@ -145,6 +145,9 @@
           M.panggilan.push({ fungsi: name, body: opsi && opsi.body });
           // Pesan ini sama dengan jawaban asli hapus-akun saat gagal, supaya terjemahannya ikut diuji.
           if (name === 'hapus-akun') return salah('Penghapusan gagal. Coba lagi, atau hubungi kami lewat WhatsApp.');
+          // Jawaban fungsi yang disiapkan tes (mis. parse-receipt): { data } untuk berhasil, { galat } untuk pesan gagal.
+          const j = M.fungsi && M.fungsi[name];
+          if (j) return j.galat ? salah(j.galat) : { data: j.data, error: null };
           return salah('Fungsi server tidak dipanggil di tes.');
         },
       },

@@ -2,6 +2,10 @@
 [functions.asisten]
 verify_jwt = true
 
+# Baca foto struk atau bukti QRIS (perlu login, memakai kuota asisten)
+[functions.parse-receipt]
+verify_jwt = true
+
 [functions.buat-pembayaran]
 verify_jwt = true
 
