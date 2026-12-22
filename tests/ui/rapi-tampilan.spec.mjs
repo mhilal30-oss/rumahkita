@@ -27,6 +27,9 @@ for (const l of LEBAR) for (const b of BAHASA) {
     await expect(page.locator('#hBar')).toBeVisible();
     const d = await page.locator('#demoBar').boundingBox(), h = await page.locator('#hero').boundingBox();
     expect(h.y).toBeGreaterThanOrEqual(d.y + d.height);
+    // Banner demo ramping: paling tinggi 90px (EN lebih panjang), tombolnya tetap 44px
+    expect(d.height).toBeLessThanOrEqual(90);
+    expect((await page.locator('#demoGo').boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 
   test(`${l.nama} ${b}: satu tombol pengingat di atas daftar, label tagihan tidak bertumpuk`, async ({ page }) => {
