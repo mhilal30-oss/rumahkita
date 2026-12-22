@@ -29,8 +29,9 @@ for (const l of LEBAR) for (const b of BAHASA) {
   test(`${l.nama} ${b}: ringkasan uang di atas, garis amplop, daftar tanpa kartu`, async ({ page }) => {
     await buka(page, l, 'light', b);
     const sec = page.locator('section[data-v="beranda"]');
-    // Ringkasan adalah isi pertama Beranda
-    expect(await sec.evaluate((s) => s.firstElementChild.id)).toBe('hero');
+    // Ringkasan adalah isi pertama Beranda yang terlihat (judul .vh hanya untuk pembaca layar)
+    expect(await sec.evaluate((s) => s.querySelector(':scope > :not(.vh)').id)).toBe('hero');
+    await expect(sec.locator(':scope > h2.vh')).toHaveText(b === 'en' ? 'Home' : 'Beranda');
     await expect(page.locator('#hBarP')).toHaveText(/^\d+%$/);
     await expect(page.locator('#hBar')).toContainText(b === 'en' ? 'Envelopes used' : 'Amplop terpakai');
     // Tagihan dan agenda tidak lagi di dalam kartu
