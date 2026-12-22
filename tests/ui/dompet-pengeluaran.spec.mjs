@@ -47,7 +47,7 @@ test('jumlah semua dompet sama dengan Keluar, pindah dana tidak dihitung, urut d
   const total = (await page.locator('#walOut .walh>span:nth-child(2)').allTextContents()).reduce((a, t) => a + angka(t), 0);
   const keluar = angka(await page.locator('#mStats>div:nth-child(2) b').textContent());
   expect(total).toBe(keluar);
-  await expect(page.locator('#walOut')).toContainText('2 catatan tanpa dompet dihitung di BCA.');
+  await expect(page.locator('#walOut')).toContainText('2 catatan belum diberi dompet, jadi dihitung di BCA.');
 });
 
 test('rincian kategori terbuka lewat keyboard dan fokus tetap di dompetnya', async ({ page }) => {
