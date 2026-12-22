@@ -109,8 +109,35 @@ test('Enter di kolom bagian menyimpan tanpa menutup', async ({ page }) => {
   await expect(page.locator('#gate')).toBeHidden();
   await bukaSet(page);
   await bukaBagian(page, '#stName');
-  await page.locator('#stMem').fill('Papa, Mama');
-  await page.locator('#stMem').press('Enter');
+  await page.locator('#stName').fill('Keluarga Papa');
+  await page.locator('#stName').press('Enter');
   await expect(page.locator('#setDlg')).toBeVisible();
-  expect((await tersimpan(page)).members).toBe('Papa, Mama');
+  expect((await tersimpan(page)).name).toBe('Keluarga Papa');
+});
+
+test('anggota keluarga berupa chip: tambah lewat Enter, hapus lewat tombol silang, lalu simpan', async ({ page }) => {
+  const log = await siapkan(page, { tema: 'light', bahasa: 'id' });
+  await page.goto('./');
+  await expect(page.locator('#gate')).toBeHidden();
+  await bukaSet(page);
+  await bukaBagian(page, '#stName');
+  const chip = page.locator('#stMemChips .chip');
+  await expect(chip).toHaveText(['Ayah', 'Ibu']);
+  // Enter di kolom nama baru menambah chip, tidak menyimpan
+  await page.locator('#stMemNew').fill('Kakak');
+  await page.locator('#stMemNew').press('Enter');
+  await expect(chip).toHaveText(['Ayah', 'Ibu', 'Kakak']);
+  await expect(page.locator('#stMemNew')).toHaveValue('');
+  // Nama yang sama tidak dobel
+  await page.locator('#stMemNew').fill('kakak');
+  await page.locator('#stMemAdd').click();
+  await expect(chip).toHaveCount(3);
+  await page.locator('#stMemChips [aria-label="Hapus Ayah"]').click();
+  await expect(chip).toHaveText(['Ibu', 'Kakak']);
+  for (const b of await page.locator('#stMemChips .chipx').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  // Nama yang belum ditekan Enter ikut tersimpan
+  await page.locator('#stMemNew').fill('Adik');
+  await page.locator('#setForm details[open] [data-simpan]').click();
+  await expect.poll(async () => (await tersimpan(page)).members).toBe('Ibu, Kakak, Adik');
+  expect(log.konsol).toEqual([]);
 });
