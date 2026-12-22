@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { siapkan } from './bantu.mjs';
 
-// Status tagihan setelah nominal ("Rp140.000 · Telat 4 hari") di versi Inggris.
+// Status tagihan telat di tag Perlu tindakan ("Telat 4 hari") di versi Inggris.
 // Tanggal dikunci supaya hasilnya sama setiap hari. Data karangan.
 const TAGIHAN = [
   { id: 'b1', name: 'Listrik contoh', amt: 140000, day: 10, cat: 'Listrik', paid: [] },
@@ -22,7 +22,7 @@ for (const [bahasa, teks] of [['en', ['Late by 4 days', 'Late by 1 day']], ['id'
     await page.goto('./');
     await expect(page.locator('#gate')).toBeHidden();
     const beranda = page.locator('main');
-    for (const t of teks) await expect(beranda).toContainText('· ' + t);
+    for (const t of teks) await expect(beranda.locator('#act .tag', { hasText: t })).toHaveCount(1);
     if (bahasa === 'en') expect(await beranda.innerText()).not.toMatch(/\b(Telat|Tgl) \d/);
   });
 }
