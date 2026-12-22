@@ -131,12 +131,17 @@
           if (!admin) return salah('Hanya Admin yang bisa membuat link baru.');
           keluarga.kode_undangan = 'BARU02'; return ok('BARU02');
         }
+        // Referral: kode publik terpisah dari kode undangan, bonus hanya dicatat server.
+        if (name === 'kode_referral_saya') return ok('REFTES12');
+        if (name === 'ringkasan_referral_saya') return ok(M.referral || { tercatat: 0, aktif: 0, bonus: 0 });
+        if (name === 'pakai_kode_referral') return ok({ ok: true, alasan: M.alasanReferral || 'tercatat' });
         return salah('Tidak tersedia di tes.');
       },
       functions: {
         invoke: async (name, opsi) => {
           M.panggilan.push({ fungsi: name, body: opsi && opsi.body });
           // Pesan ini sama dengan jawaban asli hapus-akun saat gagal, supaya terjemahannya ikut diuji.
+          if (name === 'asisten' && M.asisten) return M.asisten(opsi && opsi.body);
           if (name === 'hapus-akun') return salah('Penghapusan gagal. Coba lagi, atau hubungi kami lewat WhatsApp.');
           return salah('Fungsi server tidak dipanggil di tes.');
         },
