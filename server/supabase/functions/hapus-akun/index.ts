@@ -5,6 +5,7 @@
 //   - Anggota biasa: hanya akunnya yang dihapus; catatan keluarga tetap ada.
 //   - Pemilik dengan anggota lain: peran pemilik pindah ke anggota yang paling lama bergabung.
 //   - Anggota terakhir: keluarganya ikut dihapus.
+//   - Keluarga lama yang diarsipkan saat akun ini pindah ke keluarga pasangan ikut dihapus.
 // POST { aksi: "keluarga", konfirmasi: "<nama keluarga>" }
 //   - Hanya pemilik. Keluarga, catatan, anggota, pemakaian asisten, dan langganan
 //     notifikasi dihapus. Akun para anggota tetap ada tanpa keluarga.
@@ -70,6 +71,10 @@ Deno.serve(async (req) => {
           if (up.error) throw up.error;
         }
       }
+      // Keluarga lama yang diarsipkan saat akun ini pindah ke keluarga pasangan (migrasi 005).
+      const { data: arsip, error: ae } = await db.from("keluarga").select("id").eq("diarsipkan_oleh", me);
+      if (ae) throw ae;
+      for (const a of arsip ?? []) await hapusKeluarga(db, a.id);
       // Baris anggota dan langganan notifikasi ikut terhapus (on delete cascade).
       const d = await db.auth.admin.deleteUser(me);
       if (d.error) throw d.error;
