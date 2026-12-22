@@ -29,7 +29,7 @@ for (const l of LEBAR) {
 
       await page.locator('#txAmt').fill('45000');
       await page.locator('#txNote').fill('sayur contoh');
-      await page.locator('#txForm button').click();
+      await page.locator('#txForm button.btn').click();
       const baru = page.locator('#txList li', { hasText: '45.000' });
       await expect(baru.locator('.qtag')).toHaveText(bahasa === 'en' ? 'Waiting for signal' : 'Menunggu sinyal');
       await expect(page.locator('#banner')).toHaveText(bahasa === 'en' ? /1 record is saved on this phone/ : /1 catatan disimpan di HP/);
@@ -62,9 +62,9 @@ test('kiriman ulang dari antrean tidak menggandakan catatan', async ({ page, con
   await page.goto('./#uang/catat');
   await context.setOffline(true);
   await page.locator('#txAmt').fill('12000');
-  await page.locator('#txForm button').click();
+  await page.locator('#txForm button.btn').click();
   await page.locator('#txAmt').fill('30000');
-  await page.locator('#txForm button').click();
+  await page.locator('#txForm button.btn').click();
   await expect(page.locator('#txList .qtag')).toHaveCount(2);
   // Antrean disimpan di HP: muat ulang tanpa sinyal, catatan tetap ada.
   const antre = await page.evaluate(() => JSON.parse(localStorage.getItem('rumahkita.antrean.v1')));
@@ -83,7 +83,7 @@ test('aplikasi dibuka tanpa sinyal memakai salinan di HP, lalu menyambung sendir
   await mulai(page);
   await page.goto('./#uang/catat');
   await page.locator('#txAmt').fill('77000');
-  await page.locator('#txForm button').click();
+  await page.locator('#txForm button.btn').click();
   await expect(page.locator('#txList li', { hasText: '77.000' })).toBeVisible();
   // Buka ulang saat server tidak terjangkau.
   await page.evaluate(() => sessionStorage.setItem('uji.sesi', 'jaringan'));
@@ -92,7 +92,7 @@ test('aplikasi dibuka tanpa sinyal memakai salinan di HP, lalu menyambung sendir
   await expect(page.locator('#banner')).toHaveText(/Mode offline/);
   await page.goto('./#uang/catat');
   await page.locator('#txAmt').fill('8000');
-  await page.locator('#txForm button').click();
+  await page.locator('#txForm button.btn').click();
   await expect(page.locator('#txList li', { hasText: '8.000' }).locator('.qtag')).toBeVisible();
   // Sinyal kembali.
   await page.evaluate(() => { window.__RK_MOCK.sinyal = true; window.dispatchEvent(new Event('online')); });
@@ -129,7 +129,7 @@ test('pintasan di mode demo berjalan tanpa memanggil backend', async ({ page }) 
   await expect(page.locator('#demoBar')).toBeVisible();
   await expect(page).toHaveURL(/#uang\/catat$/);
   await page.locator('#txAmt').fill('15000');
-  await page.locator('#txForm button').click();
+  await page.locator('#txForm button.btn').click();
   await expect(page.locator('#txList li', { hasText: '15.000' })).toBeVisible();
   await expect(page.locator('.qtag')).toHaveCount(0);
   expect(await page.evaluate(() => window.__RK_MOCK.panggilan.filter((p) => p.table || p.rpc).length)).toBe(0);

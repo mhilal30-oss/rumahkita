@@ -41,10 +41,11 @@ for (const l of LEBAR) for (const b of BAHASA) {
     }
     const hero = await page.locator('#hero').boundingBox();
     if (l.nama === 'hp') {
-      // Menyatu dengan header navy, selebar layar
+      // Kartu saldo menempel tepat di bawah header navy, dengan jarak tepi kiri dan kanan
       const top = await page.locator('.top').boundingBox();
-      expect(Math.abs(hero.y - (top.y + top.height))).toBeLessThanOrEqual(1);
-      expect(hero.x).toBe(0); expect(hero.width).toBe(l.w);
+      expect(hero.y - (top.y + top.height)).toBeGreaterThanOrEqual(0);
+      expect(hero.y - (top.y + top.height)).toBeLessThanOrEqual(16);
+      expect(hero.x).toBeGreaterThanOrEqual(12); expect(hero.x + hero.width).toBeLessThanOrEqual(l.w - 12);
       const bgHero = await page.locator('#hero').evaluate((e) => getComputedStyle(e).backgroundColor);
       expect(bgHero).toBe(await page.locator('.top').evaluate((e) => getComputedStyle(e).backgroundColor));
       // Menu aktif berpil navy, area sentuh tetap 44px
@@ -54,8 +55,13 @@ for (const l of LEBAR) for (const b of BAHASA) {
         const k = await a.boundingBox(); expect(k.height).toBeGreaterThanOrEqual(44);
       }
     } else {
-      expect(await page.locator('#hero').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+      // Desktop: kartu saldo bergradasi dengan warna dasar navy yang sama
+      expect(await page.locator('#hero').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await page.evaluate(() => { const d = document.createElement('i'); d.style.color = 'var(--pan)'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c }));
     }
+    // Kartu saldo: sudut membulat, bergradasi, dan ada tombol sembunyikan saldo
+    expect(parseFloat(await page.locator('#hero').evaluate((e) => getComputedStyle(e).borderTopLeftRadius))).toBeGreaterThanOrEqual(16);
+    expect(await page.locator('#hero').evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('gradient');
+    const mata = await page.locator('#heroEye').boundingBox(); expect(mata.width).toBeGreaterThanOrEqual(44); expect(mata.height).toBeGreaterThanOrEqual(44);
     const lebar = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(lebar).toBeLessThanOrEqual(l.w);
   });
