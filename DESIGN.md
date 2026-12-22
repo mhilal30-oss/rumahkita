@@ -63,6 +63,7 @@ Dicatat dari CSS di `index.html` (v57). Semua warna memakai variabel palet (`--p
 - **Pilihan berderet (`.seg`):** wadah `--pan2` radius 12px dengan padding 4px. Pilihan aktif (`.on`) memakai latar `--card` dan bayangan tipis `0 1px 3px rgba(0,0,0,.12)`, satu-satunya bayangan di dalam kartu.
 - **Kartu (`.card`):** latar `--card`, garis 1px `--line`, radius 18px, padding 18px (15px di HP). Tanpa bayangan.
   - Kartu "Perlu tindakan" (`.act`): latar `--pan2` tanpa garis. Bila ada yang telat atau jebol (`.act.bad`), latarnya kembali `--card` dengan garis kiri merah 4px (`inset 4px 0 0 --chili`).
+  - Kartu "Berikutnya" (`.nextc`) di Beranda: hitung mundur ke acara terdekat (gajian, tagihan, atau acara keluarga) dengan angka besar (`clamp(28px,6vw,40px)`) dan langkah yang disarankan. Garis kiri kuning 4px (`inset 4px 0 0 --acc`) menandai bahwa ini satu-satunya kartu "yang paling dekat". Kartu disembunyikan bila tidak ada acara.
 - **Chip pos (`.chip`):** membulat penuh, latar `--pan2`, tinggi 44px. Label bisa diketuk untuk mengubah, tombol × 44px di kanan berubah merah saat disentuh.
   - Chip filter (`.chips button`): garis 1px `--line`, latar `--card`, radius 20px, tinggi 40px, huruf 14px, bisa digeser ke samping.
 - **Label status (`.tag`):** kecil dan tebal (12px, 700), radius 6px. Merah, kuning, dan hijau memakai warna status 16–20% di atas latar transparan, dengan teks warna status itu. Selalu berisi kata, bukan warna saja.
