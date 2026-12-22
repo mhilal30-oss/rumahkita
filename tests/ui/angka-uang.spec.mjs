@@ -51,3 +51,17 @@ for (const lebar of [390, 1366]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+for (const tema of ['light', 'dark']) {
+  test(`ringkasan periode berbentuk struk (${tema}), angka tetap terbaca`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await siapkan(page, { tema, bahasa: 'id' });
+    await page.goto('./?demo=1#uang/catat');
+    const m = page.locator('#mStats');
+    await expect(m).toBeVisible();
+    const g = await m.evaluate((e) => { const c = getComputedStyle(e); return [c.maskImage || c.webkitMaskImage, c.borderTopStyle] });
+    expect(g[0]).toContain('radial-gradient');
+    expect(g[1]).toBe('dashed');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

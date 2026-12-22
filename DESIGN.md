@@ -9,7 +9,7 @@
 - **Produk:** aplikasi keluarga (PWA) untuk rumah tangga Indonesia: uang per dompet dan amplop, tagihan, cicilan, arisan, belanja, imunisasi anak, agenda.
 - **Pengguna:** pasangan suami-istri bergaji bulanan, sering tanggal 25, yang mencatat berdua di HP masing-masing. Bukan pengguna teknis.
 - **Kepribadian:** rapi seperti buku kas rumah tangga, tenang, jujur soal angka. Tidak heboh, tidak bergaya startup.
-- **Motif identitas:** benda kertas rumah tangga Indonesia: amplop gaji, struk belanja dengan tepi bergerigi, buku catatan. Dipakai di ilustrasi landing (amplop, struk), harga berbentuk struk, dan kartu tanggal di iklan.
+- **Motif identitas:** benda kertas rumah tangga Indonesia: amplop gaji, struk belanja dengan tepi bergerigi, buku catatan. Dipakai di ilustrasi landing (amplop, struk), harga berbentuk struk, dan kartu tanggal di iklan. Di aplikasi, motif hanya muncul sekali: ringkasan periode di Uang (`#mStats`) berbentuk struk dengan garis putus di atas dan tepi bawah bergerigi (`--struk`).
 
 ## Palet (Colors)
 
