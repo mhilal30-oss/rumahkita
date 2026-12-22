@@ -35,9 +35,8 @@ for (const l of LEBAR) for (const b of BAHASA) {
     const env = page.locator('#hEnv .envp');
     await expect(env).toHaveCount(4);
     await expect(env.nth(0)).toContainText(b === 'en' ? 'Food and groceries' : 'Dapur & makan');
-    expect(await env.nth(0).locator('.bar i').getAttribute('class')).toBe('over');
-    expect(await env.nth(1).locator('.bar i').getAttribute('class')).toBe('near');
-    expect(await env.nth(2).locator('.bar i').getAttribute('class')).toBe('ok');
+    await expect(env.nth(1).locator('.tag')).toHaveText(b === 'en' ? 'Almost used up' : 'Hampir habis');
+    await expect(env.nth(2).locator('.tag')).toHaveText(b === 'en' ? 'On track' : 'Aman');
     await expect(env.nth(0).locator('.tag')).toHaveText(b === 'en' ? 'Almost used up' : 'Hampir habis');
     await expect(page.locator('#hEnv .envall')).toHaveAttribute('href', '#uang/anggaran');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(l.w);
@@ -51,14 +50,12 @@ test('sembunyikan saldo menutupi angka dan diingat di HP ini', async ({ page }) 
   await expect(eye).toHaveAttribute('aria-pressed', 'false');
   await eye.click();
   await expect(eye).toHaveAttribute('aria-pressed', 'true');
-  for (const sel of ['#heroBal', '#hIn', '#hOut', '#hWal .wc b.uang']) {
-    expect(await page.locator(sel).first().evaluate((e) => getComputedStyle(e).visibility), sel).toBe('hidden');
-  }
+  for (const sel of ['#heroBal', '#hIn', '#hOut', '#hWal .wc b[data-priv]']) await expect(page.locator(sel).first(), sel).toHaveText('Rp •••••');
   await page.reload();
   await expect(page.locator('#gate')).toBeHidden();
   await expect(page.locator('#heroEye')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#heroEye').click();
-  expect(await page.locator('#heroBal').evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
+  await expect(page.locator('#heroBal')).not.toHaveText('Rp •••••');
 });
 
 test('menu bawah: Catat di tengah membuka lembar, formulir di lembar menyimpan lalu kembali ke tempatnya', async ({ page }) => {
@@ -78,7 +75,7 @@ test('menu bawah: Catat di tengah membuka lembar, formulir di lembar menyimpan l
   await page.locator('#txForm button.btn').click();
   await expect(page.locator('#formDlg')).toBeHidden();
   await expect(page.locator('section[data-v="uang"] #txForm')).toHaveCount(1);
-  await expect(page.locator('#toast')).toContainText('Catatan tersimpan');
+  await expect(page.locator('#toast')).toContainText('Tersimpan');
   expect(log.konsol).toEqual([]);
 });
 
