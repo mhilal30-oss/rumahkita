@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
           if (up.error) throw up.error;
         }
       }
-      // Keluarga lama yang diarsipkan saat akun ini pindah ke keluarga pasangan (migrasi 004).
+      // Keluarga lama yang diarsipkan saat akun ini pindah ke keluarga pasangan (migrasi 005).
       const { data: arsip, error: ae } = await db.from("keluarga").select("id").eq("diarsipkan_oleh", me);
       if (ae) throw ae;
       for (const a of arsip ?? []) await hapusKeluarga(db, a.id);

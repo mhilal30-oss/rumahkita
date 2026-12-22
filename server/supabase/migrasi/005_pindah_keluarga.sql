@@ -1,7 +1,7 @@
 -- =====================================================================
--- Migrasi 004: pindah ke keluarga pasangan tanpa kehilangan catatan
+-- Migrasi 005: pindah ke keluarga pasangan tanpa kehilangan catatan
 -- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run.
--- Rollback: 004_pindah_keluarga_rollback.sql
+-- Rollback: 005_pindah_keluarga_rollback.sql
 --
 -- Untuk akun yang terlanjur membuat keluarga sendiri lalu diundang pasangan.
 -- Hanya bisa dari keluarga yang anggotanya akun itu sendiri.

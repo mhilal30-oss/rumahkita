@@ -35,13 +35,19 @@ create table if not exists public.data (
   keluarga_id  uuid not null references public.keluarga(id) on delete cascade,
   id           text not null,
   koleksi      text not null check (koleksi in
-               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores','cicil','arisan')),
+               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores','cicil','arisan','harga')),
   isi          jsonb not null,
   diubah_pada  timestamptz not null default now(),
   diubah_oleh  uuid default auth.uid(),
+  -- Catatan pribadi (dompet pribadi pasangan): hanya pemiliknya yang bisa membaca. Lihat migrasi 004.
+  is_private    boolean not null default false,
+  owner_user_id uuid references auth.users(id) on delete cascade,
   primary key (keluarga_id, id),
-  check (pg_column_size(isi) < 200000)
+  check (pg_column_size(isi) < 200000),
+  constraint data_pribadi_punya_pemilik
+    check ((not is_private and owner_user_id is null) or (is_private and owner_user_id is not null))
 );
+create index if not exists data_pemilik_pribadi on public.data(owner_user_id) where is_private;
 create index if not exists data_keluarga_koleksi on public.data(keluarga_id, koleksi);
 
 -- Pesanan pembayaran (Mayar)
@@ -232,21 +238,26 @@ drop policy if exists "lihat anggota keluarga" on public.anggota;
 create policy "lihat anggota keluarga" on public.anggota
   for select to authenticated using (keluarga_id = public.keluarga_saya());
 
+-- Catatan pribadi (is_private) hanya bisa dibaca, diubah, dan dihapus pemiliknya.
 drop policy if exists "baca data keluarga" on public.data;
 create policy "baca data keluarga" on public.data
-  for select to authenticated using (keluarga_id = public.keluarga_saya());
+  for select to authenticated
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "tambah data keluarga" on public.data;
 create policy "tambah data keluarga" on public.data
   for insert to authenticated
-  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id)
+              and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "ubah data keluarga" on public.data;
 create policy "ubah data keluarga" on public.data
   for update to authenticated
-  using (keluarga_id = public.keluarga_saya())
-  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()))
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id)
+              and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "hapus data keluarga" on public.data;
 create policy "hapus data keluarga" on public.data
-  for delete to authenticated using (keluarga_id = public.keluarga_saya());
+  for delete to authenticated
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()));
 
 drop policy if exists "lihat pesanan sendiri" on public.pesanan;
 create policy "lihat pesanan sendiri" on public.pesanan
