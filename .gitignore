@@ -6,3 +6,8 @@ tests/hasil/
 tests/laporan/
 server/supabase/.temp/
 server/supabase/.branches/
+
+# Impeccable: pengaturan pribadi dan cache hook
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/design-full.md
