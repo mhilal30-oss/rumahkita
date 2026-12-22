@@ -29,10 +29,10 @@ async function mulai(page, { bahasa = 'id', l = LEBAR[0] } = {}) {
   return log;
 }
 
-test('tagihan telat hanya tampil di Perlu tindakan, dengan tautan yang menyebut tujuannya', async ({ page }) => {
+test('tagihan telat hanya tampil di Perlu tindakan, dengan tombol Tandai lunas di barisnya', async ({ page }) => {
   const log = await mulai(page);
   await expect(page.locator('#act')).toContainText('Bayar Listrik contoh');
-  await expect(page.locator('#act a.go').first()).toHaveText('Ke tagihan');
+  await expect(page.locator('#act li', { hasText: 'Bayar Listrik contoh' }).locator('.go')).toHaveText('Tandai lunas');
   await expect(page.locator('#act')).not.toContainText('Tagihan telat:');
   await expect(page.locator('#hBills')).not.toContainText('Listrik contoh');
   await expect(page.locator('#hBills')).toContainText('Internet contoh');
