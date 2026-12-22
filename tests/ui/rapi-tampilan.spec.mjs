@@ -29,12 +29,16 @@ for (const l of LEBAR) for (const b of BAHASA) {
     expect(h.y).toBeGreaterThanOrEqual(d.y + d.height);
   });
 
-  test(`${l.nama} ${b}: label tagihan tidak menimpa tombol pengingat`, async ({ page }) => {
+  test(`${l.nama} ${b}: satu tombol pengingat di atas daftar, label tagihan tidak bertumpuk`, async ({ page }) => {
     await mulai(page, l, b);
     await page.locator('#seed').click();
     await expect(page.locator('#hBar')).toBeVisible();
     await ke(page, 'tagihan');
-    await expect(page.locator('#bList .wa').first()).toBeVisible();
+    // Pengingat WA kini satu untuk semua tagihan yang dekat, bukan tombol di tiap baris.
+    await expect(page.locator('#bWa')).toBeVisible();
+    await expect(page.locator('#bWa')).toHaveText(b === 'en' ? /^Remind your partner about \d+ bills?$/ : /^Ingatkan pasangan soal \d+ tagihan$/);
+    expect(await page.locator('#bWa').getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\?text=/);
+    await expect(page.locator('#bList .wa')).toHaveCount(0);
     const timpa = await page.locator('#bList li').evaluateAll((ls) => ls.flatMap((li) => {
       const e = [...li.querySelectorAll('.wa,.tag,.x,.grow,.chk')].filter((x) => x.offsetParent);
       const r = e.map((x) => x.getBoundingClientRect());
@@ -42,7 +46,7 @@ for (const l of LEBAR) for (const b of BAHASA) {
         return p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1 }).map((y) => x.className + ' x ' + y.className));
     }));
     expect(timpa).toEqual([]);
-    expect((await page.locator('#bList .wa').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect((await page.locator('#bWa').boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 
   test(`${l.nama} ${b}: panduan menampilkan satu langkah, bisa dibuka semua`, async ({ page }) => {
