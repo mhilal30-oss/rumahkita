@@ -147,7 +147,7 @@ test('dompet pribadi: total keluarga sama untuk berdua, pasangan hanya melihat j
   const log = await mulai(page, { dompet: DOMPET_PRIV, isi: ISI_PRIV, set: { openBal: 1000000, openDate: 40 } });
   // Beranda: dompet pribadi pasangan tidak menampilkan saldo.
   await expect(page.locator('#hWal')).toContainText('Pegangan Pasangan');
-  await expect(page.locator('#hWal li', { hasText: 'Pegangan Pasangan' }).locator('b')).toHaveText('Pribadi');
+  await expect(page.locator('#hWal .wc', { hasText: 'Pegangan Pasangan' }).locator('b')).toHaveText('Pribadi');
 
   await buka(page, 'uang/anggaran');
   const peg = page.locator('#uEnv .peg');
