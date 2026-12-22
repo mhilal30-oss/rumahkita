@@ -64,9 +64,10 @@ test('menu bawah: Catat di tengah membuka lembar, formulir di lembar menyimpan l
   expect(isi.map((t) => t.trim())).toEqual(['Beranda', 'Uang', 'Catat', 'Tagihan', 'Lainnya']);
   for (const a of await page.locator('#bnav > :visible').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await page.locator('#catatBtn').click();
-  await expect(page.locator('#catatDlg')).toBeVisible();
-  await page.locator('#catatOpt [data-cara="ketik"]').click();
+  // Langsung ke formulir: tanpa langkah memilih cara
   await expect(page.locator('#formDlg #txForm')).toBeVisible();
+  await expect(page.locator('#txAmt')).toBeFocused();
+  await expect(page.locator('#txType [data-t="out"]')).toHaveClass(/on/);
   // Tombol cepat menambah nominal dengan pemisah ribuan
   await page.locator('#formDlg [data-plus="50000"]').click();
   await page.locator('#formDlg [data-plus="100000"]').click();
@@ -79,15 +80,16 @@ test('menu bawah: Catat di tengah membuka lembar, formulir di lembar menyimpan l
   expect(log.konsol).toEqual([]);
 });
 
-test('Pindah dana dari tombol Catat langsung memilih jenis pindah dana', async ({ page }) => {
+test('Pindah dana dipilih di formulir Catat, dan Catat berikutnya kembali ke Pengeluaran', async ({ page }) => {
   await mulai(page);
   await page.locator('#catatBtn').click();
-  await page.locator('#catatOpt [data-cara="pindah"]').click();
-  await expect(page.locator('#formT')).toHaveText('Pindah dana');
+  await page.locator('#formDlg #txType [data-t="tr"]').click();
   await expect(page.locator('#txType [data-t="tr"]')).toHaveClass(/on/);
   await expect(page.locator('#txWal2L')).toBeVisible();
   await page.locator('#formClose').click();
   await expect(page.locator('section[data-v="uang"] #txForm')).toHaveCount(1);
+  await page.locator('#catatBtn').click();
+  await expect(page.locator('#txType [data-t="out"]')).toHaveClass(/on/);
 });
 
 test('Lainnya berisi Agenda, Belanja, Anak, Sehat, Rumah, Asisten', async ({ page }) => {
