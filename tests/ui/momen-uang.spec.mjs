@@ -77,9 +77,9 @@ test('centang lunas memberi kabar, mencatat atas nama anggota di HP ini, dan bis
   await mulai(page, { saya: 'Ibu' });
   await buka(page, 'tagihan');
   await page.locator('section[data-v="tagihan"] [data-pay="b1"]').check();
-  await expect(page.locator('#toast')).toContainText('Lunas: Listrik contoh · dicatat Rp140.000 oleh Ibu');
+  await expect(page.locator('#toast')).toContainText(/^Lunas: Listrik contoh · Rp140\.000( dari \S+)? oleh Ibu/);
   await expect.poll(async () => (await baris(page, 'tx')).find((t) => t.bill === 'b1')?.who).toBe('Ibu');
-  await page.locator('#toast button').click();
+  await page.locator('#toast button').first().click();
   await expect(page.locator('#editDlg')).toBeVisible();
   await expect(page.locator('#ef_amt')).toHaveValue('140.000');
   await page.locator('#editDlg').evaluate((d) => d.close());
@@ -92,8 +92,8 @@ test('kabar lunas dalam bahasa Inggris', async ({ page }) => {
   await mulai(page, { bahasa: 'en', saya: 'Ayah' });
   await buka(page, 'tagihan');
   await page.locator('section[data-v="tagihan"] [data-pay="b1"]').check();
-  await expect(page.locator('#toast')).toContainText('Paid: Listrik contoh · recorded Rp140.000 by Ayah');
-  await expect(page.locator('#toast button')).toHaveText('Edit');
+  await expect(page.locator('#toast')).toContainText(/Paid: Listrik contoh · Rp140\.000( from \S+)? by Ayah/);
+  await expect(page.locator('#toast button').last()).toHaveText('Undo');
 });
 
 test('hapus catatan uang bisa diurungkan, dan benar-benar terhapus bila tidak diurungkan', async ({ page }) => {
