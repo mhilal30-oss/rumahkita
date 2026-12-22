@@ -885,11 +885,20 @@ const CATK=[[/bensin|pertalite|pertamax|solar|parkir|\btol\b|ojek|gojek|grab|max
  [/susu|popok|pampers|diaper|mpasi|mainan|imunisasi/,'anak'],[/kartu kredit|\bcc\b|\bkta\b|pinjaman bank|kring/,'kartu'],[/paylater|pay later|kredivo|akulaku|spinjam|pinjol|pinjaman online/,'paylater'],[/cicilan|kpr|kredit|angsuran/,'cicilan'],[/asuransi|premi/,'asuransi'],[/netflix|spotify|youtube premium|google one|icloud|vidio|disney|langganan|getcontact|crunchyroll/,'langganan'],[/\bart\b|pembantu|asisten rumah|gaji mbak|tukang kebun|baby ?sitter|pengasuh/,'bantuan'],[/rokok|skincare|kosmetik|salon|potong rambut|baju|pakaian|sepatu/,'pribadi'],[/arisan/,'arisan'],
  [/sedekah|zakat|infak|infaq|sumbangan|amal/,'sedekah'],[/sabun|deterjen|perabot|alat rumah|belanja bulanan/,'rumah'],[/nonton|bioskop|netflix|spotify|liburan|jalan-jalan|hiburan/,'hiburan'],
  [/gaji|gajian|honor/,'gaji'],[/jualan|usaha|omzet|klien|bayaran|pelanggan|dp /,'usaha'],[/bonus|thr|insentif/,'bonus']];
+// Dompet yang disebut di kalimat suara. Nama lengkap diutamakan; kalau tidak ada, cukup satu kata khas dari namanya
+// ("pakai jago" untuk dompet "Bank Jago"). Kata umum seperti bank atau rekening tidak dipakai sebagai penanda.
+const WAL_UMUM=/^(bank|rekening|rek|akun|kartu|debit|kredit|mobile|digital|saldo|uang|tabungan|utama|pribadi|dana|dompet|pay|bersama|keluarga)$/;
+function walHits(t,w){const tw=t.replace(/[.,-]/g,' '),out=[];
+ for(const x of w){const full=String(x.name||'').toLowerCase().trim();if(!full)continue;let i=t.indexOf(' '+full),k=0;
+  if(i<0){k=1;for(const tok of full.replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' '))if(tok.length>=3&&!WAL_UMUM.test(tok)){const j=tw.indexOf(' '+tok+' ');if(j>=0&&(i<0||j<i))i=j}}
+  if(i>=0)out.push({id:x.id,i,k,n:full.length})}
+ // satu dompet per tempat: nama lengkap terpanjang menang, lalu kecocokan sebagian dengan nama terpendek
+ out.sort((a,b)=>a.i-b.i||a.k-b.k||(a.k?a.n-b.n:b.n-a.n));const used=new Set();return out.filter(h=>!used.has(h.i)&&used.add(h.i))}
 function parseSay(raw){const t=' '+String(raw||'').toLowerCase().replace(/[^\p{L}\p{N}.,\s-]/gu,' ').replace(/\s+/g,' ')+' ';const r={amt:amountOf(t)};
- const w=wallets(),hits=w.map(x=>({id:x.id,i:t.indexOf(' '+x.name.toLowerCase())})).filter(x=>x.i>=0).sort((a,b)=>a.i-b.i);
+ const w=wallets(),hits=walHits(t,w);
  if(w.length>1&&(/pindah|tarik tunai|ambil uang|ambil di atm|isi saldo|top ?up|transfer ke|setor/.test(t))&&(hits.length>=2||/tarik tunai|ambil di atm/.test(t))){r.type='tr';
   const tun=w.find(x=>/tunai|cash|dompet/i.test(x.name)),before=h=>t.slice(0,h.i).trim().split(' ').slice(-2).join(' ');
-  let src=hits.find(h=>/(dari|pakai|pake|lewat|via)$/.test(before(h))),dst=hits.find(h=>h!==src&&/(ke|isi|top ?up|topup|up)$/.test(before(h)));
+  let src=hits.find(h=>/(dari|pakai|pake|lewat|via|qris|rekening|rek)$/.test(before(h))),dst=hits.find(h=>h!==src&&/(ke|isi|top ?up|topup|up)$/.test(before(h)));
   if(/tarik tunai|ambil uang|ambil di atm/.test(t)&&tun){dst=dst||{id:tun.id};src=src||hits.find(h=>h.id!==tun.id)}
   if(!src)src=hits.find(h=>!dst||h.id!==dst.id);if(!dst)dst=hits.find(h=>!src||h.id!==src.id);
   r.wal=(src||{}).id;r.wal2=(dst||{}).id;if(r.wal===r.wal2)r.wal2=undefined}
