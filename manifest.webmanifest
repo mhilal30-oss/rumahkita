@@ -12,5 +12,10 @@
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Catat Pengeluaran", "short_name": "Catat", "description": "Langsung ke form catat pengeluaran", "url": "./?action=quick-add", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Catat via Suara", "short_name": "Suara", "description": "Catat pengeluaran dengan bicara", "url": "./?action=voice-add", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Daftar Belanja", "short_name": "Belanja", "description": "Buka daftar belanja keluarga", "url": "./?tab=belanja", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

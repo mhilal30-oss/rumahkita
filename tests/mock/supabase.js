@@ -117,6 +117,13 @@
           db.keluarga.push(k); db.anggota.push({ keluarga_id: k.id, user_id: USER.id, peran: 'anggota' });
           return ok(k);
         }
+        if (name === 'buat_keluarga') {
+          if (saya) return salah('Akun ini sudah tergabung dalam sebuah keluarga.');
+          // M.buatLunas: keluarga baru langsung aktif (seperti setelah bayar); selain itu menunggu aktivasi.
+          Object.assign(keluarga, { nama: args.p_nama || 'Keluarga', lunas: !!M.buatLunas });
+          db.keluarga.push(keluarga); db.anggota.push({ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' });
+          return ok(keluarga);
+        }
         if (name === 'ubah_peran') {
           if (!admin) return salah('Hanya Admin yang bisa mengubah peran.');
           const a = db.anggota.find((x) => x.user_id === args.p_user);
