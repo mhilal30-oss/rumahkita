@@ -9,7 +9,8 @@
 (function () {
   const M = (window.__RK_MOCK = Object.assign({ skenario: 'aktif' }, window.__RK_MOCK || {}));
   M.panggilan = [];
-  const USER = { id: '00000000-0000-4000-8000-0000000000a1', email: 'contoh@example.com' };
+  // M.penyedia: cara login akun contoh (bawaan ['email']), dipakai alur Lupa PIN.
+  const USER = { id: '00000000-0000-4000-8000-0000000000a1', email: 'contoh@example.com', app_metadata: { providers: M.penyedia || ['email'] } };
   const FAM_ID = '00000000-0000-4000-8000-00000000f001';
   const keluarga = {
     id: FAM_ID, nama: 'Keluarga Contoh', kode_undangan: 'CNTH01',
@@ -76,7 +77,12 @@
       },
       getUser: async () => ({ data: { user: session && session.user } }),
       onAuthStateChange: (cb) => { M.kabarSesi = cb; return { data: { subscription: { unsubscribe() {} } } }; },
-      signInWithPassword: async () => salah(M.galatMasuk || 'Invalid login credentials'),
+      // M.sandiBenar: kata sandi yang diterima (untuk alur Lupa PIN); selain itu selalu salah.
+      signInWithPassword: async ({ password } = {}) => {
+        M.panggilan.push({ auth: 'signInWithPassword' });
+        if (M.sandiBenar && password === M.sandiBenar) return { data: { user: USER, session }, error: null };
+        return salah(M.galatMasuk || 'Invalid login credentials');
+      },
       // M.daftar: 'langsung' (tanpa konfirmasi email), 'terdaftar' (email sudah dipakai), selain itu menunggu konfirmasi.
       signUp: async ({ email }) => {
         M.panggilan.push({ auth: 'signUp', email });
@@ -88,7 +94,7 @@
         return { data: { user: { ...USER, email, identities: M.daftar === 'terdaftar' ? [] : [{}] }, session: null }, error: null };
       },
       resend: async (opsi) => { M.panggilan.push({ auth: 'resend', ...opsi }); return M.galatUlang ? salah(M.galatUlang) : { data: {}, error: null }; },
-      signInWithOtp: async () => ({ data: {}, error: null }),
+      signInWithOtp: async (opsi) => { M.panggilan.push({ auth: 'signInWithOtp', ...opsi }); return { data: {}, error: null }; },
       signInWithOAuth: async () => ({ data: {}, error: null }),
       resetPasswordForEmail: async () => ({ data: {}, error: null }),
       updateUser: async () => ({ data: {}, error: null }),
@@ -117,6 +123,28 @@
           db.keluarga.push(k); db.anggota.push({ keluarga_id: k.id, user_id: USER.id, peran: 'anggota' });
           return ok(k);
         }
+        if (name === 'buat_keluarga') {
+          if (saya) return salah('Akun ini sudah tergabung dalam sebuah keluarga.');
+          // M.buatLunas: keluarga baru langsung aktif (seperti setelah bayar); selain itu menunggu aktivasi.
+          Object.assign(keluarga, { nama: args.p_nama || 'Keluarga', lunas: !!M.buatLunas });
+          db.keluarga.push(keluarga); db.anggota.push({ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' });
+          return ok(keluarga);
+        }
+        if (name === 'pindah_keluarga') {
+          // Versi sederhana migrasi 004: hanya untuk menguji tampilan. Aturan lengkap diuji di tests/isolasi.
+          const k = LAIN.find((x) => x.kode_undangan === String(args.p_kode || '').trim().toUpperCase());
+          if (!k) return ok({ error: 'Kode keluarga tidak ditemukan.' });
+          if (M.galatPindah) return salah(M.galatPindah);
+          const lama = saya.keluarga_id;
+          let dipindah = 0;
+          for (const r of db.data) if (r.keluarga_id === lama && args.p_bawa) { r.keluarga_id = k.id; dipindah++; }
+          if (!db.keluarga.includes(k)) db.keluarga.push(k);
+          saya.keluarga_id = k.id; saya.peran = 'anggota';
+          const sisa = db.data.some((r) => r.keluarga_id === lama);
+          if (!sisa) db.keluarga = db.keluarga.filter((x) => x.id !== lama);
+          M.pindah = { bawa: !!args.p_bawa, dipindah };
+          return ok({ id: k.id, nama: k.nama, dipindah, lama: sisa ? 'diarsipkan' : 'dihapus' });
+        }
         if (name === 'ubah_peran') {
           if (!admin) return salah('Hanya Admin yang bisa mengubah peran.');
           const a = db.anggota.find((x) => x.user_id === args.p_user);
@@ -143,6 +171,9 @@
           // Pesan ini sama dengan jawaban asli hapus-akun saat gagal, supaya terjemahannya ikut diuji.
           if (name === 'asisten' && M.asisten) return M.asisten(opsi && opsi.body);
           if (name === 'hapus-akun') return salah('Penghapusan gagal. Coba lagi, atau hubungi kami lewat WhatsApp.');
+          // Jawaban fungsi yang disiapkan tes (mis. parse-receipt): { data } untuk berhasil, { galat } untuk pesan gagal.
+          const j = M.fungsi && M.fungsi[name];
+          if (j) return j.galat ? salah(j.galat) : { data: j.data, error: null };
           return salah('Fungsi server tidak dipanggil di tes.');
         },
       },

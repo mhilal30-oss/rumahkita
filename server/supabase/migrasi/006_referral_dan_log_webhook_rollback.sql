@@ -1,8 +1,8 @@
 -- =====================================================================
--- Rollback migrasi 004: hapus log webhook, catatan referral, dan kode referral.
+-- Rollback migrasi 006: hapus log webhook, catatan referral, dan kode referral.
 -- Bonus kuota yang sudah diberikan TETAP ada di kuota_ai_tambahan pengundang.
 -- Jalankan juga Edge Function mayar-notifikasi, buat-pembayaran, dan asisten
--- versi sebelum migrasi 004, karena versi baru memakai tabel dan fungsi di bawah.
+-- versi sebelum migrasi 006, karena versi baru memakai tabel dan fungsi di bawah.
 -- =====================================================================
 begin;
 

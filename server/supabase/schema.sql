@@ -35,13 +35,19 @@ create table if not exists public.data (
   keluarga_id  uuid not null references public.keluarga(id) on delete cascade,
   id           text not null,
   koleksi      text not null check (koleksi in
-               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores','cicil','arisan')),
+               ('tx','bills','shop','kids','events','goals','debts','health','contacts','docs','routine','chores','cicil','arisan','harga')),
   isi          jsonb not null,
   diubah_pada  timestamptz not null default now(),
   diubah_oleh  uuid default auth.uid(),
+  -- Catatan pribadi (dompet pribadi pasangan): hanya pemiliknya yang bisa membaca. Lihat migrasi 004.
+  is_private    boolean not null default false,
+  owner_user_id uuid references auth.users(id) on delete cascade,
   primary key (keluarga_id, id),
-  check (pg_column_size(isi) < 200000)
+  check (pg_column_size(isi) < 200000),
+  constraint data_pribadi_punya_pemilik
+    check ((not is_private and owner_user_id is null) or (is_private and owner_user_id is not null))
 );
+create index if not exists data_pemilik_pribadi on public.data(owner_user_id) where is_private;
 create index if not exists data_keluarga_koleksi on public.data(keluarga_id, koleksi);
 
 -- Pesanan pembayaran (Mayar)
@@ -232,21 +238,26 @@ drop policy if exists "lihat anggota keluarga" on public.anggota;
 create policy "lihat anggota keluarga" on public.anggota
   for select to authenticated using (keluarga_id = public.keluarga_saya());
 
+-- Catatan pribadi (is_private) hanya bisa dibaca, diubah, dan dihapus pemiliknya.
 drop policy if exists "baca data keluarga" on public.data;
 create policy "baca data keluarga" on public.data
-  for select to authenticated using (keluarga_id = public.keluarga_saya());
+  for select to authenticated
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "tambah data keluarga" on public.data;
 create policy "tambah data keluarga" on public.data
   for insert to authenticated
-  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id)
+              and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "ubah data keluarga" on public.data;
 create policy "ubah data keluarga" on public.data
   for update to authenticated
-  using (keluarga_id = public.keluarga_saya())
-  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id));
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()))
+  with check (keluarga_id = public.keluarga_saya() and public.keluarga_lunas(keluarga_id)
+              and (not is_private or owner_user_id = auth.uid()));
 drop policy if exists "hapus data keluarga" on public.data;
 create policy "hapus data keluarga" on public.data
-  for delete to authenticated using (keluarga_id = public.keluarga_saya());
+  for delete to authenticated
+  using (keluarga_id = public.keluarga_saya() and (not is_private or owner_user_id = auth.uid()));
 
 drop policy if exists "lihat pesanan sendiri" on public.pesanan;
 create policy "lihat pesanan sendiri" on public.pesanan
@@ -415,8 +426,86 @@ revoke all on function public.anggota_keluarga(), public.lihat_undangan(text), p
 grant execute on function public.anggota_keluarga(), public.lihat_undangan(text), public.ubah_peran(uuid, text),
   public.keluarkan_anggota(uuid), public.buat_kode_baru() to authenticated;
 
+-- ---------------------------------------------------------------------
+-- Pindah ke keluarga pasangan (migrasi 005): gabungkan catatan atau mulai baru.
+-- Keluarga lama yang kosong dan belum dibayar dihapus, selain itu diarsipkan.
+-- ---------------------------------------------------------------------
+alter table public.keluarga add column if not exists diarsipkan_pada timestamptz;
+alter table public.keluarga add column if not exists diarsipkan_oleh uuid references auth.users(id) on delete cascade;
 
--- ===== Migrasi 004: log webhook Mayar dan referral keluarga (lihat migrasi/004_*) =====
+create or replace function public.pindah_keluarga(p_kode text, p_bawa boolean) returns json
+language plpgsql security definer set search_path = public as $$
+declare
+  saya uuid := auth.uid();
+  lama keluarga; baru keluarga;
+  n int; n_pindah int := 0; kode text;
+  dl jsonb; db jsonb; gabung jsonb;
+begin
+  if saya is null then raise exception 'Silakan masuk dulu.'; end if;
+  select k.* into lama from keluarga k join anggota a on a.keluarga_id = k.id where a.user_id = saya;
+  if not found then raise exception 'Akun ini belum punya keluarga. Pakai Gabung dengan kode.'; end if;
+  perform cek_batas_undangan();
+  select * into baru from keluarga where kode_undangan = upper(trim(p_kode));
+  -- Kode salah dicatat lalu dijawab biasa (raise akan membatalkan catatan percobaan).
+  if not found then perform catat_kode_salah(); return json_build_object('error', 'Kode keluarga tidak ditemukan.'); end if;
+  if baru.id = lama.id then raise exception 'Anda sudah tergabung di keluarga ini.'; end if;
+
+  -- Kunci kedua keluarga dengan urutan tetap supaya dua akun yang pindah bersamaan tidak saling menunggu.
+  perform 1 from keluarga where id in (lama.id, baru.id) order by id for update;
+  select * into lama from keluarga where id = lama.id;
+  select * into baru from keluarga where id = baru.id;
+  if not exists (select 1 from anggota where user_id = saya and keluarga_id = lama.id) then
+    raise exception 'Keanggotaan berubah. Muat ulang aplikasi lalu coba lagi.';
+  end if;
+  select count(*) into n from anggota where keluarga_id = lama.id;
+  if n > 1 then raise exception 'Keluarga Anda sekarang masih punya anggota lain. Pindah hanya bisa dari keluarga yang anggotanya Anda sendiri.'; end if;
+  select count(*) into n from anggota where keluarga_id = baru.id;
+  if n >= baru.maks_anggota then raise exception 'Keluarga ini sudah penuh.'; end if;
+  if lama.lunas and not baru.lunas then
+    raise exception 'Keluarga Anda sudah aktif, sedangkan keluarga pasangan belum. Minta pasangan bergabung ke keluarga Anda dengan kode keluarga Anda.';
+  end if;
+
+  if p_bawa then
+    -- Id catatan dibuat acak di HP. Bila kebetulan sama dengan catatan pasangan, diberi akhiran supaya tidak menimpa.
+    update data d set keluarga_id = baru.id,
+      id = case when exists (select 1 from data x where x.keluarga_id = baru.id and x.id = d.id)
+                then d.id || '-' || substr(md5(random()::text), 1, 6) else d.id end
+    where d.keluarga_id = lama.id;
+    get diagnostics n_pindah = row_count;
+
+    dl := case when jsonb_typeof(lama.pengaturan->'wallets') = 'array' then lama.pengaturan->'wallets' else '[]'::jsonb end;
+    db := case when jsonb_typeof(baru.pengaturan->'wallets') = 'array' then baru.pengaturan->'wallets' else '[]'::jsonb end;
+    if jsonb_array_length(dl) > 0 then
+      gabung := db || coalesce((select jsonb_agg(w) from jsonb_array_elements(dl) w
+        where not exists (select 1 from jsonb_array_elements(db) b where b->>'id' = w->>'id')), '[]'::jsonb);
+      update keluarga set pengaturan = pengaturan
+        || jsonb_build_object('wallets', gabung,
+             'openBal', (select coalesce(sum(case when (w->>'bal') ~ '^-?[0-9]+(\.[0-9]+)?$' then (w->>'bal')::numeric else 0 end), 0) from jsonb_array_elements(gabung) w),
+             'openDate', coalesce(nullif(baru.pengaturan->>'openDate', ''), nullif(lama.pengaturan->>'openDate', ''), to_char(now() at time zone 'Asia/Jakarta', 'YYYY-MM-DD')))
+      where id = baru.id;
+    end if;
+  end if;
+
+  delete from anggota where user_id = saya;
+  insert into anggota (keluarga_id, user_id, peran) values (baru.id, saya, 'anggota');
+  update push_langganan set keluarga_id = baru.id where user_id = saya;
+
+  if not lama.lunas and not exists (select 1 from data where keluarga_id = lama.id) then
+    delete from keluarga where id = lama.id;
+    return json_build_object('id', baru.id, 'nama', baru.nama, 'dipindah', n_pindah, 'lama', 'dihapus');
+  end if;
+  loop
+    kode := kode_acak();
+    exit when not exists (select 1 from keluarga where kode_undangan = kode);
+  end loop;
+  update keluarga set diarsipkan_pada = now(), diarsipkan_oleh = saya, kode_undangan = kode where id = lama.id;
+  return json_build_object('id', baru.id, 'nama', baru.nama, 'dipindah', n_pindah, 'lama', 'diarsipkan');
+end $$;
+
+revoke all on function public.pindah_keluarga(text, boolean) from public, anon;
+grant execute on function public.pindah_keluarga(text, boolean) to authenticated;
+
+-- ===== Migrasi 006: log webhook Mayar dan referral keluarga (lihat migrasi/006_*) =====
 
 -- ---------- 1. log webhook ----------
 create table if not exists public.payment_webhook_logs (

@@ -1,7 +1,7 @@
 -- =====================================================================
--- Migrasi 004: log webhook Mayar (anti kredit ganda) dan referral keluarga
+-- Migrasi 006: log webhook Mayar (anti kredit ganda) dan referral keluarga
 -- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run.
--- Rollback: 004_referral_dan_log_webhook_rollback.sql
+-- Rollback: 006_referral_dan_log_webhook_rollback.sql
 --
 -- 1) payment_webhook_logs: satu baris per transaksi Mayar (mayar_payment_id unik).
 --    Webhook yang dikirim ulang untuk transaksi yang sudah "processed" langsung
