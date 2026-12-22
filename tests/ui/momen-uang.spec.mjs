@@ -39,14 +39,14 @@ test('simpan tanpa jumlah: pesan tampil di dalam lembar, tanpa gelembung browser
   await buka(page, 'uang/catat');
   const awal = (await baris(page, 'tx')).length;
   await page.locator('#txForm button.btn').click();
-  await expect(page.locator('#txErr')).toBeVisible();
-  await expect(page.locator('#txErr')).toHaveText('Isi jumlahnya dulu');
+  await expect(page.locator('#txAmtErr')).toBeVisible();
+  await expect(page.locator('#txAmtErr')).toHaveText('Isi jumlahnya dulu');
   await expect(page.locator('#txAmt')).toHaveAttribute('aria-invalid', '');
   await expect(page.locator('#txAmt')).toBeFocused();
   expect((await baris(page, 'tx')).length).toBe(awal);
   await page.locator('#txAmt').fill('25000');
   await page.locator('#txAmt').dispatchEvent('input');
-  await expect(page.locator('#txErr')).toBeHidden();
+  await expect(page.locator('#txAmtErr')).toBeHidden();
   expect(log.konsol).toEqual([]);
 });
 
