@@ -6,6 +6,9 @@
 //   - Pemilik dengan anggota lain: peran pemilik pindah ke anggota yang paling lama bergabung.
 //   - Anggota terakhir: keluarganya ikut dihapus.
 //   - Keluarga lama yang diarsipkan saat akun ini pindah ke keluarga pasangan ikut dihapus.
+// POST { aksi: "catatan", konfirmasi: "<nama keluarga>" }
+//   - Hanya pemilik. Semua catatan keluarga dihapus. Keluarga, anggota, pengaturan,
+//     status lunas, kuota asisten, dan riwayat pesanan tetap. Untuk mulai dari nol tanpa bayar lagi.
 // POST { aksi: "keluarga", konfirmasi: "<nama keluarga>" }
 //   - Hanya pemilik. Keluarga, catatan, anggota, pemakaian asisten, dan langganan
 //     notifikasi dihapus. Akun para anggota tetap ada tanpa keluarga.
@@ -48,6 +51,16 @@ Deno.serve(async (req) => {
   const { data: m } = await db.from("anggota").select("keluarga_id, peran").eq("user_id", me).maybeSingle();
 
   try {
+    if (aksi === "catatan") {
+      if (!m) return json({ error: "Akun ini belum tergabung dalam keluarga." }, 403);
+      if (m.peran !== "pemilik") return json({ error: "Hanya pemilik keluarga yang bisa mengosongkan catatan." }, 403);
+      const { data: k } = await db.from("keluarga").select("nama").eq("id", m.keluarga_id).single();
+      if (!k || konfirmasi !== String(k.nama).trim()) return json({ error: "Nama keluarga tidak cocok." }, 400);
+      const d = await db.from("data").delete().eq("keluarga_id", m.keluarga_id);
+      if (d.error) throw d.error;
+      return json({ ok: true });
+    }
+
     if (aksi === "keluarga") {
       if (!m) return json({ error: "Akun ini belum tergabung dalam keluarga." }, 403);
       if (m.peran !== "pemilik") return json({ error: "Hanya pemilik keluarga yang bisa menghapus keluarga." }, 403);
