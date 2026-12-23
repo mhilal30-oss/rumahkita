@@ -120,7 +120,8 @@ test('anggota keluarga berupa chip: tambah lewat Enter, hapus lewat tombol silan
   await page.goto('./');
   await expect(page.locator('#gate')).toBeHidden();
   await bukaSet(page);
-  await bukaBagian(page, '#stName');
+  // Nama anggota kini ada di bagian Anggota dan undangan
+  await bukaBagian(page, '#stMemNew');
   const chip = page.locator('#stMemChips .chip');
   await expect(chip).toHaveText(['Ayah', 'Ibu']);
   // Enter di kolom nama baru menambah chip, tidak menyimpan
