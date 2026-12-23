@@ -27,11 +27,12 @@ async function keluarga(kode, pemilik, anggota = []) {
 }
 
 before(async () => {
-  for (const n of ['P', 'Q', 'U', 'R', 'S', 'T', 'O']) K[n] = await akun('hd-' + n.toLowerCase());
+  for (const n of ['P', 'Q', 'U', 'R', 'S', 'T', 'O', 'N', 'M']) K[n] = await akun('hd-' + n.toLowerCase());
   F.X = await keluarga('X', 'P', ['Q']);
   F.Y = await keluarga('Y', 'R');
   F.Z = await keluarga('Z', 'S', ['T']);
   F.W = await keluarga('W', 'O');
+  F.V = await keluarga('V', 'N', ['M']);
 });
 
 after(async () => {
@@ -52,6 +53,22 @@ test('anggota biasa tidak bisa menghapus keluarga', async () => {
   assert.equal(r.status, 403);
   assert.equal((await ada('keluarga', 'id', F.X.id)).length, 1);
   assert.equal((await ada('data', 'keluarga_id', F.X.id)).length, 2);
+});
+
+test('kosongkan catatan: hanya pemilik, catatan hilang, keluarga dan status lunas tetap', async () => {
+  // Anggota biasa ditolak, nama keluarga lain ditolak.
+  assert.equal((await hapus('M', { aksi: 'catatan', konfirmasi: F.V.nama })).status, 403);
+  assert.equal((await hapus('N', { aksi: 'catatan', konfirmasi: F.X.nama })).status, 400);
+  assert.equal((await ada('data', 'keluarga_id', F.V.id)).length, 2);
+  // Pemilik mengosongkan: hanya catatan keluarganya yang hilang.
+  assert.equal((await hapus('N', { aksi: 'catatan', konfirmasi: F.V.nama })).status, 200);
+  assert.equal((await ada('data', 'keluarga_id', F.V.id)).length, 0);
+  const k = await ada('keluarga', 'id', F.V.id);
+  assert.equal(k.length, 1);
+  assert.equal(k[0].lunas, true, 'status lunas hilang');
+  assert.equal((await ada('anggota', 'keluarga_id', F.V.id)).length, 2);
+  assert.equal((await ada('pesanan', 'keluarga_id', F.V.id)).length, 1);
+  for (const f of [F.X, F.Y, F.Z]) assert.equal((await ada('data', 'keluarga_id', f.id)).length, 2, 'catatan keluarga lain ikut hilang');
 });
 
 test('pemilik hanya bisa menghapus keluarganya sendiri', async () => {
