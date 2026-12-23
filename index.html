@@ -158,7 +158,7 @@ ul.list li.adawa{flex-wrap:wrap}.wabr{flex:0 0 100%;box-sizing:border-box;paddin
 .date b{display:block;font-size:20px}.date span{font-size:12px;color:var(--mute)}
 .date.hol{background:color-mix(in srgb,var(--warn) 16%,transparent)}.date.hol b,.date.hol span{color:var(--warnt)}
 .act{border:0;background:var(--pan2);margin-bottom:16px}.act.bad{background:var(--card);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--chili)}
-.act .tag{flex:none;width:78px;text-align:center}
+.act .tag{flex:none;min-width:78px;box-sizing:border-box;padding:4px 10px;text-align:center}
 .act ul.list li{border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
 .act .tot{font-size:clamp(22px,4vw,28px);font-weight:800;white-space:nowrap}
 .go{color:var(--hi);font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
@@ -381,7 +381,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  .top .row{flex-direction:column;align-items:flex-start;gap:0}
  .top .gear{position:fixed;left:20px;bottom:74px;width:208px;z-index:6}
  .keluar{display:block;position:fixed;left:20px;width:208px;z-index:6;bottom:22px;background:none;color:var(--onpanm);font-weight:500}.keluar:hover{background:rgba(255,255,255,.08);color:var(--onpan)}
- #nav{position:fixed;left:0;top:104px;bottom:138px;width:248px;box-sizing:border-box;flex-direction:column;gap:2px;overflow-y:auto;padding:8px 12px;background:none;z-index:5}
+ #nav{position:fixed;left:0;top:calc(var(--toph,96px) + 16px);bottom:138px;width:248px;box-sizing:border-box;flex-direction:column;gap:2px;overflow-y:auto;padding:8px 12px;background:none;z-index:5}
  #nav a{display:flex;align-items:center;gap:12px;border-radius:12px;padding:11px 14px;color:var(--onpanm)}
  #nav a:hover{background:rgba(255,255,255,.08);color:var(--onpan)}
  #nav a[aria-current],:root[data-theme=dark] #nav a[aria-current]{background:rgba(255,255,255,.14);color:var(--onpan)}
@@ -2090,7 +2090,8 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='80';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+{const top=document.querySelector('.top');const ukur=()=>document.documentElement.style.setProperty('--toph',top.offsetHeight+'px');if(top){ukur();if(window.ResizeObserver)new ResizeObserver(ukur).observe(top)}}
+const APPV='81';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
