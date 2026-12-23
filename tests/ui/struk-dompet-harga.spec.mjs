@@ -157,7 +157,7 @@ test('dompet pribadi: total keluarga sama untuk berdua, pasangan hanya melihat j
   await expect(pas).toContainText('Jatah Rp500.000 per bulan. Sudah dipindah Rp500.000.');
   await expect(pas).not.toContainText('Rp150.000');
   const saya = peg.locator('div', { hasText: 'Pegangan Saya' }).first();
-  await expect(saya).toContainText('Rp150.000 / Rp600.000');
+  await expect(saya).toContainText('Rp150.000 dari Rp600.000');
   await expect(saya).toContainText('Rinciannya hanya terlihat oleh Anda.');
 
   // Keluar keluarga = belanja biasa + uang yang dipindah ke dompet pribadi; belanja di dalam dompet pribadi tidak dihitung lagi.
