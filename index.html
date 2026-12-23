@@ -346,6 +346,7 @@ dialog[open]::backdrop{opacity:1}
 .toast.on{transform:translate(-50%,0)}
 li.new{animation:lin .45s var(--ease-out)}
 .list li.jlunas .chk,.lunas svg{animation:jc .3s var(--ease-out)}
+@media (max-width:1099px){#setForm.balik details.sx{animation:sxbalik .2s var(--ease-out) both}#setForm.paged details.sx[open]>.sxb{animation:sxmaju .22s var(--ease-out)}}
 details.sx[open]>.sxb{animation:fade .2s ease-out}
 }
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
@@ -355,6 +356,8 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
 @keyframes dash{from{stroke-dasharray:0 999}}
 @keyframes fade{from{opacity:0}}
 @keyframes jc{from{transform:scale(.8)}}
+@keyframes sxmaju{from{opacity:0;transform:translateX(12px)}}
+@keyframes sxbalik{from{opacity:0;transform:translateX(-12px)}}
 @keyframes jl{from{background:color-mix(in srgb,var(--ok) 20%,transparent)}}
 .list li.jlunas{animation:jl .6s ease-out}
 :root .go.gobtn.lunas,:root .btn.lunas{display:inline-flex;align-items:center;gap:6px;background:var(--ok);border-color:var(--ok);color:var(--card);opacity:1;cursor:default}
@@ -491,6 +494,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog[open]::backdrop{opacity:1}
  @starting-style{dialog[open]::backdrop{opacity:0}}
  section[data-v].on.enter{animation:fade .2s ease both}
+ #setForm.balik details.sx,#setForm.paged details.sx[open]>.sxb{animation:fade .2s ease both}
 }
 @media(min-width:900px){.wtrack{flex-wrap:wrap;overflow:visible}.wc{flex:0 1 170px}.hero .stats{max-width:640px}}
 /* target sentuh minimal 44px */
@@ -1098,7 +1102,7 @@ function fillSelects(){
  {const keep=$('#bCat').value;$('#bCat').innerHTML=catSel('out');if(keep&&OUT.includes(keep))$('#bCat').value=keep}
  const m=members().map(c=>`<option>${esc(c)}</option>`).join('');$('#txWho').innerHTML=m;{let me='';try{me=localStorage.getItem(SAYA)||''}catch(e){}if(me&&members().includes(me))$('#txWho').value=me}$('#eWho').innerHTML='<option>Semua</option>'+m;$('#docOwner').innerHTML=m+'<option>Keluarga</option>';$('#chWho').innerHTML=m+'<option>Bergantian</option>';}
 const DESK=matchMedia('(min-width:1100px)');
-function setPage(d){const f=$('#setForm');$$('#setForm details.sx').forEach(x=>x.open=x===d);f.classList.toggle('paged',!!d);$('#stBack').hidden=!d;$('#stTitle').textContent=d&&!DESK.matches?d.querySelector('summary').firstChild.textContent:'Pengaturan keluarga';f.scrollTop=0;const dl=$('#setDlg');if(dl)dl.scrollTop=0;if(d){$('#stBack').focus()}else{const s=f.querySelector('.sxlast');if(s){s.focus();s.classList.remove('sxlast')}}}
+function setPage(d){const f=$('#setForm');const balik=!d&&f.classList.contains('paged')&&!DESK.matches&&!!$('#setDlg')?.open;$$('#setForm details.sx').forEach(x=>x.open=x===d);f.classList.remove('balik');if(balik){void f.offsetWidth;f.classList.add('balik');clearTimeout(f._bt);f._bt=setTimeout(()=>f.classList.remove('balik'),400)}f.classList.toggle('paged',!!d);$('#stBack').hidden=!d;$('#stTitle').textContent=d&&!DESK.matches?d.querySelector('summary').firstChild.textContent:'Pengaturan keluarga';f.scrollTop=0;const dl=$('#setDlg');if(dl)dl.scrollTop=0;if(d){$('#stBack').focus()}else{const s=f.querySelector('.sxlast');if(s){s.focus();s.classList.remove('sxlast')}}}
 $$('#setForm details.sx>summary').forEach(sm=>sm.addEventListener('click',e=>{e.preventDefault();sm.classList.add('sxlast');setPage(sm.parentElement)}));
 $('#stBack').onclick=()=>setPage(null);DESK.addEventListener('change',()=>{if($('#setDlg').open)setPage(DESK.matches?($('#setForm details.sx[open]')||$('#setForm details.sx')):null)});
 $('#stPay').oninput=perHint;
@@ -2156,7 +2160,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='92';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='93';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
