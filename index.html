@@ -32,7 +32,7 @@
    PICTURE: kartu "sisa uang bulan ini" besar dengan amplop anggaran di bawahnya
    COLOUR+TYPE: hijau pandan dominan, pasir hangat, aksen merah cabai; Plus Jakarta Sans
    LAYOUT: pita hijau atas, tab bergulir, satu kolom tenang; dua kolom di atas 900px */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1);
 --bg:light-dark(#f4f6f9,#0d131b);--ink:light-dark(#16202c,#e6ecf3);--mute:light-dark(#5d6b7b,#9aa8b8);
 --pan:light-dark(#1f3a5f,#22406a);--pan2:light-dark(#e4ebf4,#172435);--sand:light-dark(#fbf3e4,#211d15);
 --line:light-dark(#e1e6ed,#243245);--card:light-dark(#ffffff,#131c27);--chili:light-dark(#c0392b,#ff6b5e);--ok:light-dark(#2e7d5b,#4cc38a);--warn:light-dark(#b7791f,#f0b04f);--warnt:light-dark(#7a4f0e,#f0b04f);--chilit:light-dark(#962b20,#ff6b5e);--okt:light-dark(#1f5c42,#4cc38a);
@@ -239,7 +239,6 @@ details.sx>summary::after{transform:rotate(-45deg);margin:0 4px 0 0}
 details.vx summary{font-weight:700;min-height:44px}
 .kid .av{width:44px;height:44px;border-radius:50%;background:#f6c34a;color:#14201b;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
 @media(prefers-reduced-motion:no-preference){
- dialog[open]{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
  .sk{animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
  .act li.baru{animation:fi .25s ease-out both}.act li.baru:nth-child(2){animation-delay:.05s}.act li.baru:nth-child(3){animation-delay:.1s}.act li.baru:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -326,23 +325,26 @@ dialog .in{padding:20px;display:grid;gap:12px;max-height:85vh;overflow:auto}
 .kid h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .age{font-size:14px;color:var(--mute);font-weight:500}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 @media (prefers-reduced-motion:no-preference){
-section[data-v].on.enter{animation:vin .24s ease-out both}
-section.enter .card{animation:cin .34s cubic-bezier(.2,.8,.2,1) both}
-section.enter .grid>.card:nth-child(2),section.enter .grid>div>.card:nth-child(2){animation-delay:.05s}
-section.enter .grid>.card:nth-child(3),section.enter .grid>div>.card:nth-child(3){animation-delay:.1s}
-section.enter .grid>.card:nth-child(n+4){animation-delay:.14s}
-section.enter .bar i{animation:growx .7s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
-section.enter .tbar{animation:growy .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom;transform-box:fill-box}
-section.enter .dseg{animation:dash .8s cubic-bezier(.2,.7,.2,1) both}
-.btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
-.btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
-dialog[open]{animation:dlg .24s cubic-bezier(.2,.8,.2,1)}
-dialog[open]::backdrop{animation:fade .2s ease-out}
-.toast{transition:opacity .12s linear,transform .22s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,10px)}
+section[data-v].on.enter{animation:vin .18s var(--ease-out) both}
+section.enter.first .card{animation:cin .3s var(--ease-out) both}
+section.enter.first .grid>.card:nth-child(2),section.enter.first .grid>div>.card:nth-child(2){animation-delay:.04s}
+section.enter.first .grid>.card:nth-child(3),section.enter.first .grid>div>.card:nth-child(3){animation-delay:.08s}
+section.enter.first .grid>.card:nth-child(n+4){animation-delay:.12s}
+section.enter.first .bar i{animation:growx .5s var(--ease-out) both;transform-origin:left}
+section.enter.first .tbar{animation:growy .45s var(--ease-out) both;transform-origin:bottom;transform-box:fill-box}
+section.enter.first .dseg{animation:dash .6s var(--ease-out) both}
+.btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .16s var(--ease-out),background-color .15s ease,color .15s ease}
+.btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.97)}
+dialog{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition-duration:.24s}
+@starting-style{dialog[open]{opacity:0;transform:translateY(24px) scale(.98)}}
+dialog::backdrop{opacity:0;transition:opacity .2s ease-out,overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+.toast{transition:opacity .4s ease,transform .4s ease;transform:translate(-50%,10px)}
 .toast.on{transform:translate(-50%,0)}
-li.new{animation:lin .45s cubic-bezier(.2,.8,.2,1)}
+li.new{animation:lin .45s var(--ease-out)}
 details.sx[open]>.sxb{animation:fade .2s ease-out}
 }
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
@@ -350,7 +352,6 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
 @keyframes growx{from{transform:scaleX(0)}}
 @keyframes growy{from{transform:scaleY(0)}}
 @keyframes dash{from{stroke-dasharray:0 999}}
-@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.98)}}
 @keyframes fade{from{opacity:0}}
 @keyframes lin{from{opacity:0;transform:translateX(-10px);background:var(--pan2)}}
 
@@ -376,17 +377,18 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog .in{max-height:88vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:no-preference){
- .bar i{transition:width .5s ease,background-color .4s ease}
- .wlist li,.chips button,.list li:not(.empty):not(.gh),.walb,.dlb,.more a,.sos a,.usub a,.eact{transition:transform .12s ease,background-color .15s ease}
+ .bar i{transition:width .3s var(--ease-out),background-color .3s ease}
+ .wlist li,.chips button,.list li:not(.empty):not(.gh),.walb,.dlb,.more a,.sos a,.usub a,.eact{transition:transform .16s var(--ease-out),background-color .15s ease}
  .wlist li:active,.chips button:active,.list li:not(.empty):not(.gh):active,.walb:active,.dlb:active,.more a:active,.sos a:active,.usub a:active{transform:scale(.98)}
  .toast.act::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:2px;background:currentColor;opacity:.4;transform-origin:left;animation:tcd var(--ms,5s) linear forwards}
  .ttip{animation:tip .14s ease-out}
  .heye svg{transition:transform .2s ease}.heye:active svg{transform:scale(.9)}
 }
 @media (max-width:640px) and (prefers-reduced-motion:no-preference){
- dialog[open]{animation:sheet .24s cubic-bezier(.2,.8,.2,1)}
+ dialog{transform:translateY(100%);opacity:1;transition:transform .24s var(--ease-drawer),overlay .24s allow-discrete,display .24s allow-discrete}
+ dialog[open]{transform:none;transition-duration:.3s}
+ @starting-style{dialog[open]{transform:translateY(100%)}}
 }
-@keyframes sheet{from{transform:translateY(100%)}}
 @keyframes tcd{to{transform:scaleX(0)}}
 @keyframes tip{from{opacity:0;transform:translate(-50%,calc(-100% + 4px))}}
 
@@ -471,7 +473,20 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog.sheet .in{padding:10px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh}
  .grab{display:block;justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--line)}
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:700px){dialog.sheet[open]{animation:naik .26s cubic-bezier(.2,.8,.2,1)}@keyframes naik{from{transform:translateY(100%)}}}
+@media(prefers-reduced-motion:no-preference) and (max-width:700px){
+ dialog.sheet{transform:translateY(100%);opacity:1;transition:transform .24s var(--ease-drawer),overlay .24s allow-discrete,display .24s allow-discrete}
+ dialog.sheet[open]{transform:none;transition-duration:.3s}
+ @starting-style{dialog.sheet[open]{transform:translateY(100%)}}
+}
+@media (prefers-reduced-motion:reduce){
+ dialog{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ dialog[open]{opacity:1}
+ @starting-style{dialog[open]{opacity:0}}
+ dialog::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ dialog[open]::backdrop{opacity:1}
+ @starting-style{dialog[open]::backdrop{opacity:0}}
+ section[data-v].on.enter{animation:fade .2s ease both}
+}
 @media(min-width:900px){.wtrack{flex-wrap:wrap;overflow:visible}.wc{flex:0 1 170px}.hero .stats{max-width:640px}}
 /* target sentuh minimal 44px */
 .mini,.trialbar .btn.mini,.seg button,.chips button,.linkbtn.egmore{min-height:44px}
@@ -932,7 +947,7 @@ const nextPayday=pd=>{const mk=(y,m)=>payDate(y,m,pd);let d=mk(now.getFullYear()
 const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 // Toast tampil sebagai popover supaya selalu di atas lembar/dialog yang sedang terbuka.
 const toastTop=t=>{if(!t.showPopover)return;try{if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}catch(e){}};
-const toastOff=t=>{t.classList.remove('on','act');setTimeout(()=>{if(!t.classList.contains('on')&&t.hidePopover)try{t.hidePopover()}catch(e){}},250)};
+const toastOff=t=>{t.classList.remove('on','act');setTimeout(()=>{if(!t.classList.contains('on')&&t.hidePopover)try{t.hidePopover()}catch(e){}},400)};
 const toast=(m,act,fn,ms)=>{const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.toggle('dua',!!(act&&toast.dua));toastTop(t);
  if(act){const tb=(l,f)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{clearTimeout(toast.h);toastOff(t);f()};t.append(' ',b)};if(toast.dua){const ms0=t.firstChild,sp=document.createElement('span');sp.className='tm';sp.append(ms0);t.prepend(sp);tb(act,fn);tb(toast.dua[0],toast.dua[1]);toast.dua=null}else tb(act,fn);t.style.setProperty('--ms',(ms||2600)+'ms');void t.offsetWidth;t.classList.add('act')}
  void t.offsetWidth;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>toastOff(t),ms||2600)};
@@ -2125,11 +2140,11 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='89';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='90';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
- const same=v===lastV&&(v!=='uang'||u===lastU);lastV=v;lastU=u;$$('section[data-v]').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);if(on&&!same){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(s._et);s._et=setTimeout(()=>s.classList.remove('enter'),1100)}});
+ const same=v===lastV&&(v!=='uang'||u===lastU);lastV=v;lastU=u;$$('section[data-v]').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);if(on&&!same){s.classList.remove('enter','first');void s.offsetWidth;s.classList.add('enter');if(!s._seen){s._seen=1;s.classList.add('first')}clearTimeout(s._et);s._et=setTimeout(()=>s.classList.remove('enter','first'),1100)}});
  $$('#nav a,#bnav a,#moreList a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href').split('/')[0]==='#'+v));$('#moreBtn').toggleAttribute('aria-current',v!=='beranda'&&!$$('#bnav a').some(a=>!a.hidden&&a.getAttribute('href')==='#'+v));requestAnimationFrame(animCnt)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const[h,f]=b.dataset.go.split('>');if(location.hash!==h)location.hash=h;setTimeout(()=>{const el=f&&$('#'+f);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}},80)});
