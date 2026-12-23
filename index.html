@@ -241,7 +241,7 @@ details.vx summary{font-weight:700;min-height:44px}
 @media(prefers-reduced-motion:no-preference){
  dialog[open]{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
  .sk{animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
- .act li{animation:fi .25s ease-out both}.act li:nth-child(2){animation-delay:.05s}.act li:nth-child(3){animation-delay:.1s}.act li:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
+ .act li.baru{animation:fi .25s ease-out both}.act li.baru:nth-child(2){animation-delay:.05s}.act li.baru:nth-child(3){animation-delay:.1s}.act li.baru:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .monthbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .monthbar{flex-wrap:wrap;min-width:0}@media (max-width:420px){#copySum,#raporBtn{flex-basis:100%}.monthbar .grow{display:none}}.monthbar #mLbl{flex:1 1 0;min-width:0;max-width:none;text-align:center}.monthbar #mPrev,.monthbar #mNext{flex:none;min-width:52px}.monthbar #copySum{flex:1 0 100%}
@@ -1636,8 +1636,10 @@ function renderAct(){let{A,tot}=actions();{const off=menuOff();A=A.filter(a=>!of
  el.classList.toggle('bad',A.some(a=>a.red));el.classList.toggle('quiet',!A.length);
  if(!A.length){el.innerHTML=`<p class="okline" style="margin:0">Semua beres hari ini.${allPaid?' Semua tagihan '+billMon()+' sudah lunas.':''}</p>`;return}
  el.innerHTML=`<div class="row2" style="justify-content:space-between"><h3 style="margin:0">Perlu tindakan (${A.length})</h3>${tot?`<span><span class="mute">${A.filter(a=>a.bid).length} tagihan </span><span class="tot">${rp(tot)}</span></span>`:''}</div><ul class="list">${A.map((a,i)=>`<li${i>=5&&!ACTALL?' hidden':''}><span class="tag ${a.red?'red':'amber'}">${esc(a.tg||(a.red?'Terlambat':'Segera'))}</span><span class="grow">${esc(a.t)}<br><span class="mute">${esc(a.s)}</span></span>${a.bid?`<button type="button" class="go gobtn" data-paynow="${esc(a.bid)}" aria-label="Tandai ${esc(a.t.replace(/^Bayar /,''))} lunas">Tandai lunas</button>`:`<a class="go" href="${a.h.startsWith('set')?'#beranda':a.h}"${a.h.startsWith('set')?` data-open="${a.h}"`:''}>${actGo(a.h)}</a>`}</li>`).join('')}</ul>${A.length>5?`<button type="button" class="linkbtn actall" aria-expanded="${ACTALL}">${ACTALL?'Tampilkan lebih sedikit':'Tampilkan '+(A.length-5)+' lainnya'}</button>`:''}`;
+ // Hanya baris yang baru muncul yang diberi animasi masuk; render ulang tidak memutarnya lagi.
+ const t0=Date.now();el.querySelectorAll('ul.list>li').forEach(li=>{const k=li.textContent;if(!ACTSEEN.has(k))ACTSEEN.set(k,t0);if(t0-ACTSEEN.get(k)<400)li.classList.add('baru')});
  const ab=el.querySelector('.actall');if(ab)ab.onclick=()=>{ACTALL=!ACTALL;renderAct();el.querySelector('.actall').focus()}}
-let ACTALL=false;
+let ACTALL=false;const ACTSEEN=new Map();
 function renderNext(){const C=[];const pd=+S.set.payday;
  S.bills.forEach(b=>{const s=billState(b);if(!s.paid&&s.left>=0){const d=new Date(now);d.setDate(d.getDate()+s.left);C.push({d,k:'bill',b,t:'Bayar '+b.name,sub:rp(b.amt),step:'Bayar lewat m-banking atau e-wallet, lalu centang lunas.'})}});
  S.kids.forEach(k=>{const v=vaxFor(k).find(v=>!v.done&&v.due>=now);if(v){const all=vaxFor(k).filter(x=>!x.done&&+x.due===+v.due).map(x=>x.n);C.push({d:v.due,k:'vax',t:'Imunisasi '+k.name,sub:all.join(', '),step:'Bawa buku KIA ke Posyandu atau Puskesmas. Gratis.'})}});
