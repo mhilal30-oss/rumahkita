@@ -1733,11 +1733,13 @@ function grpRekap(cm){const{o,by}=sums(cm);if(!o)return'';const bg=byGroup(by),b
  return `<p class="mute" style="margin:14px 0 6px;font-size:14px">Pengeluaran ${perLbl(cm)} per kategori</p><div class="tblwrap"><table class="rekap"><thead><tr><th>Kategori</th><th>Keluar</th><th>Batas</th><th>Porsi</th></tr></thead><tbody>${groups().map(g=>g[0]).concat(Object.keys(bg).filter(g=>!groups().some(x=>x[0]===g))).filter(g=>bg[g]).map(g=>{const lim=groups().find(x=>x[0]===g)?.[1].reduce((a,c)=>a+(+b[c]||0),0)||0;return `<tr><td style="white-space:normal">${esc(g)}</td><td class="${lim&&bg[g]>lim?'neg':''}">${jt(bg[g])}</td><td>${lim?jt(lim):'–'}</td><td>${Math.round(bg[g]/o*100)}%</td></tr>`}).join('')}</tbody></table></div>`}
 // cicilan
 $('#ciForm').onsubmit=e=>{e.preventDefault();const ten=Math.max(1,num($('#ciTen').value));busy(e.target,add('cicil',{name:$('#ciName').value.trim(),amt:num($('#ciAmt').value),tenor:ten,done:Math.min(ten,num($('#ciDone').value)),day:Math.min(31,num($('#ciDay').value))||'',paidM:[]}));e.target.reset()};
-function cicilLi(c){const ten=Math.max(1,+c.tenor||1),dn=Math.min(ten,+c.done||0),left=ten-dn,p=dn/ten*100,paid=(c.paidM||[]).includes(ym(now));const lm=new Date(now.getFullYear(),now.getMonth()+(paid?left:left-1),1);
+// Bulan bayar cicilan mengikuti periode gajian, sama seperti tagihan: cicilan tanggal 5 yang jatuh di periode 23 Des - 24 Jan dihitung Januari.
+const cicilKey=c=>c.day?ym(billDue({day:+c.day})):PDAY()?curPer():ym(now);
+function cicilLi(c){const ten=Math.max(1,+c.tenor||1),dn=Math.min(ten,+c.done||0),left=ten-dn,p=dn/ten*100,k=cicilKey(c),paid=(c.paidM||[]).includes(k);const[ky,km]=k.split('-').map(Number);const lm=new Date(ky,km-1+(paid?left:left-1),1);
  return `<li style="display:block"><div class="row2">${ic('wallet')}<b class="grow">${esc(c.name)}</b><button class="x" data-edit="cicil:${esc(c.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button></div><div class="bar" style="margin:8px 0 6px"><i style="width:${p}%"></i></div><div class="mute">${rp(c.amt)} per bulan${c.day?', tanggal '+c.day:''}. ${dn} dari ${ten} kali dibayar.${left?` Sisa ${rp(left*c.amt)}, lunas ${MONL[lm.getMonth()]} ${lm.getFullYear()}.`:' Lunas.'}</div>${left?`<button type="button" class="btn ghost" data-cicil="${esc(c.id)}" style="margin-top:8px"${paid?' disabled':''}>${paid?'Bulan ini sudah dibayar ✓':'Catat bayar bulan ini'}</button>`:''}</li>`}
 function renderCicil(){const L=S.cicil.slice().sort((a,b)=>((+a.tenor||1)-(+a.done||0)===0)-((+b.tenor||1)-(+b.done||0)===0));const tot=L.reduce((a,c)=>a+Math.max(0,(+c.tenor||1)-(+c.done||0))*c.amt,0);
  $('#ciTitle').textContent=tot?'Cicilan, sisa '+rp(tot):'Cicilan';$('#ciList').innerHTML=L.length?L.map(cicilLi).join(''):emp('wallet','Catat cicilan motor, KPR, HP, atau paylater untuk melihat sisa tenor dan kapan lunas.')}
-async function payCicil(id){const c=S.cicil.find(x=>x.id===id);if(!c)return;const m=ym(now);if((c.paidM||[]).includes(m))return;
+async function payCicil(id){const c=S.cicil.find(x=>x.id===id);if(!c)return;const m=cicilKey(c);if((c.paidM||[]).includes(m))return;
  await put('cicil',c.id,{...c,done:Math.min(+c.tenor||1,(+c.done||0)+1),paidM:[...(c.paidM||[]).slice(-23),m]});
  await add('tx',{type:'out',amt:c.amt,cat:OUT.includes('Cicilan & KPR')?'Cicilan & KPR':OUT[OUT.length-1],date:TODAY,who:members()[0]||'',note:'Cicilan '+c.name});toast('Cicilan '+c.name+' tercatat sebagai pengeluaran')}
 // arisan
@@ -2123,7 +2125,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='88';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='89';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
