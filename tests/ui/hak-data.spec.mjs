@@ -85,6 +85,20 @@ for (const l of LEBAR) {
       await page.locator('#hdOk').click();
       await expect(page.locator('#hdErr')).toBeVisible();
       expect((await panggilan(page))[1]).toEqual({ fungsi: 'hapus-akun', body: { aksi: 'keluarga', konfirmasi: namaKel } });
+      await page.keyboard.press('Escape');
+
+      // Kosongkan catatan: keluarga dan status lunas tetap, konfirmasi dengan nama keluarga.
+      await bukaBagian(page);
+      await expect(page.locator('#hdKelRow')).toContainText(bahasa === 'en' ? /pay again/ : /bayar lagi/);
+      await page.locator('#hdCat').click();
+      await expect(page.locator('#hdT')).toHaveText(bahasa === 'en' ? 'Clear all records' : 'Kosongkan semua catatan');
+      await expect(page.locator('#hdOk')).toBeDisabled();
+      await page.locator('#hdIn').fill(namaKel);
+      await expect(page.locator('#hdOk')).toBeEnabled();
+      hasil.push(await periksaLayar(page, { bahasa, label: 'dialog kosongkan catatan', data: [...data, namaKel], akar: '#hdDlg' }));
+      await page.locator('#hdOk').click();
+      await expect(page.locator('#hdErr')).toBeVisible();
+      expect((await panggilan(page))[2]).toEqual({ fungsi: 'hapus-akun', body: { aksi: 'catatan', konfirmasi: namaKel } });
 
       expect(log.supabase).toEqual([]);
       expect(log.luar).toEqual([]);
@@ -107,6 +121,7 @@ test('anggota biasa tidak melihat tombol hapus keluarga', async ({ page }) => {
   await bukaBagian(page);
   await expect(page.locator('#hdAkunInfo')).toHaveText(/Catatan keluarga tetap ada untuk anggota lain/);
   await expect(page.locator('#hdKelRow')).toBeHidden();
+  await expect(page.locator('#hdCatRow')).toBeHidden();
 });
 
 test('demo: unduh jalan tanpa backend, hapus tidak tersedia', async ({ page }) => {
