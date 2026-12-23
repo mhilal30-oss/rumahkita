@@ -328,14 +328,14 @@ dialog .in{padding:20px;display:grid;gap:12px;max-height:85vh;overflow:auto}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 @media (prefers-reduced-motion:no-preference){
-section[data-v].on.enter{animation:vin .24s ease-out both}
-section.enter .card{animation:cin .34s var(--ease-out) both}
-section.enter .grid>.card:nth-child(2),section.enter .grid>div>.card:nth-child(2){animation-delay:.05s}
-section.enter .grid>.card:nth-child(3),section.enter .grid>div>.card:nth-child(3){animation-delay:.1s}
-section.enter .grid>.card:nth-child(n+4){animation-delay:.14s}
-section.enter .bar i{animation:growx .7s var(--ease-out) both;transform-origin:left}
-section.enter .tbar{animation:growy .55s var(--ease-out) both;transform-origin:bottom;transform-box:fill-box}
-section.enter .dseg{animation:dash .8s var(--ease-out) both}
+section[data-v].on.enter{animation:vin .18s var(--ease-out) both}
+section.enter.first .card{animation:cin .3s var(--ease-out) both}
+section.enter.first .grid>.card:nth-child(2),section.enter.first .grid>div>.card:nth-child(2){animation-delay:.04s}
+section.enter.first .grid>.card:nth-child(3),section.enter.first .grid>div>.card:nth-child(3){animation-delay:.08s}
+section.enter.first .grid>.card:nth-child(n+4){animation-delay:.12s}
+section.enter.first .bar i{animation:growx .5s var(--ease-out) both;transform-origin:left}
+section.enter.first .tbar{animation:growy .45s var(--ease-out) both;transform-origin:bottom;transform-box:fill-box}
+section.enter.first .dseg{animation:dash .6s var(--ease-out) both}
 .btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
 .btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
 dialog[open]{animation:dlg .24s var(--ease-out)}
@@ -2129,7 +2129,7 @@ const APPV='89';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textConten
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
- const same=v===lastV&&(v!=='uang'||u===lastU);lastV=v;lastU=u;$$('section[data-v]').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);if(on&&!same){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(s._et);s._et=setTimeout(()=>s.classList.remove('enter'),1100)}});
+ const same=v===lastV&&(v!=='uang'||u===lastU);lastV=v;lastU=u;$$('section[data-v]').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);if(on&&!same){s.classList.remove('enter','first');void s.offsetWidth;s.classList.add('enter');if(!s._seen){s._seen=1;s.classList.add('first')}clearTimeout(s._et);s._et=setTimeout(()=>s.classList.remove('enter','first'),1100)}});
  $$('#nav a,#bnav a,#moreList a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href').split('/')[0]==='#'+v));$('#moreBtn').toggleAttribute('aria-current',v!=='beranda'&&!$$('#bnav a').some(a=>!a.hidden&&a.getAttribute('href')==='#'+v));requestAnimationFrame(animCnt)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const[h,f]=b.dataset.go.split('>');if(location.hash!==h)location.hash=h;setTimeout(()=>{const el=f&&$('#'+f);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}},80)});
