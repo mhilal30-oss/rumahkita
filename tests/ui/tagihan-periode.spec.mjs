@@ -65,3 +65,27 @@ test('ubah nominal tagihan yang sudah lunas ikut mengubah catatan pengeluarannya
   await expect.poll(() => page.evaluate(() => window.__RK_MOCK.db.data.find((r) => r.id === 'b9').isi.amt)).toBe(60000);
   expect(await page.evaluate(() => window.__RK_MOCK.db.data.filter((r) => r.koleksi === 'tx').length)).toBe(1);
 });
+
+// Cicilan mengikuti periode gajian yang sama dengan tagihan.
+test('periode gajian: cicilan tanggal 5 dibayar 23 Des tercatat untuk Januari', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date('2026-12-23T10:00:00+07:00'));
+  await siapkan(page, { tema: 'light', bahasa: 'id' });
+  await page.addInitScript(() => {
+    Object.assign(window.__RK_MOCK, {
+      pengaturan: { name: 'Keluarga Contoh', started: true, members: 'Ayah, Ibu', payday: 25, payMove: 'maju', perMode: 'gaji' },
+      isi: [{ id: 'c1', koleksi: 'cicil', isi: { name: 'HP Contoh', amt: 450000, tenor: 12, done: 7, day: 5, paidM: ['2026-12'] } }],
+    });
+  });
+  await page.goto('./');
+  await expect(page.locator('#gate')).toBeHidden();
+  await buka(page, 'uang/utang');
+  // Pembayaran Desember milik periode lalu; cicilan Januari belum dibayar.
+  const tombol = page.locator('#ciList [data-cicil="c1"]');
+  await expect(tombol).toBeEnabled();
+  await expect(page.locator('#ciList')).toContainText('lunas Mei 2027');
+  await tombol.click();
+  await expect.poll(() => page.evaluate(() => window.__RK_MOCK.db.data.find((r) => r.id === 'c1').isi.paidM)).toEqual(['2026-12', '2027-01']);
+  await expect(tombol).toBeDisabled();
+  await expect(page.locator('#ciList')).toContainText('lunas Mei 2027');
+});
