@@ -32,7 +32,7 @@
    PICTURE: kartu "sisa uang bulan ini" besar dengan amplop anggaran di bawahnya
    COLOUR+TYPE: hijau pandan dominan, pasir hangat, aksen merah cabai; Plus Jakarta Sans
    LAYOUT: pita hijau atas, tab bergulir, satu kolom tenang; dua kolom di atas 900px */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1);
 --bg:light-dark(#f4f6f9,#0d131b);--ink:light-dark(#16202c,#e6ecf3);--mute:light-dark(#5d6b7b,#9aa8b8);
 --pan:light-dark(#1f3a5f,#22406a);--pan2:light-dark(#e4ebf4,#172435);--sand:light-dark(#fbf3e4,#211d15);
 --line:light-dark(#e1e6ed,#243245);--card:light-dark(#ffffff,#131c27);--chili:light-dark(#c0392b,#ff6b5e);--ok:light-dark(#2e7d5b,#4cc38a);--warn:light-dark(#b7791f,#f0b04f);--warnt:light-dark(#7a4f0e,#f0b04f);--chilit:light-dark(#962b20,#ff6b5e);--okt:light-dark(#1f5c42,#4cc38a);
@@ -329,20 +329,20 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 @media (prefers-reduced-motion:no-preference){
 section[data-v].on.enter{animation:vin .24s ease-out both}
-section.enter .card{animation:cin .34s cubic-bezier(.2,.8,.2,1) both}
+section.enter .card{animation:cin .34s var(--ease-out) both}
 section.enter .grid>.card:nth-child(2),section.enter .grid>div>.card:nth-child(2){animation-delay:.05s}
 section.enter .grid>.card:nth-child(3),section.enter .grid>div>.card:nth-child(3){animation-delay:.1s}
 section.enter .grid>.card:nth-child(n+4){animation-delay:.14s}
-section.enter .bar i{animation:growx .7s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
-section.enter .tbar{animation:growy .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom;transform-box:fill-box}
-section.enter .dseg{animation:dash .8s cubic-bezier(.2,.7,.2,1) both}
+section.enter .bar i{animation:growx .7s var(--ease-out) both;transform-origin:left}
+section.enter .tbar{animation:growy .55s var(--ease-out) both;transform-origin:bottom;transform-box:fill-box}
+section.enter .dseg{animation:dash .8s var(--ease-out) both}
 .btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
 .btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
-dialog[open]{animation:dlg .24s cubic-bezier(.2,.8,.2,1)}
+dialog[open]{animation:dlg .24s var(--ease-out)}
 dialog[open]::backdrop{animation:fade .2s ease-out}
-.toast{transition:opacity .12s linear,transform .22s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,10px)}
+.toast{transition:opacity .12s linear,transform .22s var(--ease-out);transform:translate(-50%,10px)}
 .toast.on{transform:translate(-50%,0)}
-li.new{animation:lin .45s cubic-bezier(.2,.8,.2,1)}
+li.new{animation:lin .45s var(--ease-out)}
 details.sx[open]>.sxb{animation:fade .2s ease-out}
 }
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
@@ -384,7 +384,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  .heye svg{transition:transform .2s ease}.heye:active svg{transform:scale(.9)}
 }
 @media (max-width:640px) and (prefers-reduced-motion:no-preference){
- dialog[open]{animation:sheet .24s cubic-bezier(.2,.8,.2,1)}
+ dialog[open]{animation:sheet .24s var(--ease-out)}
 }
 @keyframes sheet{from{transform:translateY(100%)}}
 @keyframes tcd{to{transform:scaleX(0)}}
@@ -471,7 +471,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog.sheet .in{padding:10px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh}
  .grab{display:block;justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--line)}
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:700px){dialog.sheet[open]{animation:naik .26s cubic-bezier(.2,.8,.2,1)}@keyframes naik{from{transform:translateY(100%)}}}
+@media(prefers-reduced-motion:no-preference) and (max-width:700px){dialog.sheet[open]{animation:naik .26s var(--ease-out)}@keyframes naik{from{transform:translateY(100%)}}}
 @media(min-width:900px){.wtrack{flex-wrap:wrap;overflow:visible}.wc{flex:0 1 170px}.hero .stats{max-width:640px}}
 /* target sentuh minimal 44px */
 .mini,.trialbar .btn.mini,.seg button,.chips button,.linkbtn.egmore{min-height:44px}
