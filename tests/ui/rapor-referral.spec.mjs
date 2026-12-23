@@ -27,6 +27,7 @@ for (const l of LEBAR) for (const bahasa of BAHASA) {
   test(`rapor hemat: pratinjau 9:16 dan PNG, ${bahasa} ${l.w}px`, async ({ page }) => {
     const log = await mulaiAktif(page, { l, bahasa });
     await buka(page, 'uang/catat');
+    await page.locator('#bagiBtn').click();
     await page.locator('#raporBtn').click();
     await expect(page.locator('#raporDlg')).toBeVisible();
     await expect(page.locator('#raporSembunyi')).toBeChecked();
@@ -51,7 +52,8 @@ for (const l of LEBAR) for (const bahasa of BAHASA) {
 test('rapor hemat: angka rupiah hanya muncul saat toggle dimatikan', async ({ page }) => {
   await mulaiAktif(page);
   await buka(page, 'uang/catat');
-  await page.locator('#raporBtn').click();
+  await page.locator('#bagiBtn').click();
+    await page.locator('#raporBtn').click();
   // Data kartu: 84% hemat, Hiburan paling hemat (20% dari batas), dana darurat 5 jt dari 6x1,6 jt.
   const d = await page.evaluate(() => { const r = raporData(); return { pct: r.pct, hemat: r.hemat && r.hemat.c, dd: r.dd.pct }; });
   expect(d).toEqual({ pct: 84, hemat: 'Hiburan', dd: 52 });
@@ -70,7 +72,8 @@ test('demo: rapor hemat jalan tanpa backend', async ({ page }) => {
   await page.waitForTimeout(600);
   await page.keyboard.press('Escape');
   await buka(page, 'uang/catat');
-  await page.locator('#raporBtn').click();
+  await page.locator('#bagiBtn').click();
+    await page.locator('#raporBtn').click();
   await expect(page.locator('#raporDlg')).toBeVisible();
   const d = await page.evaluate(() => { const r = raporData(); return { pct: r.pct, ada: !!r.hemat, dd: r.dd.pct }; });
   expect(d.pct).toBeGreaterThan(0); expect(d.ada).toBe(true); expect(d.dd).toBeGreaterThan(0);
