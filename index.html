@@ -478,6 +478,15 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog.sheet[open]{transform:none;transition-duration:.3s}
  @starting-style{dialog.sheet[open]{transform:translateY(100%)}}
 }
+@media (prefers-reduced-motion:reduce){
+ dialog{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ dialog[open]{opacity:1}
+ @starting-style{dialog[open]{opacity:0}}
+ dialog::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ dialog[open]::backdrop{opacity:1}
+ @starting-style{dialog[open]::backdrop{opacity:0}}
+ section[data-v].on.enter{animation:fade .2s ease both}
+}
 @media(min-width:900px){.wtrack{flex-wrap:wrap;overflow:visible}.wc{flex:0 1 170px}.hero .stats{max-width:640px}}
 /* target sentuh minimal 44px */
 .mini,.trialbar .btn.mini,.seg button,.chips button,.linkbtn.egmore{min-height:44px}
