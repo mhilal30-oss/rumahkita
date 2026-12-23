@@ -325,7 +325,6 @@ dialog .in{padding:20px;display:grid;gap:12px;max-height:85vh;overflow:auto}
 .kid h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .age{font-size:14px;color:var(--mute);font-weight:500}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 @media (prefers-reduced-motion:no-preference){
 section[data-v].on.enter{animation:vin .18s var(--ease-out) both}
 section.enter.first .card{animation:cin .3s var(--ease-out) both}
@@ -378,7 +377,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog .in{max-height:88vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:no-preference){
- .bar i{transition:width .5s ease,background-color .4s ease}
+ .bar i{transition:width .3s var(--ease-out),background-color .3s ease}
  .wlist li,.chips button,.list li:not(.empty):not(.gh),.walb,.dlb,.more a,.sos a,.usub a,.eact{transition:transform .12s ease,background-color .15s ease}
  .wlist li:active,.chips button:active,.list li:not(.empty):not(.gh):active,.walb:active,.dlb:active,.more a:active,.sos a:active,.usub a:active{transform:scale(.98)}
  .toast.act::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:2px;background:currentColor;opacity:.4;transform-origin:left;animation:tcd var(--ms,5s) linear forwards}
