@@ -239,7 +239,6 @@ details.sx>summary::after{transform:rotate(-45deg);margin:0 4px 0 0}
 details.vx summary{font-weight:700;min-height:44px}
 .kid .av{width:44px;height:44px;border-radius:50%;background:#f6c34a;color:#14201b;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
 @media(prefers-reduced-motion:no-preference){
- dialog[open]{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
  .sk{animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
  .act li.baru{animation:fi .25s ease-out both}.act li.baru:nth-child(2){animation-delay:.05s}.act li.baru:nth-child(3){animation-delay:.1s}.act li.baru:nth-child(4){animation-delay:.15s}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -338,8 +337,12 @@ section.enter.first .tbar{animation:growy .45s var(--ease-out) both;transform-or
 section.enter.first .dseg{animation:dash .6s var(--ease-out) both}
 .btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
 .btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
-dialog[open]{animation:dlg .24s var(--ease-out)}
-dialog[open]::backdrop{animation:fade .2s ease-out}
+dialog{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition-duration:.24s}
+@starting-style{dialog[open]{opacity:0;transform:translateY(24px) scale(.98)}}
+dialog::backdrop{opacity:0;transition:opacity .2s ease-out,overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
 .toast{transition:opacity .12s linear,transform .22s var(--ease-out);transform:translate(-50%,10px)}
 .toast.on{transform:translate(-50%,0)}
 li.new{animation:lin .45s var(--ease-out)}
@@ -350,7 +353,6 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
 @keyframes growx{from{transform:scaleX(0)}}
 @keyframes growy{from{transform:scaleY(0)}}
 @keyframes dash{from{stroke-dasharray:0 999}}
-@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.98)}}
 @keyframes fade{from{opacity:0}}
 @keyframes lin{from{opacity:0;transform:translateX(-10px);background:var(--pan2)}}
 
@@ -384,9 +386,10 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  .heye svg{transition:transform .2s ease}.heye:active svg{transform:scale(.9)}
 }
 @media (max-width:640px) and (prefers-reduced-motion:no-preference){
- dialog[open]{animation:sheet .24s var(--ease-out)}
+ dialog{transform:translateY(100%);opacity:1;transition:transform .24s var(--ease-drawer),overlay .24s allow-discrete,display .24s allow-discrete}
+ dialog[open]{transform:none;transition-duration:.3s}
+ @starting-style{dialog[open]{transform:translateY(100%)}}
 }
-@keyframes sheet{from{transform:translateY(100%)}}
 @keyframes tcd{to{transform:scaleX(0)}}
 @keyframes tip{from{opacity:0;transform:translate(-50%,calc(-100% + 4px))}}
 
@@ -471,7 +474,11 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
  dialog.sheet .in{padding:10px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh}
  .grab{display:block;justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--line)}
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:700px){dialog.sheet[open]{animation:naik .26s var(--ease-out)}@keyframes naik{from{transform:translateY(100%)}}}
+@media(prefers-reduced-motion:no-preference) and (max-width:700px){
+ dialog.sheet{transform:translateY(100%);opacity:1;transition:transform .24s var(--ease-drawer),overlay .24s allow-discrete,display .24s allow-discrete}
+ dialog.sheet[open]{transform:none;transition-duration:.3s}
+ @starting-style{dialog.sheet[open]{transform:translateY(100%)}}
+}
 @media(min-width:900px){.wtrack{flex-wrap:wrap;overflow:visible}.wc{flex:0 1 170px}.hero .stats{max-width:640px}}
 /* target sentuh minimal 44px */
 .mini,.trialbar .btn.mini,.seg button,.chips button,.linkbtn.egmore{min-height:44px}
