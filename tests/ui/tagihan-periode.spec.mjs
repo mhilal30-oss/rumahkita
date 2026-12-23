@@ -47,3 +47,21 @@ test('bulan dihitung tanggal 1: tagihan tanggal 9 tetap telat di bulan kalender'
   await buka(page, 'tagihan');
   await expect(baris(page, 'Langganan Video')).toContainText('Telat 14 hari');
 });
+
+test('ubah nominal tagihan yang sudah lunas ikut mengubah catatan pengeluarannya', async ({ page }) => {
+  await mulai(page, { perMode: 'gaji' });
+  await buka(page, 'tagihan');
+  await baris(page, 'Kartu Kredit').locator('.chk').check();
+  await expect.poll(() => page.evaluate(() => window.__RK_MOCK.db.data.filter((r) => r.koleksi === 'tx').length)).toBe(1);
+  await baris(page, 'Kartu Kredit').locator('button.x[data-edit]').click();
+  await page.locator('#ef_amt').fill('650000');
+  await page.locator('#editForm button[value="save"]').click();
+  await expect.poll(() => page.evaluate(() => window.__RK_MOCK.db.data.find((r) => r.koleksi === 'tx').isi.amt)).toBe(650000);
+  await expect(page.locator('.toast')).toContainText('Catatan pengeluarannya ikut diubah');
+  // Tagihan yang belum lunas: tidak ada catatan yang diubah.
+  await baris(page, 'Langganan Video').locator('button.x[data-edit]').click();
+  await page.locator('#ef_amt').fill('60000');
+  await page.locator('#editForm button[value="save"]').click();
+  await expect.poll(() => page.evaluate(() => window.__RK_MOCK.db.data.find((r) => r.id === 'b9').isi.amt)).toBe(60000);
+  expect(await page.evaluate(() => window.__RK_MOCK.db.data.filter((r) => r.koleksi === 'tx').length)).toBe(1);
+});
