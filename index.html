@@ -1089,8 +1089,8 @@ function privSinkron(wOld,wNew){for(const w of wNew){const a=wOld.find(x=>x.id==
  const list=S.tx.filter(t=>t.type!=='tr'&&t.wal===w.id);list.forEach(({id,...o})=>put('tx',id,o).catch(()=>{}));
  if(list.length)setTimeout(()=>toast(w.priv?list.length+' catatan di '+w.name+' sekarang hanya terlihat oleh Anda':list.length+' catatan di '+w.name+' sekarang terlihat lagi oleh pasangan'),1400)}}
 // Simpan per bagian: bagian yang isinya disimpan bersama punya tombol Simpan sendiri, dan menutup Pengaturan dengan perubahan yang belum disimpan selalu ditanya dulu.
-const SXS=['#stName','#stMenu','#stBud','#cgBox','#stWal'].map(x=>$(x).closest('details.sx'));
-const jejak=d=>[...d.querySelectorAll('input,select,textarea')].map(i=>i.type==='checkbox'?i.checked:i.value).join('')+(d.contains($('#cgBox'))?JSON.stringify([CD,CI]):'');
+const SXS=['#stName','#stMem','#stMenu','#stBud','#cgBox','#stWal'].map(x=>$(x).closest('details.sx'));
+const jejak=d=>[...d.querySelectorAll('input,select,textarea')].filter(i=>i.id!=='agKode').map(i=>i.type==='checkbox'?i.checked:i.value).join('')+(d.contains($('#cgBox'))?JSON.stringify([CD,CI]):'');
 let AWAL=new Map();
 // Anggota keluarga: chip yang bisa dihapus, nama baru ditambah lewat Enter, koma, atau tombol Tambah.
 const memList=()=>$('#stMem').value.split(',').map(x=>x.trim()).filter(Boolean);
