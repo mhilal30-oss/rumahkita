@@ -345,6 +345,7 @@ dialog[open]::backdrop{opacity:1}
 .toast{transition:opacity .4s ease,transform .4s ease;transform:translate(-50%,10px)}
 .toast.on{transform:translate(-50%,0)}
 li.new{animation:lin .45s var(--ease-out)}
+.list li.jlunas .chk,.lunas svg{animation:jc .3s var(--ease-out)}
 details.sx[open]>.sxb{animation:fade .2s ease-out}
 }
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
@@ -353,6 +354,10 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
 @keyframes growy{from{transform:scaleY(0)}}
 @keyframes dash{from{stroke-dasharray:0 999}}
 @keyframes fade{from{opacity:0}}
+@keyframes jc{from{transform:scale(.8)}}
+@keyframes jl{from{background:color-mix(in srgb,var(--ok) 20%,transparent)}}
+.list li.jlunas{animation:jl .6s ease-out}
+:root .go.gobtn.lunas,:root .btn.lunas{display:inline-flex;align-items:center;gap:6px;background:var(--ok);border-color:var(--ok);color:var(--card);opacity:1;cursor:default}
 @keyframes lin{from{opacity:0;transform:translateX(-10px);background:var(--pan2)}}
 
 /* ---------- gerak & umpan balik (v50) ---------- */
@@ -1511,8 +1516,17 @@ function animCnt(){$$('.cnt[data-k]').forEach(el=>{if(!el.offsetParent)return;co
 function eyeUi(){const b=$('#heroEye');b.innerHTML=ic(HIDE?'eyeoff':'eye',20);b.setAttribute('aria-pressed',HIDE);b.setAttribute('aria-label',HIDE?'Tampilkan saldo':'Sembunyikan saldo')}
 $('#heroEye').onclick=()=>{HIDE=!HIDE;try{localStorage.setItem(HIDEK,HIDE?'1':'0')}catch(e){}eyeUi();render()};eyeUi();
 let NEWID=null;
-// Animasi masuk baris cukup sekali: lepas penandanya setelah selesai, supaya tidak terulang saat halaman ditampilkan lagi.
-['animationend','animationcancel'].forEach(ev=>document.addEventListener(ev,e=>{const c=e.target.classList;if(c&&e.target.tagName==='LI'&&(c.contains('baru')||c.contains('new')))c.remove('baru','new')}));
+// Tagihan yang baru saja dicentang lunas di daftar: barisnya berkedip hijau sekali.
+let JUSTPAID=null;
+// Tombol Tandai lunas: berubah jadi centang, baris Perlu tindakan menutup, baru data disimpan.
+function payNow(btn){const id=btn.dataset.paynow;if(btn.disabled)return;btn.disabled=true;let sudah=false;const go=()=>{if(sudah)return;sudah=true;togglePaid(id).catch(()=>{})};
+ btn.classList.add('lunas');btn.innerHTML=ic('check',18)+'<span>Lunas</span>';
+ if(RM.matches||document.hidden){go();return}
+ const li=btn.closest('#act li');setTimeout(go,700);
+ if(!li){setTimeout(go,320);return}
+ setTimeout(()=>{if(!li.isConnected){go();return}const h=li.offsetHeight;li.style.overflow='hidden';const a=li.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px',marginTop:'0px',marginBottom:'0px',borderTopWidth:'0px'}],{duration:220,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'forwards'});a.onfinish=a.oncancel=go},260)}
+// Animasi baris (masuk, baru lunas) cukup sekali: lepas penandanya setelah selesai, supaya tidak terulang saat halaman ditampilkan lagi.
+['animationend','animationcancel'].forEach(ev=>document.addEventListener(ev,e=>{const c=e.target.classList;if(c&&e.target.tagName==='LI')c.remove('baru','new','jlunas')}));
 /* periode mengikuti tanggal gajian: periode "Desember" = 25 Nov s.d. 24 Des bila gajian tanggal 25 */
 const PDAY=()=>{if(S.set.perMode==='1')return 0;const p=+S.set.payday||0;return p>1&&p<=31?p:0};
 function perHint(){const p=Math.min(31,num($('#stPay').value))||0,mo=$('#stPer').value;$('#stPer').disabled=!(p>1);$('#stShift').disabled=!p;$('#stPerHint').textContent=p>1?(mo==='1'?'Bulan Desember dihitung 1–31 Desember. Gajian tanggal '+p+' tetap diingatkan.':'Gajian '+p+' November masuk bulan Desember: '+p+' November sampai '+(p-1)+' Desember.'):(p===1?'Gajian tanggal 1, jadi bulan dihitung 1 sampai akhir bulan.':'Isi tanggal gajian kalau bulan keuangan Anda dimulai saat gajian.')}
@@ -1617,7 +1631,7 @@ async function togglePaid(id){const b=S.bills.find(x=>x.id===id);if(!b)return;co
 const dueDay=b=>Math.min(b.day,new Date(now.getFullYear(),now.getMonth()+1,0).getDate());
 const waLink=b=>'https://wa.me/?text='+encodeURIComponent(`Pengingat tagihan: ${b.name} ${rp(b.amt)}, jatuh tempo tanggal ${dueDay(b)} ${MONL[now.getMonth()]}. Sudah dibayar belum? Kalau sudah, centang lunas di Rumah Kita ya.`);
 const billLi=(b,full)=>{const s=billState(b);const wa='';
- return `<li${full&&wa?' class="adawa"':''}><input type="checkbox" class="chk" data-pay="${esc(b.id)}" ${s.paid?'checked':''} aria-label="Tandai ${esc(b.name)} lunas">${full?catIc(b.cat):''}<span class="grow">${esc(b.name)}<br><span class="mute">${rp(b.amt)}</span></span><span class="tag ${s.tag[0]}">${esc(s.tag[1])}</span>${full?`<button class="x" data-edit="bills:${esc(b.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button>`:''}${full&&wa?`<span class="wabr">${wa}</span>`:''}</li>`};
+ return `<li${(()=>{const k=[full&&wa?'adawa':'',b.id===JUSTPAID&&s.paid?'jlunas':''].filter(Boolean).join(' ');return k?` class="${k}"`:''})()}><input type="checkbox" class="chk" data-pay="${esc(b.id)}" ${s.paid?'checked':''} aria-label="Tandai ${esc(b.name)} lunas">${full?catIc(b.cat):''}<span class="grow">${esc(b.name)}<br><span class="mute">${rp(b.amt)}</span></span><span class="tag ${s.tag[0]}">${esc(s.tag[1])}</span>${full?`<button class="x" data-edit="bills:${esc(b.id)}" aria-label="Ubah atau hapus">${ic('pen',19)}</button>`:''}${full&&wa?`<span class="wabr">${wa}</span>`:''}</li>`};
 const billGroup=b=>{const s=billState(b);return s.paid?3:s.left<0?0:s.left<=7?1:2};
 const BG=['Telat','Minggu ini','Nanti','Lunas'];
 
@@ -1908,13 +1922,13 @@ let filled=false;const fillSelectsOnce=()=>{const key=members().join()+'|'+OUT.j
 
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.cicil){payCicil(t.dataset.cicil);return}if(t.dataset.arpay){arPay(t.dataset.arpay);return}if(t.dataset.arget){arGet(t.dataset.arget);return}
- if(t.dataset.paynow){togglePaid(t.dataset.paynow).catch(()=>{});return}
+ if(t.dataset.paynow){payNow(t);return}
  const dl=t.closest&&t.closest('[data-del]');if(dl){const[c,id]=dl.dataset.del.split(':');askDel(c,id);return}
  const ed=t.closest&&t.closest('[data-edit]');if(ed){const[c,id]=ed.dataset.edit.split(':');openEdit(c,id);return}
  const op=t.closest&&t.closest('[data-open^=set]');if(op){e.preventDefault();if($('#moreDlg').open)$('#moreDlg').close();$('#openSet').click();const k=op.dataset.open.split(':')[1],f=k&&$('#st'+k);if(f){setPage(f.closest('details'));const fe=f.matches('input,select,button,a,textarea')?f:f.querySelector('input,select,button');setTimeout(()=>(fe||f).focus(),60)}return}
 });
 document.addEventListener('change',e=>{const t=e.target;
- if(t.dataset.pay)togglePaid(t.dataset.pay);
+ if(t.dataset.pay){if(t.checked){JUSTPAID=t.dataset.pay;const j=JUSTPAID;setTimeout(()=>{if(JUSTPAID===j)JUSTPAID=null},800)}togglePaid(t.dataset.pay)}
  if(t.dataset.shop){const s=S.shop.find(x=>x.id===t.dataset.shop);if(s)put('shop',s.id,{...s,done:t.checked})}
  if(t.dataset.vax){const[id,i]=t.dataset.vax.split(':');toggleVax(id,+i)}
 });
@@ -2142,7 +2156,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='91';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='92';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
