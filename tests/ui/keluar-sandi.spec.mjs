@@ -48,9 +48,13 @@ for (const l of LEBAR) {
       const buka = async () => {
         if (l.nama === 'hp') {
           await expect(page.locator('#navKeluar')).toBeHidden();
+          // Di HP, Keluar ada di Pengaturan > Akun (tidak lagi di lembar Lainnya, jauh dari Tutup)
           await page.locator('#moreBtn').click();
-          await expect(page.locator('#moreKeluar')).toBeVisible();
-          await page.locator('#moreKeluar').click();
+          await expect(page.locator('#moreDlg')).not.toContainText(/Keluar dari akun|Sign out/);
+          await page.keyboard.press('Escape');
+          await page.locator('#openSet').click();
+          await page.locator('#btnLogout').evaluate((b) => b.closest('details').open = true);
+          await page.locator('#btnLogout').click();
         } else {
           await expect(page.locator('#navKeluar')).toBeVisible();
           await page.locator('#navKeluar').click();
