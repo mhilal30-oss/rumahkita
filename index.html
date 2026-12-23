@@ -334,15 +334,15 @@ section.enter.first .grid>.card:nth-child(n+4){animation-delay:.12s}
 section.enter.first .bar i{animation:growx .5s var(--ease-out) both;transform-origin:left}
 section.enter.first .tbar{animation:growy .45s var(--ease-out) both;transform-origin:bottom;transform-box:fill-box}
 section.enter.first .dseg{animation:dash .6s var(--ease-out) both}
-.btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .1s ease,background-color .15s ease,color .15s ease}
-.btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.96)}
+.btn,.gear,.seg button,#bnav a,.micbtn,.x{transition:transform .16s var(--ease-out),background-color .15s ease,color .15s ease}
+.btn:active,.gear:active,.seg button:active,#bnav a:active,.micbtn:active,.x:active{transform:scale(.97)}
 dialog{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
 dialog[open]{opacity:1;transform:none;transition-duration:.24s}
 @starting-style{dialog[open]{opacity:0;transform:translateY(24px) scale(.98)}}
 dialog::backdrop{opacity:0;transition:opacity .2s ease-out,overlay .2s allow-discrete,display .2s allow-discrete}
 dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]::backdrop{opacity:0}}
-.toast{transition:opacity .12s linear,transform .22s var(--ease-out);transform:translate(-50%,10px)}
+.toast{transition:opacity .4s ease,transform .4s ease;transform:translate(-50%,10px)}
 .toast.on{transform:translate(-50%,0)}
 li.new{animation:lin .45s var(--ease-out)}
 details.sx[open]>.sxb{animation:fade .2s ease-out}
@@ -378,7 +378,7 @@ details.sx[open]>.sxb{animation:fade .2s ease-out}
 }
 @media (prefers-reduced-motion:no-preference){
  .bar i{transition:width .3s var(--ease-out),background-color .3s ease}
- .wlist li,.chips button,.list li:not(.empty):not(.gh),.walb,.dlb,.more a,.sos a,.usub a,.eact{transition:transform .12s ease,background-color .15s ease}
+ .wlist li,.chips button,.list li:not(.empty):not(.gh),.walb,.dlb,.more a,.sos a,.usub a,.eact{transition:transform .16s var(--ease-out),background-color .15s ease}
  .wlist li:active,.chips button:active,.list li:not(.empty):not(.gh):active,.walb:active,.dlb:active,.more a:active,.sos a:active,.usub a:active{transform:scale(.98)}
  .toast.act::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:2px;background:currentColor;opacity:.4;transform-origin:left;animation:tcd var(--ms,5s) linear forwards}
  .ttip{animation:tip .14s ease-out}
@@ -947,7 +947,7 @@ const nextPayday=pd=>{const mk=(y,m)=>payDate(y,m,pd);let d=mk(now.getFullYear()
 const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 // Toast tampil sebagai popover supaya selalu di atas lembar/dialog yang sedang terbuka.
 const toastTop=t=>{if(!t.showPopover)return;try{if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}catch(e){}};
-const toastOff=t=>{t.classList.remove('on','act');setTimeout(()=>{if(!t.classList.contains('on')&&t.hidePopover)try{t.hidePopover()}catch(e){}},250)};
+const toastOff=t=>{t.classList.remove('on','act');setTimeout(()=>{if(!t.classList.contains('on')&&t.hidePopover)try{t.hidePopover()}catch(e){}},400)};
 const toast=(m,act,fn,ms)=>{const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.toggle('dua',!!(act&&toast.dua));toastTop(t);
  if(act){const tb=(l,f)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{clearTimeout(toast.h);toastOff(t);f()};t.append(' ',b)};if(toast.dua){const ms0=t.firstChild,sp=document.createElement('span');sp.className='tm';sp.append(ms0);t.prepend(sp);tb(act,fn);tb(toast.dua[0],toast.dua[1]);toast.dua=null}else tb(act,fn);t.style.setProperty('--ms',(ms||2600)+'ms');void t.offsetWidth;t.classList.add('act')}
  void t.offsetWidth;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>toastOff(t),ms||2600)};
