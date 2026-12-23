@@ -168,7 +168,7 @@ ul.list li.adawa{flex-wrap:wrap}.wabr{flex:0 0 100%;box-sizing:border-box;paddin
 .kdel{display:flex;justify-content:flex-end;margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 .linkbtn.dangerlink{color:var(--chilit);font-weight:600}
 .bhint{margin:0 0 6px}
-#bWa{margin:0 0 8px}
+#bWa{margin:12px 0 8px}
 .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--pan2);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 .gh{padding:14px 0 4px!important;border-top:0!important;font-size:13px;font-weight:800;color:var(--mute)}
 .btn[data-st]{opacity:.85}
@@ -270,6 +270,16 @@ details.vx summary{font-weight:700;min-height:44px}
  .act ul.list li>.grow{grid-area:t}.act ul.list li>.tag{grid-area:tg;width:auto;justify-self:start}.act ul.list li>.go{grid-area:go}
 }
 .actall{margin-top:4px}
+/* Ritme jarak (cek spacing 23 Des): judul bagian ke isi 12px, antarbagian 24px, daftar tetap 4px karena barisnya sudah berpadding */
+.sec>h3+*{margin-top:12px}.sec>h3+ul.list{margin-top:4px}
+.upan>.sec+.sec,section>.sec+.sec,.upan>*+.folds{margin-top:24px}
+@media(max-width:899px){.g2:has(>.sec){row-gap:24px}}
+@media(min-width:900px){.g2{align-items:start}}
+@media(max-width:420px){.seg button{font-size:14px;padding:0 4px}}
+.wcarh{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+@media(min-width:1100px){.walo:has(>div:only-child){grid-template-columns:1fr}}
+.actall{padding-left:0;padding-right:0}
+.nextc .big{margin-top:2px}
 /* Motif identitas: ringkasan periode berbentuk struk, tepi bawah bergerigi seperti struk di landing */
 :root{--struk:#fffdf6;--struk-l:#d9cfb8}
 [data-theme=dark]{--struk:color-mix(in srgb,var(--card) 88%,#fff);--struk-l:color-mix(in srgb,var(--line) 70%,#fff)}
@@ -2084,7 +2094,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='79';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='83';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
