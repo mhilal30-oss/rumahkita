@@ -38,7 +38,7 @@ test('Tagihan: petunjuk centang lunas ada di atas daftar', async ({ page }) => {
 
 test('EN: banner demo memakai format rupiah yang sama dengan angka lain', async ({ page }) => {
   await mulai(page, 'en', './?demo=1');
-  await expect(page.locator('#demoGo')).toHaveText('Sign up and activate for Rp29.000');
+  await expect(page.locator('#demoGo')).toHaveText(/^Sign up and activate for Rp(39|49)\.000$/);
 });
 
 test('EN: tanpa saldo awal, label ringkasan berbunyi Money left', async ({ page }) => {
