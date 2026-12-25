@@ -120,8 +120,10 @@ async function jadwal(db: SupabaseClient, waktu: "pagi" | "malam") {
     if (!aktif.has(kid)) continue;
     let payload: Record<string, unknown> | null = null;
     if (waktu === "pagi") {
-      const { data: semua } = await db.from("data").select("koleksi,isi").eq("keluarga_id", kid).in("koleksi", ["bills", "cicil", "events", "routine", "debts", "docs", "arisan"]);
-      const rows = (semua ?? []).filter((r) => r.koleksi === "bills" || r.koleksi === "cicil");
+      const { data: mentah } = await db.from("data").select("koleksi,isi").eq("keluarga_id", kid).in("koleksi", ["bills", "cicil", "events", "routine", "debts", "docs", "arisan"]);
+      // Catatan di tempat sampah (isi._hapus) tidak diingatkan.
+      const semua = (mentah ?? []).filter((r) => !r.isi?._hapus);
+      const rows = semua.filter((r) => r.koleksi === "bills" || r.koleksi === "cicil");
       const hari: string[] = [], besok: string[] = [], nanti: string[] = [];
       for (const r of rows) {
         const b = r.isi ?? {};
@@ -140,10 +142,10 @@ async function jadwal(db: SupabaseClient, waktu: "pagi" | "malam") {
       const set = kel?.pengaturan ?? {};
       const sudahRutin = new Set<string>();
       if ((set.rutin ?? []).length) {
-        const { data: tx } = await db.from("data").select("isi").eq("keluarga_id", kid).eq("koleksi", "tx").eq("isi->>rutinKey", t.ym);
+        const { data: tx } = await db.from("data").select("isi").eq("keluarga_id", kid).eq("koleksi", "tx").eq("isi->>rutinKey", t.ym).is("isi->>_hapus", null);
         (tx ?? []).forEach((x: any) => x.isi?.rutin && sudahRutin.add(x.isi.rutin));
       }
-      for (const [k, teks] of pengingatLain(semua ?? [], set, sudahRutin, t)) (k === 0 ? hari : k === 1 ? besok : nanti).push(teks);
+      for (const [k, teks] of pengingatLain(semua, set, sudahRutin, t)) (k === 0 ? hari : k === 1 ? besok : nanti).push(teks);
       if (hari.length || besok.length || nanti.length) {
         const bagian = [hari.length ? "Hari ini: " + hari.join(", ") : "", besok.length ? "Besok: " + besok.join(", ") : "", nanti.length ? "Segera: " + nanti.join(", ") : ""].filter(Boolean);
         const title = adaTagihan && hari.length ? "Ada tagihan jatuh tempo hari ini" : adaTagihan ? "Tagihan jatuh tempo besok" : hari.length ? "Pengingat hari ini" : "Pengingat untuk besok";
@@ -151,7 +153,7 @@ async function jadwal(db: SupabaseClient, waktu: "pagi" | "malam") {
       }
     } else {
       const { count } = await db.from("data").select("id", { count: "exact", head: true })
-        .eq("keluarga_id", kid).eq("koleksi", "tx").eq("isi->>date", t.iso);
+        .eq("keluarga_id", kid).eq("koleksi", "tx").eq("isi->>date", t.iso).is("isi->>_hapus", null);
       if (!count) payload = { title: "Belum ada catatan hari ini", body: "Ada pengeluaran hari ini? Catat sekarang selagi ingat, cukup bilang “bensin 50 ribu”.", url: "./#uang/catat", tag: "harian-" + t.iso };
     }
     if (!payload) continue;
