@@ -65,3 +65,28 @@ test('versi Inggris dan lebar 1366px', async ({ page }) => {
   await expect(page.locator('#aiCatat li').first()).toContainText('Fill in the form');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('prompt panjang: catatan dikurangi supaya tetap di bawah 8.000 karakter; pertanyaan terlalu panjang ditolak tanpa memanggil server', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00'));
+  await page.setViewportSize({ width: 390, height: 900 });
+  await siapkan(page, { tema: 'light', bahasa: 'id' });
+  const isi = [];
+  for (let i = 0; i < 60; i++) isi.push({ id: 'x' + i, koleksi: 'tx', isi: { type: 'out', amt: 1234567, cat: 'Dapur & makan', date: '2026-12-10', note: 'catatan contoh yang cukup panjang sekali untuk uji', wal: 'w1' } });
+  await page.addInitScript(({ pengaturan, isi }) => {
+    Object.assign(window.__RK_MOCK, { pengaturan, isi, asisten: (b) => { (window.__RK_MOCK.prompts ||= []).push(b.prompt); return { data: { text: 'ok', sisa: 9 }, error: null }; } });
+  }, { pengaturan: PENGATURAN, isi });
+  await page.goto('./');
+  await expect(page.locator('#gate')).toBeHidden();
+  await buka(page, 'asisten');
+  await page.locator('#aiQ').fill('tolong rangkum. ' + 'a'.repeat(3500));
+  await page.locator('#aiGo').click();
+  await expect(page.locator('#aiOut')).toHaveText('ok');
+  const p = await page.evaluate(() => window.__RK_MOCK.prompts[0]);
+  expect(p.length).toBeLessThanOrEqual(7800);
+  expect((p.match(/Rp1\.234\.567 Dapur/g) || []).length).toBeLessThan(40);
+  await page.waitForTimeout(3100);
+  await page.locator('#aiQ').fill('b'.repeat(8000));
+  await page.locator('#aiGo').click();
+  await expect(page.locator('#aiOut')).toHaveText('Pertanyaannya terlalu panjang. Persingkat sedikit lalu coba lagi.');
+  expect(await page.evaluate(() => window.__RK_MOCK.prompts.length)).toBe(1);
+});
