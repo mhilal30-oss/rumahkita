@@ -96,7 +96,7 @@ test('kabar lunas dalam bahasa Inggris', async ({ page }) => {
   await expect(page.locator('#toast button').last()).toHaveText('Undo');
 });
 
-test('hapus catatan uang bisa diurungkan, dan benar-benar terhapus bila tidak diurungkan', async ({ page }) => {
+test('hapus catatan uang bisa diurungkan, dan masuk tempat sampah bila tidak diurungkan', async ({ page }) => {
   await mulai(page);
   await buka(page, 'uang');
   const hapus = async () => {
@@ -113,5 +113,7 @@ test('hapus catatan uang bisa diurungkan, dan benar-benar terhapus bila tidak di
   expect((await baris(page, 'tx')).some((t) => t.id === 't1')).toBe(true);
   await hapus();
   await page.waitForTimeout(6000);
-  await expect.poll(async () => (await baris(page, 'tx')).some((t) => t.id === 't1')).toBe(false);
+  // Tidak langsung hilang dari database: ditandai _hapus dan disimpan 30 hari di tempat sampah.
+  await expect.poll(async () => ((await baris(page, 'tx')).find((t) => t.id === 't1') || {})._hapus).toBeGreaterThan(0);
+  await expect(page.locator('[data-edit="tx:t1"]')).toHaveCount(0);
 });
