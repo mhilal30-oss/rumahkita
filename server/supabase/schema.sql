@@ -641,3 +641,19 @@ begin
 end $$;
 revoke all on function public.cek_jeda_ai(uuid, int) from public, anon, authenticated;
 grant execute on function public.cek_jeda_ai(uuid, int) to service_role;
+
+
+-- ---------------------------------------------------------------------
+-- Info umum: nisab zakat dan libur nasional (sama dengan migrasi 007)
+-- ---------------------------------------------------------------------
+create table if not exists public.info_umum (
+  kunci        text primary key check (kunci in ('nisab_bulanan','libur')),
+  nilai        jsonb not null,
+  catatan      text,
+  diubah_pada  timestamptz not null default now()
+);
+alter table public.info_umum enable row level security;
+revoke all on public.info_umum from anon, authenticated;
+grant select on public.info_umum to authenticated;
+drop policy if exists info_umum_baca on public.info_umum;
+create policy info_umum_baca on public.info_umum for select to authenticated using (true);
