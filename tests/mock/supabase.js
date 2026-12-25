@@ -21,6 +21,7 @@
     keluarga: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [keluarga],
     anggota: M.skenario === 'masuk' || M.skenario === 'keluarga' ? [] : [{ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' }],
     data: (M.isi || []).map((r) => ({ keluarga_id: FAM_ID, ...r })), pemakaian_ai: [], push_langganan: [], pesanan: [],
+    info_umum: M.infoUmum || [],
   };
   M.db = db;
   // Keluarga lain yang mengundang lewat link ?gabung=UNDG01 (skenario 'keluarga').
