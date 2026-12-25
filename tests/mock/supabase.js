@@ -180,6 +180,36 @@
           return salah('Fungsi server tidak dipanggil di tes.');
         },
       },
+      // Penyimpanan foto struk (migrasi 010). M.foto: [{ name: '<keluarga>/<acak>.jpg', created_at }].
+      // M.fotoGagal: unggah ditolak server. Batas 200 foto per keluarga ditiru seperti aturan di server.
+      storage: {
+        from: (bucket) => ({
+          upload: async (path, blob, opsi) => {
+            M.panggilan.push({ storage: 'upload', bucket, path, type: opsi && opsi.contentType, size: blob && blob.size });
+            M.foto = M.foto || [];
+            const dir = path.split('/')[0];
+            if (M.fotoGagal || M.foto.filter((f) => f.name.startsWith(dir + '/')).length >= 200) return salah('new row violates row-level security policy');
+            M.foto.push({ name: path, created_at: new Date().toISOString() });
+            return { data: { path }, error: null };
+          },
+          list: async (dir) => {
+            M.panggilan.push({ storage: 'list', bucket, dir });
+            return ok((M.foto || []).filter((f) => f.name.startsWith(dir + '/'))
+              .sort((a, b) => (a.created_at < b.created_at ? -1 : 1))
+              .map((f) => ({ name: f.name.slice(dir.length + 1), created_at: f.created_at })));
+          },
+          remove: async (paths) => {
+            M.panggilan.push({ storage: 'remove', bucket, paths });
+            M.foto = (M.foto || []).filter((f) => !paths.includes(f.name));
+            return ok(paths.map((name) => ({ name })));
+          },
+          createSignedUrl: async (path) => {
+            M.panggilan.push({ storage: 'signedUrl', bucket, path });
+            if (!(M.foto || []).some((f) => f.name === path)) return salah('Object not found');
+            return { data: { signedUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60"><rect width="40" height="60" fill="#eee"/></svg>') }, error: null };
+          },
+        }),
+      },
       channel: () => { const c = { on: () => c, subscribe: () => c }; return c; },
       removeChannel: async () => {}, removeAllChannels: async () => {},
     };

@@ -53,12 +53,14 @@ footer .w{padding-top:22px;padding-bottom:40px;display:flex;flex-wrap:wrap;align
 <li><b>Isi aplikasi:</b> catatan uang, saldo dompet, anggaran, tagihan, cicilan, arisan, daftar belanja, data anak (nama, tanggal lahir, imunisasi), agenda, dan pengaturan keluarga. Semua ini Anda sendiri yang mengisi.</li>
 <li><b>Pembayaran:</b> status lunas dan nomor pesanan. Nomor kartu, rekening, atau PIN e-wallet tidak pernah sampai ke kami.</li>
 <li><b>Pemakaian asisten:</b> jumlah pertanyaan per bulan, untuk menghitung kuota.</li>
+<li><b>Foto struk, bila Anda memilihnya:</b> foto struk atau bukti bayar yang Anda centang "Simpan foto ini di catatan". Foto disimpan paling lama 12 bulan dan paling banyak 200 foto per keluarga; yang terlama terhapus otomatis. Foto dari dompet pribadi tidak disimpan, karena foto bisa dilihat semua anggota keluarga.</li>
 </ul>
-<p>Rumah Kita tidak membaca kontak, foto, SMS, atau lokasi HP Anda. Mikrofon hanya dipakai saat Anda menekan tombol catat dengan suara, dan suaranya diubah menjadi teks oleh layanan pengenal suara bawaan browser Anda (di Chrome dan Android, layanan Google). Rekaman suara tidak disimpan oleh Rumah Kita.</p>
+<p>Rumah Kita tidak membaca kontak, SMS, atau lokasi HP Anda, dan hanya membuka foto yang Anda pilih sendiri untuk dibaca sebagai struk. Mikrofon hanya dipakai saat Anda menekan tombol catat dengan suara, dan suaranya diubah menjadi teks oleh layanan pengenal suara bawaan browser Anda (di Chrome dan Android, layanan Google). Rekaman suara tidak disimpan oleh Rumah Kita.</p>
 
 <h2 id="tempat">Tempat penyimpanan dan siapa yang bisa membaca</h2>
 <p>Data disimpan di server Supabase di Singapura. Hubungan antara HP Anda dan server selalu terenkripsi (HTTPS).</p>
 <p>Setiap baris data terkunci ke satu keluarga. Server hanya mengizinkan akun yang tergabung dalam keluarga itu untuk membaca atau mengubahnya. Pengguna lain tidak bisa melihat data Anda, walaupun memakai aplikasi yang sama.</p>
+<p>Foto struk yang Anda simpan ada di penyimpanan file Supabase yang sama, dalam folder khusus keluarga Anda. Hanya anggota keluarga itu yang bisa membukanya, lewat tautan sementara yang kedaluwarsa dalam 10 menit.</p>
 <p>Pengelola Rumah Kita secara teknis punya akses ke database untuk perawatan dan perbaikan. Kami hanya membuka data keluarga tertentu kalau Anda sendiri meminta bantuan, misalnya karena akun tidak aktif setelah membayar.</p>
 
 <h2 id="pihak">Layanan pihak lain yang dipakai</h2>
@@ -66,16 +68,16 @@ footer .w{padding-top:22px;padding-bottom:40px;display:flex;flex-wrap:wrap;align
 <li><b>Supabase:</b> server, database, dan login.</li>
 <li><b>Mayar:</b> halaman pembayaran (QRIS, e-wallet, transfer bank).</li>
 <li><b>Resend:</b> pengiriman email konfirmasi dan atur ulang kata sandi.</li>
-<li><b>Anthropic (Claude):</b> hanya saat Anda bertanya ke asisten. Pertanyaan Anda beserta ringkasan data yang relevan dikirim untuk dijawab. Anthropic tidak memakai data ini untuk melatih modelnya.</li>
+<li><b>Anthropic (Claude):</b> hanya saat Anda bertanya ke asisten atau memfoto struk untuk dibaca. Pertanyaan Anda beserta ringkasan data yang relevan, atau foto struknya, dikirim untuk dijawab. Anthropic tidak memakai data ini untuk melatih modelnya.</li>
 <li><b>Meta Pixel:</b> di halaman jualan dan saat mendaftar atau membayar, untuk mengukur iklan Facebook dan Instagram. Pixel tidak menerima isi catatan keuangan Anda.</li>
 </ul>
 
 <h2 id="hapus">Menghapus data dan cadangan</h2>
 <p>Semua yang di bawah ini bisa Anda lakukan sendiri dari Pengaturan → Data dan akun Anda, tanpa perlu menghubungi kami.</p>
 <ul>
-<li><b>Unduh data:</b> file JSON berisi semua data keluarga Anda di server (catatan, anggota, riwayat pembayaran, pemakaian asisten). File CSV berisi catatan dan bisa dibuka di Excel atau Google Sheets. Cadangan untuk dipulihkan di HP lain tetap ada di Pengaturan → Kunci PIN dan cadangan data.</li>
-<li><b>Hapus akun:</b> akun Anda langsung dihapus. Catatan keluarga tetap ada untuk anggota lain. Kalau Anda pemilik keluarga, peran pemilik pindah ke anggota lain. Kalau Anda satu-satunya anggota, keluarga beserta semua catatannya ikut dihapus.</li>
-<li><b>Hapus keluarga:</b> hanya pemilik keluarga yang bisa. Semua catatan, anggota, pengaturan, dan pemakaian asisten keluarga itu langsung dihapus. Akun para anggota tetap ada, tetapi tanpa keluarga.</li>
+<li><b>Unduh data:</b> file JSON berisi semua data keluarga Anda di server (catatan, anggota, riwayat pembayaran, pemakaian asisten). Foto struk tidak ikut di file ini; bukalah dari catatannya. File CSV berisi catatan dan bisa dibuka di Excel atau Google Sheets. Cadangan untuk dipulihkan di HP lain tetap ada di Pengaturan → Kunci PIN dan cadangan data.</li>
+<li><b>Hapus akun:</b> akun Anda langsung dihapus. Catatan keluarga tetap ada untuk anggota lain. Kalau Anda pemilik keluarga, peran pemilik pindah ke anggota lain. Kalau Anda satu-satunya anggota, keluarga beserta semua catatan dan foto struknya ikut dihapus.</li>
+<li><b>Hapus keluarga:</b> hanya pemilik keluarga yang bisa. Semua catatan, foto struk, anggota, pengaturan, dan pemakaian asisten keluarga itu langsung dihapus. Akun para anggota tetap ada, tetapi tanpa keluarga.</li>
 </ul>
 <p>Data yang sudah dihapus tidak bisa dikembalikan. Riwayat pembayaran (nomor pesanan, jumlah, status, dan tanggal) tetap kami simpan tanpa email karena dibutuhkan untuk pajak. Data yang Anda isi di halaman pembayaran Mayar disimpan oleh Mayar. Untuk menghapusnya, hubungi kami lewat WhatsApp atau email di bawah, dan kami teruskan ke Mayar.</p>
 
