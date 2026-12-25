@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { siapkan } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 // Critique ulang F1, F8, F14, F17: satu nama per konsep uang, amplop menampilkan sisa dan bisa diketuk untuk ubah batas.
 async function mulai(page, bahasa = 'id', lebar = 390) {
   await page.setViewportSize({ width: lebar, height: 844 });

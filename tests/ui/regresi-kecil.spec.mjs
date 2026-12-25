@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { siapkan } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 // Regresi dari critique ulang: kontras tag amplop, toast di atas menu bawah, kategori tidak dobel, sub-menu Uang.
 const rasio = (a, b) => {
   const lum = (c) => { const [r, g, bl] = c.match(/[\d.]+/g).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl };

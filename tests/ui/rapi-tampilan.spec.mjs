@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { LEBAR, BAHASA, siapkan } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 // Nama ikon dibaca dari index.html, karena IC tidak tersedia sebagai variabel global.
 const IKON = Object.fromEntries([...fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8').match(/^const IC=\{.*$/m)[0].matchAll(/(\w+):'([^']*)'/g)].map((m) => [m[2], m[1]]));
 const ke = (page, h) => page.evaluate((h) => { location.hash = '#' + h }, h);
@@ -82,7 +86,7 @@ for (const l of LEBAR) for (const b of BAHASA) {
 }
 
 test('ikon pos buatan sendiri mengikuti nama, lalu kategorinya', async ({ page }) => {
-  const isi = [...Object.keys(POS), 'Qqq'].map((cat, i) => ({ id: 't' + i, koleksi: 'tx', isi: { type: 'out', amt: 1000 + i, cat, date: new Date().toLocaleDateString('en-CA'), who: 'Ayah', note: '' } }));
+  const isi = [...Object.keys(POS), 'Qqq'].map((cat, i) => ({ id: 't' + i, koleksi: 'tx', isi: { type: 'out', amt: 1000 + i, cat, date: '2026-12-14', who: 'Ayah', note: '' } }));
   await mulai(page, LEBAR[0], 'id', { pengaturan, isi });
   await ke(page, 'uang/catat');
   await expect(page.locator('#txList li')).toHaveCount(isi.length);
