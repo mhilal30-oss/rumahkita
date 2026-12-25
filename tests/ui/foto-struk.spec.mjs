@@ -59,6 +59,8 @@ for (const w of [390, 1366]) {
     await page.locator('#efFoto').click();
     await expect(page.locator('#fotoDlg')).toBeVisible();
     await expect(page.locator('#fotoImg')).toBeVisible();
+    // CSP img-src hanya mengizinkan 'self', data:, dan blob:. Foto dari Supabase harus tampil sebagai blob:.
+    expect(await page.locator('#fotoImg').getAttribute('src')).toMatch(/^blob:/);
     await expect(page.locator('#fotoInfo')).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
