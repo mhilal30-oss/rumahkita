@@ -14,7 +14,7 @@
   const FAM_ID = '00000000-0000-4000-8000-00000000f001';
   const keluarga = {
     id: FAM_ID, nama: 'Keluarga Contoh', kode_undangan: 'CNTH01',
-    lunas: M.skenario === 'aktif', trial_sampai: null, maks_anggota: 2,
+    lunas: M.skenario === 'aktif', trial_sampai: null, maks_anggota: M.maksAnggota || 4,
     kuota_ai_bulanan: 10, kuota_ai_tambahan: 0, pengaturan: M.pengaturan || {}, pixel_purchase_pada: null,
   };
   const db = {
