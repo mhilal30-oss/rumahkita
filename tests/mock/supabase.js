@@ -206,7 +206,8 @@
           createSignedUrl: async (path) => {
             M.panggilan.push({ storage: 'signedUrl', bucket, path });
             if (!(M.foto || []).some((f) => f.name === path)) return salah('Object not found');
-            return { data: { signedUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60"><rect width="40" height="60" fill="#eee"/></svg>') }, error: null };
+            // Alamat asal yang sama, seperti tautan Supabase yang diizinkan connect-src; data: ditolak CSP.
+            return { data: { signedUrl: location.origin + '/icons/icon-192.png?foto=' + encodeURIComponent(path) }, error: null };
           },
         }),
       },
