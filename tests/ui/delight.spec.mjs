@@ -2,6 +2,10 @@
 import { test, expect } from '@playwright/test';
 import { siapkan } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 test('Tandai semua lunas meminta konfirmasi lalu menandai semua tagihan di Perlu tindakan', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await siapkan(page, { tema: 'light', bahasa: 'id' });

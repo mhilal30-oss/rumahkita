@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { siapkan } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 // Critique ulang F7, F9, F10, F11, F15: dompet disebut saat lunas, lunas dari Beranda, hapus bisa diurungkan.
 async function mulai(page, bahasa = 'id') {
   await page.setViewportSize({ width: 390, height: 844 });

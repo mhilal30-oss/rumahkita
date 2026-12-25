@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { siapkan, buka, periksaLayar, teksData, LEBAR, BAHASA } from './bantu.mjs';
 
+// Data demo dan tagihan bergantung tanggal (periode gajian tgl 25). Jam dikunci supaya tes
+// memberi hasil yang sama setiap hari, tidak gagal saat periode baru dimulai.
+test.beforeEach(async ({ page }, info) => { if (info.title.startsWith('Tanyakan terkunci')) return; // jeda 3 detik memakai jam sungguhan
+  await page.clock.setFixedTime(new Date('2026-12-14T10:00:00+07:00')); });
+
 // Kartu Rapor Hemat, link ajakan, dan jeda tombol Tanyakan. Semua angka di bawah karangan.
 const HP = LEBAR.find((l) => l.nama === 'hp');
 
