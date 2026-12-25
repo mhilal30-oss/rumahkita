@@ -25,8 +25,24 @@ const json = (body: unknown, status = 200) =>
 const admin = (): SupabaseClient =>
   createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-/** Kosongkan email di pesanan, lalu hapus keluarga. Tabel lain ikut terhapus lewat on delete cascade. */
+/** Hapus semua foto struk keluarga ini di bucket "struk" (migrasi 010). Bucket belum ada: tidak ada yang dihapus. */
+async function hapusFoto(db: SupabaseClient, id: string) {
+  const st = db.storage.from("struk");
+  for (let i = 0; i < 20; i++) {
+    const { data, error } = await st.list(id, { limit: 100 });
+    if (error) {
+      if (/not found/i.test(error.message ?? "")) return;
+      throw error;
+    }
+    if (!data || !data.length) return;
+    const r = await st.remove(data.map((f: { name: string }) => `${id}/${f.name}`));
+    if (r.error) throw r.error;
+  }
+}
+
+/** Kosongkan email di pesanan, hapus foto struk, lalu hapus keluarga. Tabel lain ikut terhapus lewat on delete cascade. */
 async function hapusKeluarga(db: SupabaseClient, id: string) {
+  await hapusFoto(db, id);
   const p = await db.from("pesanan").update({ email: null }).eq("keluarga_id", id);
   if (p.error) throw p.error;
   const k = await db.from("keluarga").delete().eq("id", id);
@@ -58,6 +74,7 @@ Deno.serve(async (req) => {
       if (!k || konfirmasi !== String(k.nama).trim()) return json({ error: "Nama keluarga tidak cocok." }, 400);
       const d = await db.from("data").delete().eq("keluarga_id", m.keluarga_id);
       if (d.error) throw d.error;
+      await hapusFoto(db, m.keluarga_id);
       return json({ ok: true });
     }
 
