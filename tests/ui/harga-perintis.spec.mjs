@@ -40,7 +40,7 @@ test('layar masuk menyebut harga dan batas perintis', async ({ page }) => {
   await page.goto('./?daftar=1');
   const p = page.locator('#pwPrice');
   await expect(p).toBeVisible();
-  await expect(p).toContainText('Rp39.000 sekali bayar untuk satu keluarga, termasuk pasangan.');
+  await expect(p).toContainText('Rp39.000 sekali bayar untuk satu keluarga, sampai 4 akun.');
   await expect(p.locator('.hrgPerintis')).toBeVisible();
 });
 
