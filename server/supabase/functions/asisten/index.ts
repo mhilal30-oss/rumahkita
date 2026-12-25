@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     if (ke) throw ke;
     const kuota = Array.isArray(kq) ? kq[0] : kq;
     if (!kuota?.boleh) {
-      return json({ error: "Kuota asisten bulan ini sudah habis. Beli kuota tambahan di Pengaturan.", sisa: 0 }, 429);
+      return json({ error: k.lunas ? "Kuota asisten bulan ini sudah habis. Beli kuota tambahan di Pengaturan." : "Masa coba berisi 3 pertanyaan asisten dan sudah terpakai semua. Aktifkan Rumah Kita untuk 10 pertanyaan tiap bulan.", sisa: 0 }, 429);
     }
     // Bila AI gagal menjawab, kuota yang sudah dipotong dikembalikan.
     const kembalikan = () => db.rpc("kembalikan_kuota_ai", { k: k.id, b: bulan, tambahan: kuota.tambahan });

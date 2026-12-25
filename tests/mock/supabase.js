@@ -126,8 +126,10 @@
         }
         if (name === 'buat_keluarga') {
           if (saya) return salah('Akun ini sudah tergabung dalam sebuah keluarga.');
-          // M.buatLunas: keluarga baru langsung aktif (seperti setelah bayar); selain itu menunggu aktivasi.
-          Object.assign(keluarga, { nama: args.p_nama || 'Keluarga', lunas: !!M.buatLunas });
+          // M.buatLunas: keluarga baru langsung aktif (seperti setelah bayar).
+          // Selain itu mendapat masa coba 7 hari seperti migrasi 008, kecuali M.tanpaCoba (perilaku sebelum 008).
+          Object.assign(keluarga, { nama: args.p_nama || 'Keluarga', lunas: !!M.buatLunas,
+            trial_sampai: M.buatLunas || M.tanpaCoba ? null : new Date(Date.now() + 7 * 864e5).toISOString() });
           db.keluarga.push(keluarga); db.anggota.push({ keluarga_id: FAM_ID, user_id: USER.id, peran: 'pemilik' });
           return ok(keluarga);
         }

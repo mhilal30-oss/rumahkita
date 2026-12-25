@@ -2,10 +2,10 @@
 import { test, expect } from '@playwright/test';
 import { siapkan, periksaLayar, LEBAR, BAHASA } from './bantu.mjs';
 
-async function buatKeluarga(page, { l = LEBAR[0], bahasa = 'id', lunas = true } = {}) {
+async function buatKeluarga(page, { l = LEBAR[0], bahasa = 'id', lunas = true, coba = true } = {}) {
   await page.setViewportSize({ width: l.w, height: l.h });
   const log = await siapkan(page, { tema: 'light', bahasa, skenario: 'keluarga' });
-  await page.addInitScript((lunas) => { window.__RK_MOCK.buatLunas = lunas; }, lunas);
+  await page.addInitScript(([lunas, coba]) => { window.__RK_MOCK.buatLunas = lunas; window.__RK_MOCK.tanpaCoba = !coba; }, [lunas, coba]);
   await page.goto('./');
   await page.locator('#kNama').fill('Keluarga Contoh');
   await page.locator('#fBuat button').click();
@@ -88,7 +88,7 @@ test('profil keluarga lengkap menyalakan semua menu, tanggal gajian salah ditola
 });
 
 test('keluarga yang belum aktif tetap melihat onboarding, lalu halaman aktivasi', async ({ page }) => {
-  await buatKeluarga(page, { lunas: false });
+  await buatKeluarga(page, { lunas: false, coba: false });
   await page.locator('#onbNext').click();
   await page.locator('#onbNext').click();
   await page.locator('#onbNext').click();

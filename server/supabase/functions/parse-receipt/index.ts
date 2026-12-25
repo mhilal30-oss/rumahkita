@@ -135,7 +135,7 @@ Deno.serve(async (req) => {
     if (ke) throw ke;
     const kuota = Array.isArray(kq) ? kq[0] : kq;
     if (!kuota?.boleh) {
-      return json({ error: "Kuota asisten bulan ini sudah habis, jadi struk belum bisa dibaca. Beli kuota tambahan di Pengaturan, atau catat dengan Ketik.", sisa: 0 }, 429);
+      return json({ error: k.lunas ? "Kuota asisten bulan ini sudah habis, jadi struk belum bisa dibaca. Beli kuota tambahan di Pengaturan, atau catat dengan Ketik." : "Masa coba berisi 3 pertanyaan asisten dan sudah terpakai semua, jadi struk belum bisa dibaca. Aktifkan Rumah Kita, atau catat dengan Ketik.", sisa: 0 }, 429);
     }
     const kembalikan = () => db.rpc("kembalikan_kuota_ai", { k: k.id, b: bulan, tambahan: kuota.tambahan });
 
