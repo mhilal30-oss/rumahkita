@@ -18,6 +18,11 @@ for (const w of [390, 1366]) {
     expect(teks).toMatch(/^Perlu diurus di rumah, /);
     expect(teks).toContain('\n- Bayar ');
     expect(teks).not.toContain('Isi tanggal gajian');
+    // Status yang sudah tertulis di judul tidak diulang di akhir baris (mis. "Amplop X jebol (...), jebol").
+    for (const l of teks.split('\n').filter((x) => x.startsWith('- '))) {
+      const m = /, ([^,()]+)$/.exec(l);
+      if (m) expect(l.slice(0, l.lastIndexOf(',')).toLowerCase()).not.toContain(m[1]);
+    }
     expect(teks.trim().endsWith('Detailnya ada di Rumah Kita.')).toBe(true);
     const n = await page.locator('#act ul.list > li').count();
     expect(teks.split('\n').filter(l => l.startsWith('- ')).length).toBe(Math.min(n, 13));

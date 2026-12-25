@@ -1939,7 +1939,7 @@ function renderAct(){let{A,tot}=actions();{const off=menuOff();A=A.filter(a=>!of
  const ab=el.querySelector('.actall');if(ab)ab.onclick=()=>{ACTALL=!ACTALL;renderAct();el.querySelector('.actall').focus()}}
 let ACTALL=false;const ACTSEEN=new Map();
 // Pengganti pengingat WhatsApp otomatis (berbayar per pesan): satu pesan berisi daftar Perlu tindakan, dikirim sendiri lewat wa.me.
-function actWaLink(A){const F=A.filter(a=>!(a.h||'').startsWith('set')),L=F.slice(0,12).map(a=>'- '+a.t+(a.s?' ('+a.s+')':'')+(a.tg?', '+a.tg.toLowerCase():''));
+function actWaLink(A){const F=A.filter(a=>!(a.h||'').startsWith('set')),L=F.slice(0,12).map(a=>'- '+a.t+(a.s?' ('+a.s+')':'')+(a.tg&&!(a.t+' '+(a.s||'')).toLowerCase().includes(a.tg.toLowerCase())?', '+a.tg.toLowerCase():''));
  return 'https://wa.me/?text='+encodeURIComponent('Perlu diurus di rumah, '+fmtD(TODAY)+':\n'+L.join('\n')+(F.length>12?'\n- dan '+(F.length-12)+' lainnya':'')+'\nDetailnya ada di Rumah Kita.')}
 function renderNext(){const C=[];const pd=+S.set.payday;
  S.bills.forEach(b=>{const s=billState(b);if(!s.paid&&s.left>=0){const d=new Date(now);d.setDate(d.getDate()+s.left);C.push({d,k:'bill',b,t:'Bayar '+b.name,sub:rp(b.amt),step:'Bayar lewat m-banking atau e-wallet, lalu centang lunas.'})}});
@@ -2634,7 +2634,7 @@ $('#stPush').onclick=async()=>{const b=$('#stPush');b.disabled=true;$('#psInfo')
 $('#psOff').onclick=async()=>{try{const sub=await pushSub();if(sub){await sb.from('push_langganan').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}toast('Pengingat dimatikan di HP ini');await pushUi();render()};
 $('#psTes').onclick=async()=>{const {data,error}=await sb.functions.invoke('push',{body:{aksi:'tes'}});toast(!error&&data?.terkirim?'Notifikasi tes dikirim':'Tes belum terkirim. Coba matikan lalu nyalakan lagi.')};
 ['#psTag','#psHar'].forEach(id=>$(id).onchange=async()=>{const sub=await pushSub().catch(()=>null);if(sub)sb.from('push_langganan').update({tagihan:$('#psTag').checked,harian:$('#psHar').checked}).eq('endpoint',sub.endpoint).then(()=>{})});
-const APPV='118';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
+const APPV='119';$('#appV').textContent=APPV;$$('.appv2').forEach(e=>e.textContent=APPV);
 const USUB=['catat','anggaran','utang','tabungan'];let lastV='',lastU='';
 function route(){let [v,u]=location.hash.slice(1).split('/');if(!VIEWS.includes(v)||menuOff().includes(v))v='beranda';
  if(v==='uang'){if(!USUB.includes(u))u='catat';$$('.upan').forEach(p=>p.classList.toggle('on',p.dataset.u===u));$$('.usub a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.u===u))}
